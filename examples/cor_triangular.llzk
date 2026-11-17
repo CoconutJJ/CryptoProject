@@ -1,0 +1,36 @@
+// At iteration entry t: b(t) = b0 + t*x,
+// a(t) = a0 + t*b0 + binomial(t, 2)*x.
+// After ten iterations: out = a0 + 10*b0 + 45*x.
+module attributes {llzk.lang, llzk.main = !struct.type<@Main>} {
+  struct.def @Main {
+    struct.member @out : !felt.type {llzk.pub}
+    function.def @compute(%a0: !felt.type, %b0: !felt.type, %x: !felt.type) -> !struct.type<@Main> {
+      %self = struct.new : <@Main>
+      %zero = arith.constant 0 : index
+      %ten = arith.constant 10 : index
+      %one = arith.constant 1 : index
+      %result:2 = scf.for %i = %zero to %ten step %one
+          iter_args(%a = %a0, %b = %b0) -> (!felt.type, !felt.type) {
+        %next_a = felt.add %a, %b : !felt.type, !felt.type
+        %next_b = felt.add %b, %x : !felt.type, !felt.type
+        scf.yield %next_a, %next_b : !felt.type, !felt.type
+      }
+      struct.writem %self[@out] = %result#0 : !struct.type<@Main>, !felt.type
+      function.return %self : !struct.type<@Main>
+    }
+    function.def @constrain(%self: !struct.type<@Main>, %a0: !felt.type, %b0: !felt.type, %x: !felt.type) {
+      %zero = arith.constant 0 : index
+      %ten = arith.constant 10 : index
+      %one = arith.constant 1 : index
+      %result:2 = scf.for %i = %zero to %ten step %one
+          iter_args(%a = %a0, %b = %b0) -> (!felt.type, !felt.type) {
+        %next_a = felt.add %a, %b : !felt.type, !felt.type
+        %next_b = felt.add %b, %x : !felt.type, !felt.type
+        scf.yield %next_a, %next_b : !felt.type, !felt.type
+      }
+      %out = struct.readm %self[@out] : !struct.type<@Main>, !felt.type
+      constrain.eq %out, %result#0 : !felt.type, !felt.type
+      function.return
+    }
+  }
+}
