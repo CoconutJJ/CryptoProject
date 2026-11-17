@@ -1,0 +1,15 @@
+diff --git a/lib/Transforms/LLZKPolyLoweringPass.cpp b/lib/Transforms/LLZKPolyLoweringPass.cpp
+index 0feeb3031..6cbd8dabc 100644
+--- a/lib/Transforms/LLZKPolyLoweringPass.cpp
++++ b/lib/Transforms/LLZKPolyLoweringPass.cpp
+@@ -503,5 +503,9 @@ class PassImpl : public llzk::impl::PolyLoweringPassBase<PassImpl> {
+       auto mulVal = MulFeltOp::create(builder, lhs.getLoc(), lhs.getType(), lhs, rhs);
+       if (eraseMul) {
+         mulOp->replaceAllUsesWith(mulVal);
+-        mulOp->erase();
++        // Keep the original SSA value alive while degreeMemo, rewrites, and
++        // auxiliary assignments can still refer to it. Erasing here lets the
++        // allocator reuse its address for another value, making those caches
++        // return an unrelated degree or replacement. Ordinary dead-code cleanup
++        // removes this now-unused pure multiplication after lowering.
+       }

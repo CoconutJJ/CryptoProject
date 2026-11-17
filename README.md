@@ -4,6 +4,35 @@ This C++ project embeds `lib/llzk-lib`. Its `llzk_mlir_app` target links the
 aggregate LLZK dialect library and the complete optimization, analysis,
 validation, conversion, and lowering pass registration entry point.
 
+## Clone dependencies
+
+LLZK and the three benchmark repositories are pinned Git submodules. Clone with
+SSH access to the `project-llzk` repositories:
+
+```sh
+git clone --recurse-submodules git@github.com:CoconutJJ/CryptoProject.git
+cd CryptoProject
+```
+
+For an existing checkout, initialize the dependencies with:
+
+```sh
+git submodule update --init --recursive
+```
+
+The parent repository does not include uncommitted changes inside a submodule.
+The local LLZK degree-lowering fix required by the MiMC7 benchmark is preserved
+in `patches/llzk-poly-lowering-lifetime.patch`. Apply it once, from the project
+root, before building a fresh checkout:
+
+```sh
+git -C lib/llzk-lib apply --check ../../patches/llzk-poly-lowering-lifetime.patch
+git -C lib/llzk-lib apply ../../patches/llzk-poly-lowering-lifetime.patch
+```
+
+An existing checkout with this fix already applied should skip those commands.
+The LLZK submodule will intentionally appear modified after applying the patch.
+
 Configure and build it from LLZK's Nix development environment:
 
 ```sh

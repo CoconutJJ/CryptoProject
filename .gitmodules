@@ -1,0 +1,12 @@
+[submodule "lib/llzk-lib"]
+	path = lib/llzk-lib
+	url = git@github.com:project-llzk/llzk-lib.git
+[submodule "benchmarks/circom-benchmarks"]
+	path = benchmarks/circom-benchmarks
+	url = git@github.com:project-llzk/circom-benchmarks.git
+[submodule "benchmarks/noir-benchmarks"]
+	path = benchmarks/noir-benchmarks
+	url = git@github.com:project-llzk/noir-benchmarks.git
+[submodule "benchmarks/llzk-benchmarks"]
+	path = benchmarks/llzk-benchmarks
+	url = git@github.com:project-llzk/llzk-benchmarks.git
