@@ -11,7 +11,7 @@ int main(int argc, char **argv) {
   llzk::registerPasses(registry);
   r1cs::registerDialects(registry);
   r1cs::registerPasses(registry);
-  zkcompiler::registerCoRPasses();
+  zkcompiler::registerArithmeticPasses();
   return mlir::asMainReturnCode(mlir::MlirOptMain(
-      argc, argv, "LLZK compiler with CoR loop condensation\n", registry));
+      argc, argv, "LLZK arithmetic optimizer with egglog\n", registry));
 }

@@ -1,166 +1,199 @@
-# LLZK MLIR application
+# LLZK arithmetic optimizer
 
-This C++ project embeds `lib/llzk-lib`. Its `llzk_mlir_app` target links the
-aggregate LLZK dialect library and the complete optimization, analysis,
-validation, conversion, and lowering pass registration entry point.
+This application lowers LLZK programs to R1CS through a staged optimizer:
 
-## Clone dependencies
+```text
+LLZK constraint flattening / bounded-loop unrolling / call expansion
+  → field peepholes + canonicalization + CSE
+  → egglog equality saturation and shared-DAG extraction
+  → field peepholes + canonicalization + CSE
+  → degree lowering (introduce auxiliary witnesses)
+  → R1CS conversion
+```
 
-LLZK and the three benchmark repositories are pinned Git submodules. Clone with
-SSH access to the `project-llzk` repositories:
+The C++ driver registers LLZK's and R1CS's dialects and passes, plus the
+application passes in [src/ArithmeticOptimization.cpp](src/ArithmeticOptimization.cpp).
+The old CoR pass is no longer registered or built. Existing `cor_*.llzk` inputs
+are retained as benchmark programs; they run through ordinary unrolling.
+
+## Build
+
+LLZK and the three benchmark repositories are pinned Git submodules:
 
 ```sh
 git clone --recurse-submodules git@github.com:CoconutJJ/CryptoProject.git
 cd CryptoProject
-```
-
-For an existing checkout, initialize the dependencies with:
-
-```sh
+# For an existing checkout:
 git submodule update --init --recursive
 ```
 
-The parent repository does not include uncommitted changes inside a submodule.
-The local LLZK degree-lowering fix required by the MiMC7 benchmark is preserved
-in `patches/llzk-poly-lowering-lifetime.patch`. Apply it once, from the project
-root, before building a fresh checkout:
+The degree-lowering lifetime fix needed for correct MiMC7 constraints is saved
+in [patches/llzk-poly-lowering-lifetime.patch](patches/llzk-poly-lowering-lifetime.patch).
+On a fresh checkout, apply it once before building:
 
 ```sh
 git -C lib/llzk-lib apply --check ../../patches/llzk-poly-lowering-lifetime.patch
 git -C lib/llzk-lib apply ../../patches/llzk-poly-lowering-lifetime.patch
 ```
 
-An existing checkout with this fix already applied should skip those commands.
-The LLZK submodule will intentionally appear modified after applying the patch.
+Skip this step if the fix is already applied. The patch keeps dead multiplication
+results alive until cleanup, because LLZK's degree-lowering caches retain their
+SSA values. The submodule intentionally appears modified after applying it.
 
-Configure and build it from LLZK's Nix development environment:
+Install Python 3.12+ and the pinned egglog dependency:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Configure and build in LLZK's Nix development environment:
 
 ```sh
 cd lib/llzk-lib
 nix develop --command bash -c 'cmake -S ../.. -B ../../build && cmake --build ../../build --target llzk_mlir_app'
+cd ../..
 ```
 
-If LLVM/MLIR was installed outside the Nix environment, point CMake at its
-package directories with `-DLLVM_DIR=... -DMLIR_DIR=... -DClang_DIR=...`.
+For an external LLVM/MLIR installation, configure from the project root with
+`-DLLVM_DIR=... -DMLIR_DIR=... -DClang_DIR=...` as needed. Set
+`-DZK_EGGLOG_PYTHON=/absolute/path/to/python` if egglog is installed outside
+`.venv`. Rebuild the application after changing that CMake setting.
 
-The program is an MLIR optimizer driver with LLZK and R1CS dialects/passes,
-plus the application-owned `--zk-cor-condense` pass.
+## Run
 
-## Cryptographic benchmark with smaller R1CS
+Optimize the constraint arithmetic while keeping LLZK output:
+
+```sh
+build/llzk_mlir_app examples/arithmetic_factor.llzk --zk-optimize-arithmetic
+```
+
+Optimize and lower to R1CS, optionally saving the witness program and wire map:
+
+```sh
+build/llzk_mlir_app examples/arithmetic_factor.llzk \
+  --zk-optimize-r1cs='output-llzk=/tmp/witness.llzk output-layout=/tmp/layout.csv'
+```
+
+The factoring example rewrites `x*y + x*z` to `x*(y+z)`. The actual lowered
+matrices have **2 → 1 rows, 6 → 5 columns, and 7 → 4 nonzeros**. Columns include
+the constant-one wire. For `(x,y,z)=(2,3,5)`, both versions enforce `out=16`.
+Compare with LLZK's baseline using:
+
+```sh
+build/llzk_mlir_app examples/arithmetic_factor.llzk \
+  --llzk-constraint-flattening-r1cs-lowering
+```
+
+The standalone `--zk-field-peephole` and `--zk-egglog-opt` passes are also
+available. To customize equality saturation, spell out the pipeline:
+
+```sh
+build/llzk_mlir_app examples/arithmetic_factor.llzk \
+  --llzk-constraint-flattening --llzk-remove-unnecessary-ops \
+  --zk-field-peephole --canonicalize --cse \
+  --zk-egglog-opt='iterations=4 max-nodes=30000 timeout=30 nonlinear-cost=1000 linear-cost=1' \
+  --zk-field-peephole --canonicalize --cse \
+  --llzk-remove-unnecessary-ops \
+  --llzk-poly-lowering-pass='main-only=true max-degree=2' \
+  --canonicalize --cse --llzk-r1cs-lowering --cse
+```
+
+The egglog pass also accepts `python=...` and `worker=...`. The subprocess
+bridge sends a typed expression DAG as JSON to
+[scripts/egglog_optimizer.py](scripts/egglog_optimizer.py), keeping egglog's
+runtime separate from MLIR's LLVM libraries. No user program is executed by
+the worker. Missing dependencies, timeouts, or malformed responses fail the pass.
+
+## Rewrites and extraction
+
+Directed peepholes perform constant folding, neutral/absorbing element
+elimination, subtraction of identical values, double negation, and additive
+cancellation. These cheap rules run before saturation and after extraction.
+Factoring, distribution, commutation, and reassociation live inside egglog so
+that different expression shapes can coexist without a rewrite loop.
+
+Each straight-line block and field type gets an independent e-graph. Only
+`felt.const`, `felt.add`, `felt.sub`, `felt.mul`, and `felt.neg` are imported.
+Other SSA values are distinct opaque leaves: no equality is inferred between
+different reads, calls, nondeterministic values, or witnesses. Assertions remain
+separate obligations and are never added as e-class unions. No division,
+integer-overflow, comparison, range, or Boolean-specific identities are assumed.
+Known fields use arbitrary-precision coefficients reduced modulo their prime;
+unspecified fields use exact integer coefficients and universal ring identities.
+
+Extraction considers all roots of a group together. It compares egglog's tree
+and greedy DAG extractors with the original DAG, counts shared emitted terms
+once, and selects the lowest proxy cost. The defaults charge 1000 for nonlinear
+multiplication and 1 for addition, negation, or multiplication by a constant.
+An original-DAG fallback prevents regression in this proxy. This is a heuristic,
+not globally optimal extraction or a calibrated weighted cost of R1CS rows,
+columns, and nonzeros. Those backend-dependent costs still need calibration;
+the proxy does not guarantee improvement in every actual matrix metric.
+
+The pass checks leaf dominance before rebuilding expressions at their uses.
+The struct witness `@compute` is not exported to egglog; LLZK generates the
+auxiliary witness assignments during degree lowering. Blocks containing nested
+regions are skipped by the standalone egglog pass. The staged pipelines first
+ask LLZK to flatten supported constraint control flow. They do not add new
+support for arbitrary loops or dynamic branches.
+
+Saturation defaults to four rounds. `max-nodes` rejects oversized input groups
+and stops saturation after a round exceeds the budget; it is a **soft growth
+limit**, since one round may overshoot. `timeout` is a hard subprocess time
+limit for the whole module. Large circuits may require partitioning or different
+limits. The rewrites are handwritten; automated Hydra-style rule synthesis is
+not implemented.
+
+## Cryptographic benchmark and tests
 
 [examples/cor_mimc7.llzk](examples/cor_mimc7.llzk) implements the full 91-round
-MiMC7 block-cipher primitive over the BN254 scalar field, using the numeric
-parameters from [circomlib's MiMC7](https://github.com/iden3/circomlib/blob/master/circuits/mimc.circom).
-This is a cryptographic primitive used in MiMC hashing, not the complete
-multi-input hash construction. Both the message and key remain symbolic inputs;
-round states are internal signals, and the output is public.
+MiMC7 block-cipher primitive over BN254 with symbolic message and key inputs,
+91 constrained round-state signals, and a public output. Parameters are copied
+from [circomlib's MiMC7](https://github.com/iden3/circomlib/blob/master/circuits/mimc.circom).
+This is the primitive used inside MiMC hashing, rather than the complete
+multi-input hash construction. Its repeated-product S-box is unrolled before
+egglog recovers a shared four-multiplication seventh-power chain.
 
-Its seventh-power S-box is written as a generic repeated-product loop. The
-multiplicative CoR `{1, *, base}` gives `base^7`, emitted as a shared
-square-and-multiply DAG with four nonlinear multiplications instead of six.
-The outer cipher rounds and every round-state equation remain explicit.
+| Metric | LLZK baseline | Baseline + canonicalize/CSE | egglog pipeline | Handwritten chain |
+| --- | ---: | ---: | ---: | ---: |
+| Rows | 547 | 547 | 365 | 365 |
+| Columns, including constant-one | 550 | 550 | 368 | 368 |
+| Additional auxiliary variables | 455 | 455 | 273 | 273 |
+| Total nonzeros | 2,908 | 2,908 | 1,638 | 1,638 |
 
-Measured with the same LLZK → R1CS pipeline on both versions:
-
-| Metric | Loop baseline | CoR | Hand-written chain reference |
-| --- | ---: | ---: | ---: |
-| Rows | 547 | 365 | 365 |
-| Columns, including constant-one | 550 | 368 | 368 |
-| Round-state signals | 91 | 91 | 91 |
-| Additional auxiliary variables | 455 | 273 | 273 |
-| Nonzeros in A | 727 | 726 | 545 |
-| Nonzeros in B | 1,632 | 545 | 726 |
-| Nonzeros in C | 549 | 367 | 367 |
-| Total nonzeros | 2,908 | 1,638 | 1,638 |
-
-The rows are `91*6 + 1` before and `91*4 + 1` after. This is 33.3% fewer rows,
-33.1% fewer columns, and 43.7% fewer total nonzeros. Adding canonicalization/CSE
-after flattening and before degree lowering gives the same counts. The manual
-reference uses circomlib's four-multiplication addition chain; CoR matches its
-total cost, and does not improve an already optimized chain. The A/B counts
-differ because the equivalent chains group their products differently.
-
-Reproduce all five configurations, matrix counts, and validation with:
+Reproduce the counts and run the regression suite:
 
 ```sh
-cmake --build build --target llzk_mlir_app
-python3 scripts/benchmark_mimc7.py build/llzk_mlir_app
+.venv/bin/python scripts/benchmark_mimc7.py build/llzk_mlir_app
+cmake --build build --target check-optimizer
 ```
 
-The script canonicalizes coefficients modulo the actual field when counting
-nonzeros. It evaluates every generated R1CS row using auxiliary assignments from
-the emitted LLZK snapshot and an independent native `pow` implementation for the
-MiMC witness trace. It checks boundary and randomized input/key pairs and rejects
-corrupted outputs and auxiliaries. The native reference and numeric parameters
-are also checked against the two published multi-hash vectors in
-[circomlibjs's tests](https://github.com/iden3/circomlibjs/blob/main/test/mimc7.js).
-It does not measure prover runtime.
+The benchmark counts actual sparse matrix coefficients modulo BN254 and
+evaluates every R1CS row with the generated auxiliary assignments. It checks
+boundary/random inputs and rejects corrupted outputs and auxiliaries. The
+independent native `pow` reference is anchored to two published
+[circomlibjs test vectors](https://github.com/iden3/circomlibjs/blob/main/test/mimc7.js).
+Tests also check exhaustive small-field factoring, randomized arithmetic DAGs,
+large constants, unknown fields, shared roots, dominance, distinct nondeterministic
+leaves, preservation of assertion obligations, control-flow fallback, and failure
+diagnostics. These checks do not constitute a formal soundness proof or measure
+prover runtime.
 
-This benchmark exposed a degree-lowering lifetime bug in vendored LLZK:
-`lowerExpression` erased multiplication results while SSA-keyed caches still
-referred to them. The fix retains those dead pure operations until ordinary
-cleanup, preventing address reuse from corrupting later replacements. Both
-baseline and CoR measurements above include that fix.
+## Full benchmark corpus
 
-## CoR example
-
-Build with the command above, or use `cmake --build build --target llzk_mlir_app`
-in an already configured toolchain environment. Then run:
+The corpus runner records per-case baseline and egglog outcomes, timings,
+diagnostics, and actual R1CS matrix counts. For native LLZK inputs:
 
 ```sh
-build/llzk_mlir_app examples/cor_triangular.llzk --zk-cor-condense --canonicalize
+.venv/bin/python scripts/benchmark_suite.py build/llzk_mlir_app --jobs 2 --timeout 45
 ```
 
-The example starts with two carried field values and executes these simultaneous
-updates ten times:
-
-```text
-a_next = a + b
-b_next = b + x
-```
-
-The pass derives `b(t) = b0 + t*x` and
-`a(t) = a0 + t*b0 + binomial(t, 2)*x`. Both the witness computation and the
-constraint computation become straight-line field arithmetic. The final output
-is `a0 + 10*b0 + 45*x`; for `(a0, b0, x) = (2, 3, 4)`, it is `212`.
-
-To lower the transformed program to R1CS:
-
-```sh
-build/llzk_mlir_app examples/cor_triangular.llzk \
-  --zk-cor-condense --llzk-constraint-flattening-r1cs-lowering
-```
-
-This emits one row enforcing `a0 + 10*b0 + 45*x - out = 0`. The baseline also
-produces one row after unrolling and combining linear expressions; the CoR pass
-avoids materializing all those iterations. Run the original baseline by omitting
-`--zk-cor-condense`. Put the pass **before** any pipeline that flattens/unrolls
-constraints. The pass is opt-in and does not modify the vendored LLZK sources.
-
-The current implementation supports signed static bounds with a positive step,
-scalar field accumulators, additive/subtractive updates, triangular dependencies,
-and multiplication of a sequence by a loop-invariant field expression. It also
-supports multiplicative updates `acc_next = acc*invariant`, summarized as
-`acc0*invariant^T` with shared exponentiation by squaring. It uses
-exact integer binomial coefficients without field division or iteration sampling.
-Loops containing assertions, casts, storage reads/writes, calls, nonlinear state
-updates such as `acc_next = acc*acc`, or unsupported cyclic dependencies are
-retained. Field-valued uses of the induction variable and additive dependencies
-on a changing geometric sequence are not implemented yet.
-Fixed-width integer IVs require a representable terminating increment; `index`
-bounds and the terminating increment conservatively require the signed-32 range.
-Recurrence degree defaults to 16, analysis work to 4096 visits, and carried-value
-count to 64; the first two limits are configurable:
-
-```sh
-build/llzk_mlir_app examples/cor_triangular.llzk \
-  --zk-cor-condense='max-degree=8 max-nodes=2048'
-cmake --build build --target check-cor
-```
-
-The application test target uses Python's standard library. It checks direct
-iteration against transformed arithmetic over small fields, conservative
-fallbacks, analysis limits, large trip counts, idempotence, and baseline/optimized
-R1CS satisfaction with valid and invalid outputs. It also checks generation of
-the witness LLZK snapshot and layout CSV. These tests do not run a cryptographic
-prover or generate a binary witness file.
+Circom and Noir source programs first need their respective LLZK frontends.
+The current batch's setup, frontend results, compatibility adaptations, and
+reproduction commands are in
+[reports/benchmark-suite/PROVENANCE.md](reports/benchmark-suite/PROVENANCE.md).
+Generated LLZK artifacts can be supplied with repeatable `--generated-dir`
+options. `--resume` reuses completed cases; use a fresh artifact directory when
+changing the optimizer binary or worker. Native AIR inputs also receive an
+arithmetic-only fallback comparison; these operation counts are not R1CS costs.

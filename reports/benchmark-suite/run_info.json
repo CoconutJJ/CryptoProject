@@ -1,0 +1,16 @@
+{
+  "command": [
+    "scripts/benchmark_suite.py",
+    "build/llzk_mlir_app",
+    "--resume",
+    "--jobs",
+    "2",
+    "--timeout",
+    "45"
+  ],
+  "python": "3.14.0 (main, Oct 31 2025, 15:34:20) [Clang 21.1.4 ]",
+  "binary_sha256": "9f8627fe272cd7c19549ee146aec130cb29730941b5480d3010ba63255c279e4",
+  "jobs": 2,
+  "timeout_seconds": 45,
+  "submodules": " a6c18eb881f7f46af801943d4722b62cb0d9b25d benchmarks/circom-benchmarks (heads/main)\n ea85d91d5f7bd9307d45537b973c9380fb30bfb4 benchmarks/llzk-benchmarks (heads/main)\n 9df838b80df3fa4dfb0715c85632267f5c9d6c83 benchmarks/noir-benchmarks (heads/main)\n 0133b6e03921f994aa6959160d4020543ab5f71c lib/llzk-lib (v2.1.2-227-g0133b6e03)\n"
+}

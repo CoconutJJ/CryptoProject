@@ -1,0 +1,37 @@
+{
+  "circom": {
+    "counts": {
+      "success": 258,
+      "timeout": 61
+    },
+    "timeout_seconds": 20,
+    "jobs": 4,
+    "csv": "build/benchmark-frontends/circom/concrete/circom_benchmarks_results_concrete.csv"
+  },
+  "noir": {
+    "counts": {
+      "success": 125,
+      "error": 41,
+      "timeout": 33
+    },
+    "timeout_seconds": 20,
+    "jobs": 4,
+    "csv": "build/frontends/noir-benchmarks-all/build/benchmark-frontends/noir/benchmarks_results.csv"
+  },
+  "circom_revision": "fbd9887967f8dfb8eb87049b346f4a700eed8888",
+  "noir_llzk_revision": "ea1b1b291c4bd50d457a4a806199ca612a4f5cd7",
+  "circom_binary": {
+    "path": "build/frontend-target/debug/circom",
+    "sha256": "4df5a026643175383e155b016cd0509007cf6fecb37356884ce5bae2e79be780"
+  },
+  "acir2llzk_binary": {
+    "path": "build/frontend-target/debug/acir2llzk",
+    "sha256": "7f0bdc9324570220ced4c013ddf74b7e52c09b0a75301ce92724e33203084440"
+  },
+  "nargo_binary": {
+    "path": "build/frontends/nargo",
+    "sha256": "3d01d542e86ef05cf28c3b7862f2941192c695b5067cc5caaf40e4f080eb0f4e"
+  },
+  "noir_metadata": "All 147 groups enabled in a generated copy, expanding to 199 binary packages; original metadata has 20 disabled groups.",
+  "noir_bindings_patch": "noir-bindings-compat.patch applied to llzk-rs c7ff6b23ca147651997d1cd7dfdd155d1acad531"
+}

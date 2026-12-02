@@ -1,6 +1,6 @@
 #pragma once
 
 namespace zkcompiler {
-/// Register the application-owned --zk-cor-condense pass.
-void registerCoRPasses();
+/// Register field peepholes, egglog equality saturation, and staged pipelines.
+void registerArithmeticPasses();
 } // namespace zkcompiler

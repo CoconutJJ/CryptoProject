@@ -1,4 +1,4 @@
-"""Measure and validate the full 91-round MiMC7 recurrence benchmark.
+"""Measure and validate the full 91-round MiMC7 egglog benchmark.
 
 Uses Python's native modular pow as the independent arithmetic reference.
 Counts actual canonical sparse matrix entries, not arithmetic IR operations.
@@ -38,14 +38,15 @@ def reference(message, key):
 
 
 def compile_circuit(binary, source, optimized, snapshot, layout, cleanup=False):
-    passes = ["--zk-cor-condense"] if optimized else []
     outputs = f"output-llzk={snapshot} output-layout={layout}"
-    if cleanup:
-        passes += ["--llzk-constraint-flattening", "--canonicalize", "--cse",
+    if optimized:
+        passes = [f"--zk-optimize-r1cs={outputs}"]
+    elif cleanup:
+        passes = ["--llzk-constraint-flattening", "--canonicalize", "--cse",
                    "--llzk-poly-lowering-pass=main-only=true max-degree=2",
                    f"--llzk-r1cs-lowering={outputs}", "--cse"]
     else:
-        passes += [f"--llzk-constraint-flattening-r1cs-lowering={outputs}"]
+        passes = [f"--llzk-constraint-flattening-r1cs-lowering={outputs}"]
     process = subprocess.run([str(binary), *passes], input=source, text=True,
                              capture_output=True, timeout=60)
     if process.returncode:
@@ -114,7 +115,7 @@ def compute_witness(snapshot, layout, message, key):
     """Evaluate generated straight-line auxiliary assignments in main @compute.
 
     The original MiMC helper call is evaluated using the independent reference.
-    CoR's inner-loop semantics are tested separately on arbitrary fields/counts.
+    Extracted arithmetic is evaluated independently from the original loops.
     """
     main = re.search(r"llzk.main = !struct.type<@([^>]+)>", snapshot)[1]
     body = snapshot.split(f"struct.def @{main} {{", 1)[1]
@@ -187,11 +188,10 @@ def benchmark(binary, samples=5):
     vectors += [(1, 0), (2, (1 + reference(1, 0)) % PRIME)]
     vectors += [(rng.randrange(PRIME), rng.randrange(PRIME)) for _ in range(samples)]
     report = {}
-    cases = [("baseline", False, False, source), ("cor", True, False, source),
+    cases = [("baseline", False, False, source), ("egglog", True, False, source),
              ("baseline_with_cleanup", False, True, source),
-             ("cor_with_cleanup", True, True, source),
              ("manual_chain_with_cleanup", False, True, manually_chained(source))]
-    with tempfile.TemporaryDirectory(prefix="mimc7-cor-") as directory:
+    with tempfile.TemporaryDirectory(prefix="mimc7-egglog-") as directory:
         for name, optimized, cleanup, program in cases:
             snapshot, layout = Path(directory) / "witness.llzk", Path(directory) / "layout.csv"
             ir = compile_circuit(binary, program, optimized, snapshot, layout, cleanup)

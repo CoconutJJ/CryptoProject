@@ -1,0 +1,23 @@
+// Two nonlinear products become one: x*y + x*z = x*(y+z).
+!F = !felt.type<"bn128">
+module attributes {llzk.lang, llzk.main = !struct.type<@Main>} {
+  struct.def @Main {
+    struct.member @out : !F {llzk.pub}
+    function.def @compute(%x: !F, %y: !F, %z: !F) -> !struct.type<@Main> {
+      %self = struct.new : <@Main>
+      %xy = felt.mul %x, %y : !F, !F
+      %xz = felt.mul %x, %z : !F, !F
+      %sum = felt.add %xy, %xz : !F, !F
+      struct.writem %self[@out] = %sum : !struct.type<@Main>, !F
+      function.return %self : !struct.type<@Main>
+    }
+    function.def @constrain(%self: !struct.type<@Main>, %x: !F, %y: !F, %z: !F) {
+      %xy = felt.mul %x, %y : !F, !F
+      %xz = felt.mul %x, %z : !F, !F
+      %sum = felt.add %xy, %xz : !F, !F
+      %out = struct.readm %self[@out] : !struct.type<@Main>, !F
+      constrain.eq %out, %sum : !F, !F
+      function.return
+    }
+  }
+}

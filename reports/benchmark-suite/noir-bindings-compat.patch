@@ -1,0 +1,12 @@
+diff --git a/llzk-sys/src/lib.rs b/llzk-sys/src/lib.rs
+--- a/llzk-sys/src/lib.rs
++++ b/llzk-sys/src/lib.rs
+@@ -21,7 +21,7 @@ mod sys {
+         MlirAffineExpr, MlirAffineMap, MlirAsmState, MlirAttribute, MlirBlock,
+         MlirBytecodeWriterConfig, MlirContext, MlirDialectHandle, MlirDialectRegistry,
+         MlirIdentifier, MlirLocation, MlirLogicalResult, MlirModule, MlirNamedAttribute,
+-        MlirOpPrintingFlags, MlirOperation, MlirOperationState, MlirOperationWalkCallback,
++        MlirOpPassManager, MlirOpPrintingFlags, MlirOperation, MlirOperationState, MlirOperationWalkCallback,
+         MlirPass, MlirRegion, MlirStringCallback, MlirStringRef, MlirType, MlirTypeID, MlirValue,
+         MlirWalkOrder,
+     };

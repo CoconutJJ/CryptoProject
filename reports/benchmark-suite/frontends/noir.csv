@@ -1,0 +1,223 @@
+Benchmark,Result,Nargo Compile Time (sec),ACIR2LLZK Time (sec),Total Time (sec),Error Message
+aztec-packages/parity-base,success,8.762995,9.873489,18.636484,
+aztec-packages/parity-root,error,2.619552,0.817470,3.437023,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w414, w415, w416, w417, w418, w419, w420, w421, w422, w423, w424, w425, w426, w427, w428, w429, w430, w431, w432, w433, w434, w435, w436, w437, w438, w439, w440, w441, w442, w443, w444, w445, w446, w447, w448, w449, w450, w451, w452, w453, w454, w455, w456, w457, w458, w459, w460, w461, w462, w463, w464, w465, w466, w467, "
+aztec-packages/private-kernel-init,error,2.442195,1.426670,3.868865,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66, w67, w68, w69, w70, w71, w72, w73, w74, w75, w76, w77, w78, w79, w80, w81, w82, w83, w84, w85, w86, w87, w88, w89, w90, w91,"
+aztec-packages/private-kernel-inner,error,2.968156,1.150551,4.118706,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+aztec-packages/private-kernel-reset,error,5.383828,2.109621,7.493449,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+aztec-packages/rollup-block-merge,error,1.167425,0.117958,1.285383,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w536, w537, w538, w539, w540, w541, w542, w543, w544, w545, w546, w547, w548, w549, w550, w551, w552, w553, w554, w555, w556, w557, w558, w559, w560, w561, w562, w563, w564, w565, w566, w567, w568, w569, w570, w571, w572, w573, w574, w575, w576, w577, w578, w579, w580, w581, w582, w583, w584, w585, w586, w587, w588, w589, "
+aztec-packages/rollup-block-root,error,1.202439,0.171409,1.373848,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w532, w533, w534, w535, w536, w537, w538, w539, w540, w541, w542, w543, w544, w545, w546, w547, w548, w549, w550, w551, w552, w553, w554, w555, w556, w557, w558, w559, w560, w561, w562, w563, w564, w565, w566, w567, w568, w569, w570, w571, w572, w573, w574, w575, w576, w577, w578, w579, w580, w581, w582, w583, w584, w585, "
+aztec-packages/rollup-checkpoint-root,timeout,20.193902,0.000000,20.193902,nargo compile timeout
+aztec-packages/rollup-root,error,1.197842,0.204638,1.402480,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w629, w630, w631, w632, w633, w634, w635, w636, w637, w638, w639, w640, w641, w642, w643, w644, w645, w646, w647, w648, w649, w650, w651, w652, w653, w654, w655, w656, w657, w658, w659, w660, w661, w662, w663, w664, w665, w666, w667, w668, w669, w670, w671, w672, w673, w674, w675, w676, w677, w678, w679, w680, w681, w682, "
+aztec-packages/rollup-tx-base-private,error,17.111717,5.771615,22.883332,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w2551, w2552, w2553, w2554, w2555, w2556, w2557, w2558, w2559, w2560, w2561, w2562, w2563, w2564, w2565, w2566, w2567, w2568, w2569, w2570, w2571, w2572, w2573, w2574, w2575, w2576, w2577, w2578, w2579, w2580, w2581, w2582, w2583, w2584, w2585, w2586, w2587, w2588, w2589, w2590, w2591, w2592, w2593, w2594, w2595, w2596, w2"
+aztec-packages/rollup-tx-base-public,timeout,20.077568,0.000000,20.077568,nargo compile timeout
+aztec-packages/rollup-tx-merge,error,1.136219,0.135887,1.272106,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w532, w533, w534, w535, w536, w537, w538, w539, w540, w541, w542, w543, w544, w545, w546, w547, w548, w549, w550, w551, w552, w553, w554, w555, w556, w557, w558, w559, w560, w561, w562, w563, w564, w565, w566, w567, w568, w569, w570, w571, w572, w573, w574, w575, w576, w577, w578, w579, w580, w581, w582, w583, w584, w585, "
+interfold-dkg/e_sm_share_computation,timeout,20.019245,0.000000,20.019245,nargo compile timeout
+interfold-dkg/pk,timeout,20.019245,0.000000,20.019245,nargo compile timeout
+interfold-dkg/share_decryption,timeout,20.019245,0.000000,20.019245,nargo compile timeout
+interfold-dkg/share_encryption,timeout,20.019245,0.000000,20.019245,nargo compile timeout
+interfold-dkg/sk_share_computation,timeout,20.019245,0.000000,20.019245,nargo compile timeout
+interfold-recursive-aggregation/c2ab_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/c3_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/c3_fold_kernel,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/c3ab_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/c4ab_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/c6_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/c6_fold_kernel,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/decryption_aggregator,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/dkg_aggregator,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/node_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/nodes_fold,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-recursive-aggregation/nodes_fold_kernel,error,14.515016,0.000000,14.515016,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/decrypted_shares_aggregation,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/pk_aggregation,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/pk_generation,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/share_decryption,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/user_data_encryption,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/user_data_encryption_ct0,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+interfold-threshold/user_data_encryption_ct1,error,9.887848,0.000000,9.887848,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v3.0.0-nightly.20260102/barretenberg/noir/bb_proof_verification/Nargo.toml - does it exist?"
+mastermind,success,10.124213,0.121582,10.245795,
+noir_base64_decode_610,success,1.260263,6.392962,7.653225,
+noir_base64_decode_610_no_pad,success,1.213905,0.053809,1.267714,
+noir_base64_decode_610_var,timeout,1.847078,20.035740,21.882818,acir2llzk timeout
+noir_base64_decode_610_var_no_pad,success,0.611476,19.742022,20.353499,
+noir_base64_encode_610,success,0.274451,2.035130,2.309581,
+noir_base64_encode_610_no_pad,success,0.269042,1.970144,2.239186,
+noir_base64_encode_610_url_safe,success,0.255640,1.986281,2.241921,
+noir_base64_encode_610_url_safe_var,success,0.739187,5.404550,6.143737,
+noir_base64_encode_610_var,success,0.826275,5.508757,6.335032,
+noir_base64_encode_610_var_no_pad,success,0.724474,5.295678,6.020152,
+noir_bigcurve_bn254_add,success,2.188770,0.941134,3.129903,
+noir_bigcurve_bn254_eq,success,0.397328,0.099777,0.497105,
+noir_bigcurve_bn254_evaluate_linear_expression,success,12.458264,5.843752,18.302015,
+noir_bigcurve_bn254_hash_to_curve,success,0.506928,0.379951,0.886879,
+noir_bigcurve_bn254_mul,success,8.148005,4.267236,12.415241,
+noir_bigcurve_bn254_neg,success,0.391625,0.095297,0.486922,
+noir_bigcurve_bn254_sub,success,0.890768,0.983046,1.873815,
+noir_bigcurve_bn254_validate_on_curve,success,0.427460,0.193806,0.621266,
+noir_bignum_bn254_fq_add,success,0.304061,0.088239,0.392300,
+noir_bignum_bn254_fq_batch_invert_10,success,0.332949,0.142328,0.475277,
+noir_bignum_bn254_fq_derive_from_seed,success,0.365350,0.301801,0.667151,
+noir_bignum_bn254_fq_div,success,0.339293,0.248623,0.587916,
+noir_bignum_bn254_fq_eq,success,0.312985,0.118060,0.431045,
+noir_bignum_bn254_fq_from_be_bytes,success,0.299454,0.072798,0.372251,
+noir_bignum_bn254_fq_from_field,success,0.318584,0.099780,0.418364,
+noir_bignum_bn254_fq_mul,success,0.324141,0.184489,0.508629,
+noir_bignum_bn254_fq_sub,success,0.300618,0.089039,0.389657,
+noir_bignum_bn254_fq_to_be_bytes,success,0.291860,0.052530,0.344390,
+noir_bignum_u2048_mul,success,0.351516,0.230969,0.582485,
+noir_bignum_u256_cmp,success,0.293391,0.141055,0.434446,
+noir_bignum_u256_evaluate_quadratic_expression_3,success,0.350341,0.222861,0.573202,
+noir_bignum_u256_udiv,success,0.321485,0.232418,0.553904,
+noir_bignum_u256_udiv_mod,success,0.314033,0.177852,0.491885,
+noir_bignum_u256_validate_in_range,success,0.308976,0.091924,0.400899,
+noir_eddsa_poseidon,success,1.105759,0.750317,1.856077,
+noir_eth-proofs_get_account,timeout,13.078196,20.134827,33.213023,acir2llzk timeout
+noir_eth-proofs_get_header,timeout,2.919866,20.123730,23.043596,acir2llzk timeout
+noir_eth-proofs_get_log,timeout,20.031774,0.000000,20.031774,nargo compile timeout
+noir_eth-proofs_get_receipt,timeout,18.001072,20.072401,38.073472,acir2llzk timeout
+noir_eth-proofs_get_storage,timeout,17.809050,20.087070,37.896121,acir2llzk timeout
+noir_eth-proofs_get_storage_recursive,timeout,17.579230,20.102084,37.681314,acir2llzk timeout
+noir_eth-proofs_get_transaction,timeout,20.035127,0.000000,20.035127,nargo compile timeout
+noir_json_parser_get_array_length,success,1.510246,0.035132,1.545378,
+noir_json_parser_get_nested_object_number,success,0.667734,0.035796,0.703530,
+noir_json_parser_get_number,success,0.647688,0.035939,0.683627,
+noir_json_parser_get_string,success,0.663824,0.038140,0.701964,
+noir_json_parser_parse_16kb,timeout,20.046234,0.000000,20.046234,nargo compile timeout
+noir_json_parser_parse_1kb,timeout,2.043109,20.087078,22.130187,acir2llzk timeout
+noir_json_parser_parse_2kb,timeout,4.770661,20.159955,24.930616,acir2llzk timeout
+noir_json_parser_parse_4kb,timeout,11.811879,20.123084,31.934963,acir2llzk timeout
+noir_json_parser_parse_512b,timeout,1.005190,20.072712,21.077903,acir2llzk timeout
+noir_json_parser_parse_8kb,timeout,20.033721,0.000000,20.033721,nargo compile timeout
+noir_keccak256_1,success,0.078316,1.553027,1.631344,
+noir_keccak256_100,success,0.102670,1.662773,1.765443,
+noir_keccak256_135,success,0.109846,1.717103,1.826949,
+noir_keccak256_256,success,0.152775,6.129410,6.282185,
+noir_mimc_bn254_1,success,0.091721,0.045685,0.137405,
+noir_mimc_bn254_10,success,0.183534,0.174262,0.357796,
+noir_mimc_bn254_100,success,4.301240,1.730531,6.031771,
+noir_poseidon2_hash_1,success,0.105794,0.024770,0.130564,
+noir_poseidon2_hash_10,success,0.100980,0.024496,0.125476,
+noir_poseidon2_hash_2,success,0.106125,0.024075,0.130201,
+noir_poseidon2_hash_20,success,0.105918,0.024677,0.130596,
+noir_poseidon2_hash_4,success,0.107152,0.024725,0.131877,
+noir_poseidon2_hash_8,success,0.103499,0.024571,0.128070,
+noir_poseidon_hash_1,success,0.119100,0.056698,0.175797,
+noir_poseidon_hash_2,success,0.139233,0.091195,0.230428,
+noir_poseidon_hash_4,success,0.149345,0.117349,0.266693,
+noir_poseidon_hash_8,success,0.185251,0.171988,0.357239,
+noir_poseidon_sponge_1,success,0.145087,0.110675,0.255762,
+noir_poseidon_sponge_16,success,0.399868,0.272004,0.671872,
+noir_poseidon_sponge_32,success,0.687224,0.508779,1.196003,
+noir_poseidon_sponge_4,success,0.173652,0.142147,0.315799,
+noir_poseidon_sponge_8,success,0.230870,0.210960,0.441829,
+noir_sha256_1,success,0.084559,0.101347,0.185906,
+noir_sha256_200,success,0.111987,0.182257,0.294245,
+noir_sha256_511,success,0.142719,0.297388,0.440107,
+noir_sha256_512,success,0.147489,0.281534,0.429024,
+noir_sha512_1_block,timeout,1.085641,20.188854,21.274495,acir2llzk timeout
+noir_sha512_2_blocks,timeout,1.876872,20.182468,22.059340,acir2llzk timeout
+noir_sha512_3_blocks,timeout,2.563956,20.197040,22.760996,acir2llzk timeout
+noir_sha512_4_blocks,timeout,3.274633,20.165635,23.440268,acir2llzk timeout
+noir_sha512_compression,timeout,1.008255,20.169640,21.177895,acir2llzk timeout
+noir_sha512_var_1_block,timeout,1.069106,20.184227,21.253333,acir2llzk timeout
+noir_sha512_var_2_blocks,timeout,1.839016,20.167643,22.006659,acir2llzk timeout
+noir_sha512_var_3_blocks,timeout,2.564091,20.152837,22.716928,acir2llzk timeout
+noir_sha512_var_4_blocks,timeout,3.622542,20.107648,23.730189,acir2llzk timeout
+noir_string_search_match_1024_128,success,0.136845,0.848495,0.985341,
+noir_string_search_match_128_32,success,0.088862,0.217647,0.306509,
+noir_string_search_match_32_32,success,0.088623,0.221027,0.309650,
+noir_string_search_match_512_64,success,0.113444,0.390083,0.503527,
+payy/agg_agg,error,3.822113,1.840028,5.662141,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w1511, w1512, w1513, w1514, w1515, w1516, w1517, w1518, w1519, w1520, w1521, w1522, w1523, w1524, w1525, w1526, w1527, w1528, w1529, w1530, w1531, w1532, w1533, w1534, w1535, w1536, w1537, w1538, w1539, w1540, w1541, w1542, w1543, w1544, w1545, w1546, w1547, w1548, w1549, w1550, w1551, w1552, w1553, w1554, w1555, w1556, w1"
+payy/agg_final,error,3.822113,0.019226,3.841339,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+payy/agg_utxo,error,3.822113,0.845409,4.667522,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+payy/burn,success,3.822113,0.470005,4.292118,
+payy/erc20_transfer,timeout,2.448377,20.101598,22.549975,acir2llzk timeout
+payy/migrate,success,3.822113,0.092090,3.914203,
+payy/mint,success,3.822113,0.540241,4.362354,
+payy/points,success,3.822113,0.032061,3.854174,
+payy/signature,success,3.822113,0.024928,3.847041,
+payy/transfer_claim,success,3.822113,0.609008,4.431121,
+payy/transfer_send,success,3.822113,0.487357,4.309470,
+payy/utxo,success,3.822113,0.059174,3.881287,
+sparq_IEEE754_f128_div,success,0.103165,0.107961,0.211126,
+sparq_IEEE754_f128_from_u128,success,0.097391,0.072738,0.170129,
+sparq_IEEE754_f128_mul,success,0.106863,0.099700,0.206563,
+sparq_IEEE754_f16_add,success,0.112090,0.149208,0.261298,
+sparq_IEEE754_f16_compare,success,0.090983,0.116257,0.207241,
+sparq_IEEE754_f16_mul,success,0.102028,0.100118,0.202146,
+sparq_IEEE754_f32_div,success,0.105001,0.105963,0.210965,
+sparq_IEEE754_f32_round_ties_even,success,0.100367,0.117604,0.217971,
+sparq_IEEE754_f64_sqrt,success,0.098431,0.137086,0.235516,
+sparq_IEEE754_f64_to_i64,success,0.098164,0.080418,0.178582,
+sparq_XPath_date_add_duration,success,0.723875,0.067333,0.791208,
+sparq_XPath_hash_sha256_64,success,0.234889,0.072738,0.307626,
+sparq_XPath_json_array_number_512b,timeout,0.975337,20.109480,21.084817,acir2llzk timeout
+sparq_XPath_numeric_int_ops,success,0.215110,0.027571,0.242681,
+sparq_XPath_regex_replace_literal,success,0.222394,0.013964,0.236358,
+sparq_XPath_sequence_sort_32,success,0.673341,0.843084,1.516425,
+sparq_XPath_string_contains_64_8,success,0.246124,0.013648,0.259772,
+sparq_XPath_string_tokenize_64,success,0.259720,0.013139,0.272859,
+stellar_confidential_token/circuit_register,success,0.158944,0.102775,0.261719,
+stellar_confidential_token/circuit_revoke_spender,success,0.158944,0.200747,0.359691,
+stellar_confidential_token/circuit_set_spender,success,0.158944,0.204404,0.363348,
+stellar_confidential_token/circuit_spender_transfer,success,0.158944,0.209147,0.368092,
+stellar_confidential_token/circuit_transfer,success,0.158944,0.215436,0.374381,
+stellar_confidential_token/circuit_withdraw,success,0.158944,0.215389,0.374334,
+stellar_confidential_token/gadget_assert_on_curve,success,0.158944,0.019590,0.178534,
+stellar_confidential_token/gadget_commit,success,0.158944,0.125064,0.284009,
+stellar_confidential_token/gadget_ecdh,success,0.158944,0.093384,0.252329,
+stellar_confidential_token/gadget_encrypt_amount,success,0.158944,0.029057,0.188001,
+stellar_confidential_token/gadget_poseidon_with_domain,success,0.158944,0.029609,0.188554,
+stellar_confidential_token/gadget_sponge_squeeze_2,success,0.158944,0.029616,0.188560,
+stellar_confidential_token/gadget_vk_from_sk,success,0.158944,0.029526,0.188470,
+wei-as-decimal_from_u128,timeout,20.008688,0.000000,20.008688,nargo compile timeout
+wei-as-decimal_to_wad,error,12.280655,0.000000,12.280655,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?"
+wei-as-decimal_truncate,error,10.305896,0.000000,10.305896,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?"
+wei-as-decimal_wad_add,error,6.532020,0.000000,6.532020,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?"
+wei-as-decimal_wad_div,error,0.006920,0.000000,0.006920,nargo compile: Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?
+wei-as-decimal_wad_mul,error,0.006203,0.000000,0.006203,nargo compile: Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?
+wei-as-decimal_wad_mul_div,error,0.006006,0.000000,0.006006,nargo compile: Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?
+wei-as-decimal_wad_sub,error,0.006727,0.000000,0.006727,"nargo compile: Waiting for lock on git dependencies cache...
+Cannot read file /Users/david/nargo/github.com/AztecProtocol/aztec-packages/v4.0.0-devnet.2-patch.1/noir-projects/noir-protocol-circuits/crates/types/Nargo.toml - does it exist?"
+zerosats_ciphera/agg_agg,error,2.796511,0.042205,2.838716,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+zerosats_ciphera/agg_escrow,error,2.796511,0.626457,3.422968,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+zerosats_ciphera/agg_utxo,error,2.796511,0.627938,3.424448,"acir2llzk: unsupported ACIR opcode: BLACKBOX::RECURSIVE_AGGREGATION verification_key: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38, w39, w40, w41, w42, w43, w44, w45, w46, w47, w48, w49, w50, w51, w52, w53, w54, w55, w56, w57, w58, w59, w60, w61, w62, w63, w64, w65, w66,"
+zerosats_ciphera/escrow,success,2.796511,1.274623,4.071134,
+zerosats_ciphera/migrate,success,2.796511,0.074986,2.871497,
+zerosats_ciphera/signature,success,2.796511,0.025673,2.822184,
+zerosats_ciphera/signature32,success,2.796511,0.023681,2.820192,
+zerosats_ciphera/signature32sha,success,2.796511,0.052696,2.849207,
+zerosats_ciphera/timelock,success,2.796511,0.370500,3.167011,
+zerosats_ciphera/utxo,success,2.796511,0.049984,2.846495,
+zkpassport_date_add_days,success,0.089058,0.079186,0.168244,
+zkpassport_date_add_months,success,0.085330,0.054484,0.139813,
+zkpassport_date_duration_in_days,success,0.091223,0.093603,0.184826,
+zkpassport_date_from_bytes_long_year,success,0.076567,0.024548,0.101115,
+zkpassport_date_from_bytes_short_year,success,0.073026,0.033614,0.106640,
+zkpassport_date_from_timestamp,success,0.073186,0.040078,0.113264,
+zkpassport_date_gt,success,0.092787,0.077387,0.170174,
+zkpassport_date_sub_days,success,0.077760,0.047076,0.124836,
+zkpassport_date_to_bytes,success,0.071072,0.026176,0.097248,
+zkpassport_date_to_timestamp,success,0.082554,0.045302,0.127855,

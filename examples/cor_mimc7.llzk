@@ -1,6 +1,6 @@
 // Full 91-round MiMC7 primitive over BN254, with constrained round-state signals.
 // Constants: mimc7_constants.json, from circomlib's mimc.circom.
-// CoR optimizes the product loop in @power7, preserving all cipher rounds.
+// Flattening unrolls @power7; egglog then optimizes its multiplication DAG.
 !F = !felt.type<"bn128">
 module attributes {llzk.lang, llzk.main = !struct.type<@Main>} {
   function.def @power7(%base: !F) -> !F {
