@@ -215,8 +215,8 @@ The benchmark uses Node.js to run Circom's generated WebAssembly witness code.
 ## Experimental R1CS row search
 
 `scripts/egglog_r1cs_search.py` reads the binary R1CS emitted by stock Circom.
-It groups up to four rows connected by a private wire. Egglog finds pairs
-with terms that can cancel. The search tries invertible row combinations,
+By default it groups up to four rows connected by a private wire. Egglog finds
+pairs with terms that can cancel. The search tries invertible row combinations,
 factors the resulting quadratic when it fits a single R1CS row, and tries to
 remove private wires with unique definitions. It accepts changes that reduce
 at least one of rows, columns, or nonzeros without increasing the other two.
@@ -228,6 +228,12 @@ like terms are outside the search.
 circom circuit.circom --O2 --r1cs
 .venv/bin/python scripts/egglog_r1cs_search.py circuit.r1cs --output optimized.json
 ```
+
+`--window-rows` changes the group size. `--combination-size` sets the maximum
+number of equations in one move. Sizes three and four try simultaneous
+cancellation systems over the field. Each arity has its own cap of 2,048 row
+sets and 2,048 term-cancellation systems per round, in addition to the pair
+search. The default remains a four-row window with pairwise combinations.
 
 The output contains the optimized sparse matrices, the original wire IDs,
 formulas to reconstruct eliminated witness values, and the before and after
@@ -255,6 +261,41 @@ across modular arithmetic constraints and remove six private wires. Three
 witnesses from Circom's generated WebAssembly satisfied every optimized row
 and reconstructed exactly to their original values.
 [Per-circuit results](reports/r1cs-search/results.json)
+
+### Window and combination sweep
+
+This runner compiles each circuit once and uses the same R1CS for windows of
+4, 8, and 16 rows with maximum combination sizes of 2, 3, and 4. It records
+wall time, timeouts, and savings over the circuits that finish under every
+setting. `--setting 8:3` selects a single setting and may be repeated.
+
+```sh
+.venv/bin/python scripts/benchmark_r1cs_grid.py /path/to/circom \
+  benchmarks/circom-benchmarks/applications/*/src/main.circom \
+  benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/*.circom \
+  --jobs 4 --timeout 5 --output /tmp/r1cs-window-grid.json
+```
+
+The Circom 2.2.2 sweep ran 585 trials over 65 circuits. The table scores
+nonzeros on the 54 circuits that finished under every setting. Each timeout
+count covers all 65 circuits for its setting.
+
+| Window | Max equations | Timeouts at 5 s | Nonzeros saved on common cases |
+| ---: | ---: | ---: | ---: |
+| 4 | 2 / 3 / 4 | 5 / 5 / 5 | 19 |
+| 8 | 2 / 3 / 4 | 6 / 7 / 7 | 33 |
+| 16 | 2 / 3 / 4 | 10 / 11 / 11 | 33 |
+
+The wider windows found additional pairwise rewrites. Every accepted
+combination on this corpus used two equations. The control tests cover
+successful three- and four-equation moves.
+[Full sweep](reports/r1cs-search/window-grid.json)
+
+A 15-second retry on four representative circuits recovered the EdDSA gains
+and the wider-window `mux4_1` result. `PointCompress` finished in 1.7 seconds
+with a four-row window and timed out with eight rows. The 448-bit SHA-256
+case reached the 15-second limit at every retried setting.
+[Retry results](reports/r1cs-search/window-grid-retry.json)
 
 ## Full benchmark corpus
 

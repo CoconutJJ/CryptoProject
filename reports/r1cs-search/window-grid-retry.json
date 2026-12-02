@@ -1,0 +1,273 @@
+{
+  "common_cases": 2,
+  "settings": [
+    {
+      "window_rows": 4,
+      "combination_size": 2,
+      "status": {
+        "success": 3,
+        "timeout": 1
+      },
+      "improved": 2,
+      "improved_common": 1,
+      "common_savings": {
+        "rows": 3,
+        "columns_including_one": 3,
+        "nnz_total": 12
+      },
+      "accepted_at_least_three": 0,
+      "accepted_four": 0,
+      "multi_budget_cases": 0,
+      "p50_wall_seconds": 1.694,
+      "p90_wall_seconds": 15.009
+    },
+    {
+      "window_rows": 8,
+      "combination_size": 2,
+      "status": {
+        "timeout": 2,
+        "success": 2
+      },
+      "improved": 2,
+      "improved_common": 2,
+      "common_savings": {
+        "rows": 3,
+        "columns_including_one": 3,
+        "nnz_total": 13
+      },
+      "accepted_at_least_three": 0,
+      "accepted_four": 0,
+      "multi_budget_cases": 0,
+      "p50_wall_seconds": 6.19,
+      "p90_wall_seconds": 15.008
+    },
+    {
+      "window_rows": 8,
+      "combination_size": 3,
+      "status": {
+        "timeout": 2,
+        "success": 2
+      },
+      "improved": 2,
+      "improved_common": 2,
+      "common_savings": {
+        "rows": 3,
+        "columns_including_one": 3,
+        "nnz_total": 13
+      },
+      "accepted_at_least_three": 0,
+      "accepted_four": 0,
+      "multi_budget_cases": 1,
+      "p50_wall_seconds": 6.734,
+      "p90_wall_seconds": 15.008
+    }
+  ],
+  "timeout_seconds": 15.0,
+  "jobs": 3,
+  "compile_failures": [],
+  "trials": [
+    {
+      "source": "benchmarks/circom-benchmarks/applications/PointCompress/src/main.circom",
+      "window_rows": 4,
+      "combination_size": 2,
+      "wall_seconds": 1.694,
+      "status": "success",
+      "before": {
+        "rows": 692,
+        "columns_including_one": 686,
+        "nnz_total": 3340
+      },
+      "after": {
+        "rows": 686,
+        "columns_including_one": 680,
+        "nnz_total": 3280
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      },
+      "search_and_verify_seconds": 1.267,
+      "max_accepted_combination": 2
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom",
+      "window_rows": 4,
+      "combination_size": 2,
+      "wall_seconds": 5.787,
+      "status": "success",
+      "before": {
+        "rows": 7554,
+        "columns_including_one": 8381,
+        "nnz_total": 47462
+      },
+      "after": {
+        "rows": 7551,
+        "columns_including_one": 8378,
+        "nnz_total": 47450
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      },
+      "search_and_verify_seconds": 5.222,
+      "max_accepted_combination": 2
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux4_1.circom",
+      "window_rows": 4,
+      "combination_size": 2,
+      "wall_seconds": 0.482,
+      "status": "success",
+      "before": {
+        "rows": 9,
+        "columns_including_one": 10,
+        "nnz_total": 51
+      },
+      "after": {
+        "rows": 9,
+        "columns_including_one": 10,
+        "nnz_total": 51
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      },
+      "search_and_verify_seconds": 0.069,
+      "max_accepted_combination": 0
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_test448.circom",
+      "window_rows": 4,
+      "combination_size": 2,
+      "status": "timeout",
+      "wall_seconds": 15.009
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/applications/PointCompress/src/main.circom",
+      "window_rows": 8,
+      "combination_size": 2,
+      "status": "timeout",
+      "wall_seconds": 15.007
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom",
+      "window_rows": 8,
+      "combination_size": 2,
+      "wall_seconds": 6.19,
+      "status": "success",
+      "before": {
+        "rows": 7554,
+        "columns_including_one": 8381,
+        "nnz_total": 47462
+      },
+      "after": {
+        "rows": 7551,
+        "columns_including_one": 8378,
+        "nnz_total": 47450
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      },
+      "search_and_verify_seconds": 5.736,
+      "max_accepted_combination": 2
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux4_1.circom",
+      "window_rows": 8,
+      "combination_size": 2,
+      "wall_seconds": 1.169,
+      "status": "success",
+      "before": {
+        "rows": 9,
+        "columns_including_one": 10,
+        "nnz_total": 51
+      },
+      "after": {
+        "rows": 9,
+        "columns_including_one": 10,
+        "nnz_total": 50
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      },
+      "search_and_verify_seconds": 0.798,
+      "max_accepted_combination": 2
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_test448.circom",
+      "window_rows": 8,
+      "combination_size": 2,
+      "status": "timeout",
+      "wall_seconds": 15.008
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/applications/PointCompress/src/main.circom",
+      "window_rows": 8,
+      "combination_size": 3,
+      "status": "timeout",
+      "wall_seconds": 15.008
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom",
+      "window_rows": 8,
+      "combination_size": 3,
+      "wall_seconds": 6.734,
+      "status": "success",
+      "before": {
+        "rows": 7554,
+        "columns_including_one": 8381,
+        "nnz_total": 47462
+      },
+      "after": {
+        "rows": 7551,
+        "columns_including_one": 8378,
+        "nnz_total": 47450
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 780
+      },
+      "search_and_verify_seconds": 6.287,
+      "max_accepted_combination": 2
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux4_1.circom",
+      "window_rows": 8,
+      "combination_size": 3,
+      "wall_seconds": 5.944,
+      "status": "success",
+      "before": {
+        "rows": 9,
+        "columns_including_one": 10,
+        "nnz_total": 51
+      },
+      "after": {
+        "rows": 9,
+        "columns_including_one": 10,
+        "nnz_total": 50
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 1,
+        "multi_systems": 3942
+      },
+      "search_and_verify_seconds": 5.527,
+      "max_accepted_combination": 2
+    },
+    {
+      "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_test448.circom",
+      "window_rows": 8,
+      "combination_size": 3,
+      "status": "timeout",
+      "wall_seconds": 15.007
+    }
+  ]
+}

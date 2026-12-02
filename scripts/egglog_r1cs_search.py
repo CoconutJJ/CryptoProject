@@ -5,10 +5,11 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
-from itertools import permutations
+from itertools import combinations, permutations
 import json
 from pathlib import Path
 import struct
+from time import perf_counter
 
 from egglog import EGraph, i64, relation, rule, ruleset, vars_
 from egglog.deconstruct import get_callable_args
@@ -19,6 +20,67 @@ Polynomial = dict[tuple[int, ...], int]
 Row = tuple[Form, Form, Form]
 MAX_WINDOWS, MAX_WINDOW_ROWS, MAX_TERMS, MAX_ROUNDS = 256, 4, 64, 8
 MAX_COMBINATIONS = 2048
+MAX_MULTI_SYSTEMS = 2048
+
+
+def solve_cancellations(matrix, prime):
+    """Solve a square system over the field, rejecting nonunique scales."""
+    size = len(matrix)
+    for column in range(size):
+        pivot = next((i for i in range(column, size) if matrix[i][column]), None)
+        if pivot is None:
+            return None
+        matrix[column], matrix[pivot] = matrix[pivot], matrix[column]
+        inverse = pow(matrix[column][column], -1, prime)
+        matrix[column] = [value * inverse % prime for value in matrix[column]]
+        for row in range(size):
+            if row != column and matrix[row][column]:
+                scale = matrix[row][column]
+                matrix[row] = [(value - scale * pivot_value) % prime
+                               for value, pivot_value in zip(matrix[row], matrix[column])]
+    return tuple(row[-1] for row in matrix)
+
+
+def multi_combinations(windows, polys, prime, size, statistics):
+    """Try sets of terms to cancel with `size - 1` simultaneous scales."""
+    visited = set()
+    trials = 0
+    for window in windows:
+        for target in window:
+            for sources in combinations((row for row in window if row != target), size - 1):
+                if (target, sources) in visited:
+                    continue
+                visited.add((target, sources))
+                if len(visited) > MAX_MULTI_SYSTEMS or trials >= MAX_MULTI_SYSTEMS:
+                    statistics["multi_budget_hits"] += 1
+                    return
+                source_forms = [polys[row] for row in sources]
+                counts = defaultdict(int)
+                for form in [polys[target], *source_forms]:
+                    for term in form:
+                        if term:
+                            counts[term] += 1
+                terms = sorted((term for term, count in counts.items() if count > 1),
+                               key=lambda term: (-len(term), -counts[term], term))
+                if sum(any(form.get(term) for term in terms) for form in source_forms) != len(sources):
+                    continue
+                for selected in combinations(terms, len(sources)):
+                    if trials >= MAX_MULTI_SYSTEMS:
+                        statistics["multi_budget_hits"] += 1
+                        return
+                    trials += 1
+                    statistics["multi_systems"] += 1
+                    matrix = [[form.get(term, 0) for form in source_forms] + [-polys[target].get(term, 0) % prime]
+                              for term in selected]
+                    if not any(row[-1] for row in matrix):
+                        continue
+                    scales = solve_cancellations(matrix, prime)
+                    if scales and all(scales):
+                        yield target, tuple(zip(sources, scales))
+
+
+def combination_sources(combination):
+    return zip(combination[1::2], combination[2::2], strict=True)
 
 
 def add_scaled(target, source, scale, prime):
@@ -191,7 +253,7 @@ class Move:
     window: tuple[int, ...]
     updates: dict[int, Row | None]
     reduction: tuple[int, int, int]
-    combination: tuple[int, int, int] | None
+    combination: tuple[int, ...] | None
     eliminated: tuple[int, Polynomial] | None = None
 
 
@@ -206,8 +268,7 @@ def propose(rows, polys, window, target, value, combination, uses, first_interna
     if saved > 0:
         yield Move(window, {target: replacement}, (0, 0, saved), combination)
 
-    if combination:
-        _, base, _ = combination
+    for base, _ in combination_sources(combination or ()):
         # Cancelling the last use of a private wire can make its original
         # quadratic definition redundant. Retain that definition as a witness map.
         for wire in sorted(used_wires(rows[target]) - used_wires(replacement)):
@@ -258,10 +319,13 @@ def witness_reverse(witness, result, prime):
     return [original[i] for i in range(len(original))]
 
 
-def optimize(rows, prime, wires, first_internal):
+def optimize(rows, prime, wires, first_internal, *, window_rows=MAX_WINDOW_ROWS, combination_size=2):
     """Apply bounded, disjoint moves with a strict improvement in matrix cost."""
+    if combination_size not in (2, 3, 4) or not combination_size <= window_rows <= 32:
+        raise ValueError("combination size must be 2, 3, or 4 and window size must be between it and 32")
     active = dict(enumerate(rows))
     steps, eliminated = [], []
+    statistics = {"pair_budget_hits": 0, "multi_budget_hits": 0, "multi_systems": 0}
     for _ in range(MAX_ROUNDS):
         uses = defaultdict(set)
         for index, row in active.items():
@@ -270,7 +334,7 @@ def optimize(rows, prime, wires, first_internal):
         polys = {i: polynomial(row, prime) for i, row in active.items()
                  if len(row[0]) * len(row[1]) + len(row[2]) <= MAX_TERMS}
         windows = sorted({tuple(sorted(refs)) for wire, refs in uses.items()
-                          if wire >= first_internal and len(refs) <= MAX_WINDOW_ROWS
+                          if wire >= first_internal and len(refs) <= window_rows
                           and refs.issubset(polys)})[:MAX_WINDOWS]
         pairs = defaultdict(list)
         moves = []
@@ -287,6 +351,7 @@ def optimize(rows, prime, wires, first_internal):
             if (target, base, scale) in distinct:
                 continue
             if len(distinct) == MAX_COMBINATIONS:
+                statistics["pair_budget_hits"] += 1
                 break
             distinct.add((target, base, scale))
             value = polys[target].copy()
@@ -294,6 +359,23 @@ def optimize(rows, prime, wires, first_internal):
             for window in pairs[target, base]:
                 moves.extend(propose(active, polys, window, target, value, (target, base, scale),
                                      uses, first_internal, prime))
+        for size in range(3, combination_size + 1):
+            seen = set()
+            for target, sources in multi_combinations(windows, polys, prime, size, statistics):
+                combination = (target, *(item for pair in sources for item in pair))
+                if combination in seen:
+                    continue
+                seen.add(combination)
+                value = polys[target].copy()
+                for source, scale in sources:
+                    add_scaled(value, polys[source], scale, prime)
+                # Preserve every eligible window for this combination so that
+                # elimination can account for uses outside the equation set.
+                participating = {target, *(source for source, _ in sources)}
+                for window in pairs[target, sources[0][0]]:
+                    if participating.issubset(window):
+                        moves.extend(propose(active, polys, window, target, value, combination,
+                                             uses, first_internal, prime))
         if not moves:
             break
         changed = set()
@@ -319,7 +401,8 @@ def optimize(rows, prime, wires, first_internal):
     compact = {wire: index for index, wire in enumerate(remaining)}
     return {"constraints": [tuple({compact[wire]: coeff for wire, coeff in form.items()} for form in row)
                             for row in active.values()],
-            "original_wire_ids": remaining, "eliminated": eliminated, "steps": steps}
+            "original_wire_ids": remaining, "eliminated": eliminated, "steps": steps,
+            "statistics": statistics}
 
 
 def verify_trace(rows, result, prime, wires, first_internal):
@@ -332,10 +415,12 @@ def verify_trace(rows, result, prime, wires, first_internal):
             raise ValueError("rewrite trace does not match its source rows")
         forms = {i: polynomial(row, prime) for i, row in before.items()}
         if step["combination"]:
-            target, base, scale = step["combination"]
-            if target == base:
+            target = step["combination"][0]
+            sources = list(combination_sources(step["combination"]))
+            if not sources or len({target, *(i for i, _ in sources)}) != len(sources) + 1:
                 raise ValueError("row combination is noninvertible")
-            add_scaled(forms[target], forms[base], scale, prime)
+            for base, scale in sources:
+                add_scaled(forms[target], forms[base], scale, prime)
         if step["eliminated"]:
             wire, terms = step["eliminated"]
             expression = dict(terms)
@@ -437,15 +522,27 @@ def metrics(rows, wires):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("r1cs", type=Path)
-    parser.add_argument("--output", type=Path, required=True, help="optimized matrices and rewrite trace")
+    parser.add_argument("--output", type=Path, help="optimized matrices and rewrite trace")
+    parser.add_argument("--summary-only", action="store_true", help="print metrics without writing matrices")
+    parser.add_argument("--window-rows", type=int, default=MAX_WINDOW_ROWS)
+    parser.add_argument("--combination-size", type=int, choices=(2, 3, 4), default=2)
     args = parser.parse_args()
+    if not args.output and not args.summary_only:
+        parser.error("pass --output or --summary-only")
     rows, prime, wires, first_internal = read_circom(args.r1cs)
-    result = optimize(rows, prime, wires, first_internal)
+    started = perf_counter()
+    result = optimize(rows, prime, wires, first_internal, window_rows=args.window_rows,
+                      combination_size=args.combination_size)
     verify_trace(rows, result, prime, wires, first_internal)
     result.update(prime=str(prime), first_internal=first_internal,
                   before=metrics(rows, wires), after=metrics(result["constraints"], len(result["original_wire_ids"])))
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps({key: result[key] for key in ("before", "after")}, indent=2))
+    if args.output:
+        args.output.write_text(json.dumps(result, indent=2) + "\n")
+    summary = {key: result[key] for key in ("before", "after", "statistics")}
+    summary.update(search_and_verify_seconds=round(perf_counter() - started, 3),
+                   max_accepted_combination=max((1 + len(step["combination"]) // 2
+                                                 for step in result["steps"] if step["combination"]), default=0))
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
