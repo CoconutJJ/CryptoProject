@@ -1,0 +1,1107 @@
+[
+  {
+    "source": "benchmarks/circom-benchmarks/applications/BinSum/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 4,
+      "columns_including_one": 8,
+      "nnz_total": 14
+    },
+    "egglog": {
+      "rows": 4,
+      "columns_including_one": 8,
+      "nnz_total": 14
+    },
+    "steps": 0,
+    "compile_seconds": 0.428,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/BitElementMulAny/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 9,
+      "columns_including_one": 15,
+      "nnz_total": 44
+    },
+    "egglog": {
+      "rows": 9,
+      "columns_including_one": 15,
+      "nnz_total": 44
+    },
+    "steps": 0,
+    "compile_seconds": 0.549,
+    "search_and_verify_seconds": 0.047
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/Decoder/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 10,
+      "columns_including_one": 11,
+      "nnz_total": 35
+    },
+    "egglog": {
+      "rows": 10,
+      "columns_including_one": 11,
+      "nnz_total": 35
+    },
+    "steps": 0,
+    "compile_seconds": 0.486,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/Edwards2Montgomery/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "steps": 0,
+    "compile_seconds": 0.447,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/EmulatedAesencSubstituteBytes/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 0,
+      "columns_including_one": 33,
+      "nnz_total": 0
+    },
+    "egglog": {
+      "rows": 0,
+      "columns_including_one": 33,
+      "nnz_total": 0
+    },
+    "steps": 0,
+    "compile_seconds": 0.455,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/FpMultiply/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 1684,
+      "columns_including_one": 1689,
+      "nnz_total": 8876
+    },
+    "egglog": {
+      "rows": 1684,
+      "columns_including_one": 1689,
+      "nnz_total": 8876
+    },
+    "steps": 0,
+    "compile_seconds": 2.905,
+    "search_and_verify_seconds": 0.116
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/LessThanBounded/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 3,
+      "columns_including_one": 6,
+      "nnz_total": 9
+    },
+    "egglog": {
+      "rows": 3,
+      "columns_including_one": 6,
+      "nnz_total": 9
+    },
+    "steps": 0,
+    "compile_seconds": 0.5,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/Montgomery2Edwards/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "steps": 0,
+    "compile_seconds": 0.468,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/MontgomeryAdd/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 3,
+      "columns_including_one": 8,
+      "nnz_total": 16
+    },
+    "egglog": {
+      "rows": 3,
+      "columns_including_one": 8,
+      "nnz_total": 16
+    },
+    "steps": 0,
+    "compile_seconds": 0.413,
+    "search_and_verify_seconds": 0.012
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/MontgomeryDouble/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 4,
+      "columns_including_one": 7,
+      "nnz_total": 18
+    },
+    "egglog": {
+      "rows": 4,
+      "columns_including_one": 7,
+      "nnz_total": 18
+    },
+    "steps": 0,
+    "compile_seconds": 0.372,
+    "search_and_verify_seconds": 0.019
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/Num2Bits/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 256,
+      "columns_including_one": 257,
+      "nnz_total": 1021
+    },
+    "egglog": {
+      "rows": 256,
+      "columns_including_one": 257,
+      "nnz_total": 1021
+    },
+    "steps": 0,
+    "compile_seconds": 0.572,
+    "search_and_verify_seconds": 0.008
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/Num2BitsCheck/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 64,
+      "columns_including_one": 66,
+      "nnz_total": 318
+    },
+    "egglog": {
+      "rows": 64,
+      "columns_including_one": 66,
+      "nnz_total": 318
+    },
+    "steps": 0,
+    "compile_seconds": 0.501,
+    "search_and_verify_seconds": 0.002
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/PointCompress/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 692,
+      "columns_including_one": 686,
+      "nnz_total": 3340
+    },
+    "egglog": {
+      "rows": 686,
+      "columns_including_one": 680,
+      "nnz_total": 3280
+    },
+    "steps": 6,
+    "compile_seconds": 1.102,
+    "search_and_verify_seconds": 2.44
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/SignedFpCarryModP/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 519,
+      "columns_including_one": 519,
+      "nnz_total": 2758
+    },
+    "egglog": {
+      "rows": 519,
+      "columns_including_one": 519,
+      "nnz_total": 2758
+    },
+    "steps": 0,
+    "compile_seconds": 1.271,
+    "search_and_verify_seconds": 0.123
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/Window4/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 38,
+      "columns_including_one": 45,
+      "nnz_total": 215
+    },
+    "egglog": {
+      "rows": 38,
+      "columns_including_one": 45,
+      "nnz_total": 212
+    },
+    "steps": 1,
+    "compile_seconds": 0.838,
+    "search_and_verify_seconds": 0.658
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/WindowMulFix/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 37,
+      "columns_including_one": 43,
+      "nnz_total": 211
+    },
+    "egglog": {
+      "rows": 37,
+      "columns_including_one": 43,
+      "nnz_total": 208
+    },
+    "steps": 1,
+    "compile_seconds": 0.594,
+    "search_and_verify_seconds": 0.543
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/fulladder/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 4,
+      "nnz_total": 6
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 4,
+      "nnz_total": 6
+    },
+    "steps": 0,
+    "compile_seconds": 0.383,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/applications/onlycarry/src/main.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 6
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 6
+    },
+    "steps": 0,
+    "compile_seconds": 0.349,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/aliascheck_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 261,
+      "columns_including_one": 515,
+      "nnz_total": 1566
+    },
+    "egglog": {
+      "rows": 261,
+      "columns_including_one": 515,
+      "nnz_total": 1566
+    },
+    "steps": 0,
+    "compile_seconds": 0.751,
+    "search_and_verify_seconds": 0.006
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/babyadd_tester.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 6,
+      "columns_including_one": 11,
+      "nnz_total": 25
+    },
+    "egglog": {
+      "rows": 6,
+      "columns_including_one": 11,
+      "nnz_total": 25
+    },
+    "steps": 0,
+    "compile_seconds": 0.584,
+    "search_and_verify_seconds": 0.057
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/babycheck_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 3,
+      "columns_including_one": 5,
+      "nnz_total": 11
+    },
+    "egglog": {
+      "rows": 3,
+      "columns_including_one": 5,
+      "nnz_total": 11
+    },
+    "steps": 0,
+    "compile_seconds": 0.388,
+    "search_and_verify_seconds": 0.033
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/babypbk_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 776,
+      "columns_including_one": 777,
+      "nnz_total": 5378
+    },
+    "egglog": {
+      "rows": 776,
+      "columns_including_one": 777,
+      "nnz_total": 5378
+    },
+    "steps": 0,
+    "compile_seconds": 1.714,
+    "search_and_verify_seconds": 1.486
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/binsub_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 49,
+      "columns_including_one": 49,
+      "nnz_total": 241
+    },
+    "egglog": {
+      "rows": 49,
+      "columns_including_one": 49,
+      "nnz_total": 241
+    },
+    "steps": 0,
+    "compile_seconds": 0.52,
+    "search_and_verify_seconds": 0.001
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/constants_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 1,
+      "columns_including_one": 2,
+      "nnz_total": 2
+    },
+    "egglog": {
+      "rows": 1,
+      "columns_including_one": 2,
+      "nnz_total": 2
+    },
+    "steps": 0,
+    "compile_seconds": 0.488,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 7554,
+      "columns_including_one": 8381,
+      "nnz_total": 47462
+    },
+    "egglog": {
+      "rows": 7551,
+      "columns_including_one": 8378,
+      "nnz_total": 47450
+    },
+    "steps": 5,
+    "compile_seconds": 5.29,
+    "search_and_verify_seconds": 16.573
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsamimc_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 5712,
+      "columns_including_one": 5714,
+      "nnz_total": 29308
+    },
+    "egglog": {
+      "rows": 5709,
+      "columns_including_one": 5711,
+      "nnz_total": 29296
+    },
+    "steps": 5,
+    "compile_seconds": 2.77,
+    "search_and_verify_seconds": 6.888
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsaposeidon_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 4217,
+      "columns_including_one": 4217,
+      "nnz_total": 29497
+    },
+    "egglog": {
+      "rows": 4214,
+      "columns_including_one": 4214,
+      "nnz_total": 29485
+    },
+    "steps": 5,
+    "compile_seconds": 4.022,
+    "search_and_verify_seconds": 23.159
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/edwards2montgomery.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "steps": 0,
+    "compile_seconds": 0.629,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmul_min_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 762,
+      "columns_including_one": 1019,
+      "nnz_total": 4583
+    },
+    "egglog": {
+      "rows": 762,
+      "columns_including_one": 1019,
+      "nnz_total": 4583
+    },
+    "steps": 0,
+    "compile_seconds": 2.788,
+    "search_and_verify_seconds": 5.691
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmul_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 1009,
+      "columns_including_one": 1010,
+      "nnz_total": 6556
+    },
+    "egglog": {
+      "rows": 1009,
+      "columns_including_one": 1010,
+      "nnz_total": 6556
+    },
+    "steps": 0,
+    "compile_seconds": 2.265,
+    "search_and_verify_seconds": 5.328
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmul_test_min.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 762,
+      "columns_including_one": 1019,
+      "nnz_total": 4583
+    },
+    "egglog": {
+      "rows": 762,
+      "columns_including_one": 1019,
+      "nnz_total": 4583
+    },
+    "steps": 0,
+    "compile_seconds": 2.226,
+    "search_and_verify_seconds": 5.761
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmulany_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2554,
+      "columns_including_one": 2557,
+      "nnz_total": 12989
+    },
+    "egglog": {
+      "rows": 2554,
+      "columns_including_one": 2557,
+      "nnz_total": 12989
+    },
+    "steps": 0,
+    "compile_seconds": 1.059,
+    "search_and_verify_seconds": 4.54
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmulfix_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 776,
+      "columns_including_one": 777,
+      "nnz_total": 5378
+    },
+    "egglog": {
+      "rows": 776,
+      "columns_including_one": 777,
+      "nnz_total": 5378
+    },
+    "steps": 0,
+    "compile_seconds": 1.481,
+    "search_and_verify_seconds": 3.941
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmulw4table.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 32,
+      "columns_including_one": 33,
+      "nnz_total": 63
+    },
+    "egglog": {
+      "rows": 32,
+      "columns_including_one": 33,
+      "nnz_total": 63
+    },
+    "steps": 0,
+    "compile_seconds": 0.226,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmulw4table_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 31,
+      "columns_including_one": 33,
+      "nnz_total": 61
+    },
+    "egglog": {
+      "rows": 31,
+      "columns_including_one": 33,
+      "nnz_total": 61
+    },
+    "steps": 0,
+    "compile_seconds": 0.236,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/escalarmulw4table_test3.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 31,
+      "columns_including_one": 33,
+      "nnz_total": 61
+    },
+    "egglog": {
+      "rows": 31,
+      "columns_including_one": 33,
+      "nnz_total": 61
+    },
+    "steps": 0,
+    "compile_seconds": 0.28,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/greatereqthan.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 166
+    },
+    "egglog": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 166
+    },
+    "steps": 0,
+    "compile_seconds": 0.398,
+    "search_and_verify_seconds": 0.001
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/greaterthan.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 165
+    },
+    "egglog": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 165
+    },
+    "steps": 0,
+    "compile_seconds": 0.782,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/isequal.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "steps": 0,
+    "compile_seconds": 0.65,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/iszero.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 4,
+      "nnz_total": 6
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 4,
+      "nnz_total": 6
+    },
+    "steps": 0,
+    "compile_seconds": 0.342,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/lesseqthan.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 166
+    },
+    "egglog": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 166
+    },
+    "steps": 0,
+    "compile_seconds": 0.35,
+    "search_and_verify_seconds": 0.001
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/lessthan.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 165
+    },
+    "egglog": {
+      "rows": 33,
+      "columns_including_one": 35,
+      "nnz_total": 165
+    },
+    "steps": 0,
+    "compile_seconds": 0.579,
+    "search_and_verify_seconds": 0.001
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mimc_sponge_hash_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2640,
+      "columns_including_one": 2644,
+      "nnz_total": 14059
+    },
+    "egglog": {
+      "rows": 2640,
+      "columns_including_one": 2644,
+      "nnz_total": 14059
+    },
+    "steps": 0,
+    "compile_seconds": 1.885,
+    "search_and_verify_seconds": 4.674
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mimc_sponge_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 660,
+      "columns_including_one": 664,
+      "nnz_total": 3514
+    },
+    "egglog": {
+      "rows": 660,
+      "columns_including_one": 664,
+      "nnz_total": 3514
+    },
+    "steps": 0,
+    "compile_seconds": 0.777,
+    "search_and_verify_seconds": 5.188
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mimc_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 364,
+      "columns_including_one": 367,
+      "nnz_total": 1636
+    },
+    "egglog": {
+      "rows": 364,
+      "columns_including_one": 367,
+      "nnz_total": 1636
+    },
+    "steps": 0,
+    "compile_seconds": 0.443,
+    "search_and_verify_seconds": 2.524
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/montgomery2edwards.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "egglog": {
+      "rows": 2,
+      "columns_including_one": 5,
+      "nnz_total": 8
+    },
+    "steps": 0,
+    "compile_seconds": 0.199,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/montgomeryadd.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 3,
+      "columns_including_one": 8,
+      "nnz_total": 16
+    },
+    "egglog": {
+      "rows": 3,
+      "columns_including_one": 8,
+      "nnz_total": 16
+    },
+    "steps": 0,
+    "compile_seconds": 0.217,
+    "search_and_verify_seconds": 0.035
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/montgomerydouble.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 4,
+      "columns_including_one": 7,
+      "nnz_total": 18
+    },
+    "egglog": {
+      "rows": 4,
+      "columns_including_one": 7,
+      "nnz_total": 18
+    },
+    "steps": 0,
+    "compile_seconds": 0.42,
+    "search_and_verify_seconds": 0.034
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux1_1.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 1,
+      "columns_including_one": 2,
+      "nnz_total": 4
+    },
+    "egglog": {
+      "rows": 1,
+      "columns_including_one": 2,
+      "nnz_total": 4
+    },
+    "steps": 0,
+    "compile_seconds": 0.429,
+    "search_and_verify_seconds": 0.0
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 3,
+      "columns_including_one": 4,
+      "nnz_total": 15
+    },
+    "egglog": {
+      "rows": 3,
+      "columns_including_one": 4,
+      "nnz_total": 14
+    },
+    "steps": 1,
+    "compile_seconds": 0.468,
+    "search_and_verify_seconds": 0.133
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux3_1.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 5,
+      "columns_including_one": 6,
+      "nnz_total": 28
+    },
+    "egglog": {
+      "rows": 5,
+      "columns_including_one": 6,
+      "nnz_total": 28
+    },
+    "steps": 0,
+    "compile_seconds": 0.508,
+    "search_and_verify_seconds": 0.913
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux4_1.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 9,
+      "columns_including_one": 10,
+      "nnz_total": 51
+    },
+    "egglog": {
+      "rows": 9,
+      "columns_including_one": 10,
+      "nnz_total": 51
+    },
+    "steps": 0,
+    "compile_seconds": 0.769,
+    "search_and_verify_seconds": 1.061
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/pedersen2_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 701,
+      "columns_including_one": 702,
+      "nnz_total": 4755
+    },
+    "egglog": {
+      "rows": 701,
+      "columns_including_one": 702,
+      "nnz_total": 4755
+    },
+    "steps": 0,
+    "compile_seconds": 1.299,
+    "search_and_verify_seconds": 3.014
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/pedersen_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 1996,
+      "columns_including_one": 1997,
+      "nnz_total": 13455
+    },
+    "egglog": {
+      "rows": 1996,
+      "columns_including_one": 1997,
+      "nnz_total": 13455
+    },
+    "steps": 0,
+    "compile_seconds": 5.484,
+    "search_and_verify_seconds": 3.604
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/pointbits_loopback.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 2333,
+      "columns_including_one": 2325,
+      "nnz_total": 15211
+    },
+    "egglog": {
+      "rows": 2333,
+      "columns_including_one": 2325,
+      "nnz_total": 15211
+    },
+    "steps": 0,
+    "compile_seconds": 2.469,
+    "search_and_verify_seconds": 0.114
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/poseidon3_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 240,
+      "columns_including_one": 243,
+      "nnz_total": 3040
+    },
+    "egglog": {
+      "rows": 240,
+      "columns_including_one": 243,
+      "nnz_total": 3040
+    },
+    "steps": 0,
+    "compile_seconds": 1.572,
+    "search_and_verify_seconds": 2.223
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/poseidon6_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 321,
+      "columns_including_one": 327,
+      "nnz_total": 8088
+    },
+    "egglog": {
+      "rows": 321,
+      "columns_including_one": 327,
+      "nnz_total": 8088
+    },
+    "steps": 0,
+    "compile_seconds": 1.289,
+    "search_and_verify_seconds": 2.434
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/poseidonex_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 612,
+      "columns_including_one": 630,
+      "nnz_total": 18707
+    },
+    "egglog": {
+      "rows": 612,
+      "columns_including_one": 630,
+      "nnz_total": 18707
+    },
+    "steps": 0,
+    "compile_seconds": 4.024,
+    "search_and_verify_seconds": 3.418
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_2_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 30134,
+      "columns_including_one": 29823,
+      "nnz_total": 220291
+    },
+    "egglog": {
+      "rows": 30134,
+      "columns_including_one": 29823,
+      "nnz_total": 220291
+    },
+    "steps": 0,
+    "compile_seconds": 11.07,
+    "search_and_verify_seconds": 14.434
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_test448.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 59051,
+      "columns_including_one": 58876,
+      "nnz_total": 372448
+    },
+    "egglog": {
+      "rows": 59051,
+      "columns_including_one": 58876,
+      "nnz_total": 372448
+    },
+    "steps": 0,
+    "compile_seconds": 24.993,
+    "search_and_verify_seconds": 66.036
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_test512.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 59281,
+      "columns_including_one": 59170,
+      "nnz_total": 373895
+    },
+    "egglog": {
+      "rows": 59281,
+      "columns_including_one": 59170,
+      "nnz_total": 373895
+    },
+    "steps": 0,
+    "compile_seconds": 22.307,
+    "search_and_verify_seconds": 65.969
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sign_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 262,
+      "columns_including_one": 516,
+      "nnz_total": 1555
+    },
+    "egglog": {
+      "rows": 262,
+      "columns_including_one": 516,
+      "nnz_total": 1555
+    },
+    "steps": 0,
+    "compile_seconds": 0.969,
+    "search_and_verify_seconds": 0.007
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/smtprocessor10_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 6545,
+      "columns_including_one": 6556,
+      "nnz_total": 74956
+    },
+    "egglog": {
+      "rows": 6545,
+      "columns_including_one": 6556,
+      "nnz_total": 74956
+    },
+    "steps": 0,
+    "compile_seconds": 13.914,
+    "search_and_verify_seconds": 3.858
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/smtverifier10_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 4063,
+      "columns_including_one": 4074,
+      "nnz_total": 44006
+    },
+    "egglog": {
+      "rows": 4063,
+      "columns_including_one": 4074,
+      "nnz_total": 44006
+    },
+    "steps": 0,
+    "compile_seconds": 17.368,
+    "search_and_verify_seconds": 35.683
+  },
+  {
+    "source": "benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sum_test.circom",
+    "status": "success",
+    "circom_O2": {
+      "rows": 97,
+      "columns_including_one": 97,
+      "nnz_total": 481
+    },
+    "egglog": {
+      "rows": 97,
+      "columns_including_one": 97,
+      "nnz_total": 481
+    },
+    "steps": 0,
+    "compile_seconds": 0.579,
+    "search_and_verify_seconds": 0.002
+  }
+]

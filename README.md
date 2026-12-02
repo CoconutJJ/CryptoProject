@@ -212,6 +212,50 @@ python3 scripts/benchmark_mimc7_shifted_state.py /path/to/circom --llzk build/ll
 
 The benchmark uses Node.js to run Circom's generated WebAssembly witness code.
 
+## Experimental R1CS row search
+
+`scripts/egglog_r1cs_search.py` reads the binary R1CS emitted by stock Circom.
+It groups up to four rows connected by a private wire. Egglog finds pairs
+with terms that can cancel. The search tries invertible row combinations,
+factors the resulting quadratic when it fits a single R1CS row, and tries to
+remove private wires with unique definitions. It accepts changes that reduce
+at least one of rows, columns, or nonzeros without increasing the other two.
+The fixed budget covers 256 windows and 2,048 row combinations per round for
+up to eight rounds. Rows with more than 64 polynomial terms before collecting
+like terms are outside the search.
+
+```sh
+circom circuit.circom --O2 --r1cs
+.venv/bin/python scripts/egglog_r1cs_search.py circuit.r1cs --output optimized.json
+```
+
+The output contains the optimized sparse matrices, the original wire IDs,
+formulas to reconstruct eliminated witness values, and the before and after
+rows for each accepted move. The verifier replays those moves over the field
+and checks the original and rewritten relations in both directions. The
+experiment writes JSON and uses the source compiler's witness through the
+reported projection map.
+
+The benchmark runner compiles each source with stock Circom `--O2` before
+passing the emitted R1CS to the search:
+
+```sh
+.venv/bin/python scripts/benchmark_r1cs_search.py /path/to/circom \
+  benchmarks/circom-benchmarks/applications/*/src/main.circom \
+  benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/*.circom \
+  --output /tmp/egglog-r1cs-results.json
+.venv/bin/python -m unittest discover -s tests -p test_r1cs_search.py
+```
+
+Circom 2.2.2 `--O2` compiled all 65 inputs in this experiment. The search
+improved seven circuits, saving 15 rows, 15 columns, and 103 nonzeros in total.
+`PointCompress` went from 692 rows, 686 columns, and 3,340 nonzeros to
+686 rows, 680 columns, and 3,280 nonzeros. The accepted moves cancel terms
+across modular arithmetic constraints and remove six private wires. Three
+witnesses from Circom's generated WebAssembly satisfied every optimized row
+and reconstructed exactly to their original values.
+[Per-circuit results](reports/r1cs-search/results.json)
+
 ## Full benchmark corpus
 
 The corpus runner records per-case baseline and egglog outcomes, timings,
