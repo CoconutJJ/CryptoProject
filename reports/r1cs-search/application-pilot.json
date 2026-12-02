@@ -1,0 +1,619 @@
+{
+  "compiler": [
+    "circom2 npm package 0.2.22",
+    "circom compiler 2.2.2"
+  ],
+  "checked_in_application_trials": {
+    "common_cases": 3,
+    "settings": [
+      {
+        "window_rows": 4,
+        "combination_size": 2,
+        "status": {
+          "success": 5,
+          "timeout": 2
+        },
+        "improved": 2,
+        "improved_common": 1,
+        "common_savings": {
+          "rows": 1,
+          "columns_including_one": 1,
+          "nnz_total": 2
+        },
+        "accepted_at_least_three": 0,
+        "accepted_four": 0,
+        "multi_budget_cases": 0,
+        "p50_wall_seconds": 6.067,
+        "p90_wall_seconds": 15.027
+      },
+      {
+        "window_rows": 8,
+        "combination_size": 2,
+        "status": {
+          "success": 3,
+          "timeout": 4
+        },
+        "improved": 1,
+        "improved_common": 1,
+        "common_savings": {
+          "rows": 2,
+          "columns_including_one": 2,
+          "nnz_total": 2
+        },
+        "accepted_at_least_three": 0,
+        "accepted_four": 0,
+        "multi_budget_cases": 0,
+        "p50_wall_seconds": 15.006,
+        "p90_wall_seconds": 15.016
+      }
+    ],
+    "timeout_seconds": 15.0,
+    "jobs": 4,
+    "compile_failures": [
+      {
+        "source": "benchmarks/circom-benchmarks/applications/maci/src/quadVoteTally_small.circom",
+        "status": "compile_timeout"
+      }
+    ],
+    "trials": [
+      {
+        "source": "benchmarks/circom-benchmarks/applications/Webb-tools/test/poseidon_vanchor_2_2.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "wall_seconds": 5.327,
+        "status": "success",
+        "before": {
+          "rows": 17682,
+          "columns_including_one": 17757,
+          "nnz_total": 254474
+        },
+        "after": {
+          "rows": 17682,
+          "columns_including_one": 17757,
+          "nnz_total": 254474
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 4.453,
+        "max_accepted_combination": 0
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/Webb-tools/test/vanchor_forest_2_2.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "wall_seconds": 6.067,
+        "status": "success",
+        "before": {
+          "rows": 20102,
+          "columns_including_one": 20187,
+          "nnz_total": 283808
+        },
+        "after": {
+          "rows": 20102,
+          "columns_including_one": 20187,
+          "nnz_total": 283808
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 5.151,
+        "max_accepted_combination": 0
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/iden3-core/src/credentialAtomicQueryMTPTest.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "status": "timeout",
+        "wall_seconds": 15.027
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/iden3-core/src/credentialAtomicQuerySigTest.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "status": "timeout",
+        "wall_seconds": 15.01
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/maci/src/updateStateTree_test.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "wall_seconds": 10.525,
+        "status": "success",
+        "before": {
+          "rows": 20083,
+          "columns_including_one": 20067,
+          "nnz_total": 202519
+        },
+        "after": {
+          "rows": 20081,
+          "columns_including_one": 20065,
+          "nnz_total": 202515
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 9.734,
+        "max_accepted_combination": 2
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/maci/src/verifySignature_test.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "wall_seconds": 2.233,
+        "status": "success",
+        "before": {
+          "rows": 5331,
+          "columns_including_one": 5340,
+          "nnz_total": 51662
+        },
+        "after": {
+          "rows": 5331,
+          "columns_including_one": 5340,
+          "nnz_total": 51662
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 1.637,
+        "max_accepted_combination": 0
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/semaphore/src/semaphore.circom",
+        "window_rows": 4,
+        "combination_size": 2,
+        "wall_seconds": 3.729,
+        "status": "success",
+        "before": {
+          "rows": 5554,
+          "columns_including_one": 5579,
+          "nnz_total": 69717
+        },
+        "after": {
+          "rows": 5553,
+          "columns_including_one": 5578,
+          "nnz_total": 69715
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 3.132,
+        "max_accepted_combination": 2
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/Webb-tools/test/poseidon_vanchor_2_2.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "wall_seconds": 7.431,
+        "status": "success",
+        "before": {
+          "rows": 17682,
+          "columns_including_one": 17757,
+          "nnz_total": 254474
+        },
+        "after": {
+          "rows": 17682,
+          "columns_including_one": 17757,
+          "nnz_total": 254474
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 6.566,
+        "max_accepted_combination": 0
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/Webb-tools/test/vanchor_forest_2_2.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "wall_seconds": 8.225,
+        "status": "success",
+        "before": {
+          "rows": 20102,
+          "columns_including_one": 20187,
+          "nnz_total": 283808
+        },
+        "after": {
+          "rows": 20102,
+          "columns_including_one": 20187,
+          "nnz_total": 283808
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 7.32,
+        "max_accepted_combination": 0
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/iden3-core/src/credentialAtomicQueryMTPTest.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "status": "timeout",
+        "wall_seconds": 15.016
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/iden3-core/src/credentialAtomicQuerySigTest.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "status": "timeout",
+        "wall_seconds": 15.01
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/maci/src/updateStateTree_test.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "status": "timeout",
+        "wall_seconds": 15.01
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/maci/src/verifySignature_test.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "status": "timeout",
+        "wall_seconds": 15.006
+      },
+      {
+        "source": "benchmarks/circom-benchmarks/applications/semaphore/src/semaphore.circom",
+        "window_rows": 8,
+        "combination_size": 2,
+        "wall_seconds": 7.31,
+        "status": "success",
+        "before": {
+          "rows": 5554,
+          "columns_including_one": 5579,
+          "nnz_total": 69717
+        },
+        "after": {
+          "rows": 5552,
+          "columns_including_one": 5577,
+          "nnz_total": 69715
+        },
+        "statistics": {
+          "pair_budget_hits": 0,
+          "multi_budget_hits": 0,
+          "multi_systems": 0
+        },
+        "search_and_verify_seconds": 6.7,
+        "max_accepted_combination": 2
+      }
+    ]
+  },
+  "privacy_pools": {
+    "repository": "https://github.com/0xbow-io/privacy-pools-core",
+    "tag": "v1.3.0",
+    "commit": "c312dcd58f6ad085204be61923c49f8065e4e9ae",
+    "circomlib": "2.0.5",
+    "released_r1cs": {
+      "packages/circuits/build/commitment/commitment.r1cs": {
+        "sha256": "3c93dfa4c519cf9336818b7b842e42060fbba15a44b0e1fdb0f254e655dac786",
+        "rows": 1537,
+        "columns_including_one": 1542,
+        "nnz_total": 4857
+      },
+      "packages/circuits/build/merkleTree/merkleTree.r1cs": {
+        "sha256": "13d02166ca92f21e11848ed69318724cd4ef8c96d8074c84959be4e793d7d278",
+        "rows": 16748,
+        "columns_including_one": 16781,
+        "nnz_total": 52965
+      },
+      "packages/circuits/build/withdraw/withdraw.r1cs": {
+        "sha256": "c6eb70ebc6b9a5f3fc7150ffc3dba50b694a431cd2d9380fa5c013e2bcbdf357",
+        "rows": 36832,
+        "columns_including_one": 36901,
+        "nnz_total": 116682
+      }
+    },
+    "released_r1cs_trials": {
+      "common_cases": 0,
+      "settings": [
+        {
+          "window_rows": 4,
+          "combination_size": 2,
+          "status": {
+            "success": 1,
+            "timeout": 2
+          },
+          "improved": 1,
+          "improved_common": 0,
+          "common_savings": {
+            "rows": 0,
+            "columns_including_one": 0,
+            "nnz_total": 0
+          },
+          "accepted_at_least_three": 0,
+          "accepted_four": 0,
+          "multi_budget_cases": 0,
+          "p50_wall_seconds": 15.006,
+          "p90_wall_seconds": 15.008
+        },
+        {
+          "window_rows": 8,
+          "combination_size": 2,
+          "status": {
+            "timeout": 3
+          },
+          "improved": 0,
+          "improved_common": 0,
+          "common_savings": {
+            "rows": 0,
+            "columns_including_one": 0,
+            "nnz_total": 0
+          },
+          "accepted_at_least_three": 0,
+          "accepted_four": 0,
+          "multi_budget_cases": 0,
+          "p50_wall_seconds": 15.008,
+          "p90_wall_seconds": 15.011
+        }
+      ],
+      "timeout_seconds": 15.0,
+      "jobs": 3,
+      "compile_failures": [],
+      "trials": [
+        {
+          "source": "0xbow/privacy-pools-core@v1.3.0/packages/circuits/build/commitment/commitment.r1cs",
+          "window_rows": 4,
+          "combination_size": 2,
+          "wall_seconds": 3.327,
+          "status": "success",
+          "before": {
+            "rows": 1537,
+            "columns_including_one": 1542,
+            "nnz_total": 4857
+          },
+          "after": {
+            "rows": 1446,
+            "columns_including_one": 1451,
+            "nnz_total": 4683
+          },
+          "statistics": {
+            "pair_budget_hits": 0,
+            "multi_budget_hits": 0,
+            "multi_systems": 0
+          },
+          "search_and_verify_seconds": 2.945,
+          "max_accepted_combination": 0
+        },
+        {
+          "source": "0xbow/privacy-pools-core@v1.3.0/packages/circuits/build/merkleTree/merkleTree.r1cs",
+          "window_rows": 4,
+          "combination_size": 2,
+          "status": "timeout",
+          "wall_seconds": 15.006
+        },
+        {
+          "source": "0xbow/privacy-pools-core@v1.3.0/packages/circuits/build/withdraw/withdraw.r1cs",
+          "window_rows": 4,
+          "combination_size": 2,
+          "status": "timeout",
+          "wall_seconds": 15.008
+        },
+        {
+          "source": "0xbow/privacy-pools-core@v1.3.0/packages/circuits/build/commitment/commitment.r1cs",
+          "window_rows": 8,
+          "combination_size": 2,
+          "status": "timeout",
+          "wall_seconds": 15.008
+        },
+        {
+          "source": "0xbow/privacy-pools-core@v1.3.0/packages/circuits/build/merkleTree/merkleTree.r1cs",
+          "window_rows": 8,
+          "combination_size": 2,
+          "status": "timeout",
+          "wall_seconds": 15.005
+        },
+        {
+          "source": "0xbow/privacy-pools-core@v1.3.0/packages/circuits/build/withdraw/withdraw.r1cs",
+          "window_rows": 8,
+          "combination_size": 2,
+          "status": "timeout",
+          "wall_seconds": 15.011
+        }
+      ]
+    },
+    "fresh_o2_trials": {
+      "common_cases": 1,
+      "settings": [
+        {
+          "window_rows": 4,
+          "combination_size": 2,
+          "status": {
+            "success": 2
+          },
+          "improved": 1,
+          "improved_common": 0,
+          "common_savings": {
+            "rows": 0,
+            "columns_including_one": 0,
+            "nnz_total": 0
+          },
+          "accepted_at_least_three": 0,
+          "accepted_four": 0,
+          "multi_budget_cases": 0,
+          "p50_wall_seconds": 1.129,
+          "p90_wall_seconds": 11.907
+        },
+        {
+          "window_rows": 8,
+          "combination_size": 2,
+          "status": {
+            "success": 1,
+            "timeout": 1
+          },
+          "improved": 1,
+          "improved_common": 1,
+          "common_savings": {
+            "rows": 1,
+            "columns_including_one": 1,
+            "nnz_total": 0
+          },
+          "accepted_at_least_three": 0,
+          "accepted_four": 0,
+          "multi_budget_cases": 0,
+          "p50_wall_seconds": 2.748,
+          "p90_wall_seconds": 15.008
+        }
+      ],
+      "timeout_seconds": 15.0,
+      "jobs": 2,
+      "compile_failures": [],
+      "trials": [
+        {
+          "source": "commitment-benchmark.circom",
+          "window_rows": 4,
+          "combination_size": 2,
+          "wall_seconds": 1.129,
+          "status": "success",
+          "before": {
+            "rows": 714,
+            "columns_including_one": 719,
+            "nnz_total": 9012
+          },
+          "after": {
+            "rows": 714,
+            "columns_including_one": 719,
+            "nnz_total": 9012
+          },
+          "statistics": {
+            "pair_budget_hits": 0,
+            "multi_budget_hits": 0,
+            "multi_systems": 0
+          },
+          "search_and_verify_seconds": 0.732,
+          "max_accepted_combination": 0
+        },
+        {
+          "source": "withdraw-benchmark.circom",
+          "window_rows": 4,
+          "combination_size": 2,
+          "wall_seconds": 11.907,
+          "status": "success",
+          "before": {
+            "rows": 17442,
+            "columns_including_one": 17513,
+            "nnz_total": 215714
+          },
+          "after": {
+            "rows": 17412,
+            "columns_including_one": 17483,
+            "nnz_total": 215684
+          },
+          "statistics": {
+            "pair_budget_hits": 0,
+            "multi_budget_hits": 0,
+            "multi_systems": 0
+          },
+          "search_and_verify_seconds": 11.253,
+          "max_accepted_combination": 2
+        },
+        {
+          "source": "commitment-benchmark.circom",
+          "window_rows": 8,
+          "combination_size": 2,
+          "wall_seconds": 2.748,
+          "status": "success",
+          "before": {
+            "rows": 714,
+            "columns_including_one": 719,
+            "nnz_total": 9012
+          },
+          "after": {
+            "rows": 713,
+            "columns_including_one": 718,
+            "nnz_total": 9012
+          },
+          "statistics": {
+            "pair_budget_hits": 0,
+            "multi_budget_hits": 0,
+            "multi_systems": 0
+          },
+          "search_and_verify_seconds": 2.353,
+          "max_accepted_combination": 2
+        },
+        {
+          "source": "withdraw-benchmark.circom",
+          "window_rows": 8,
+          "combination_size": 2,
+          "status": "timeout",
+          "wall_seconds": 15.008
+        }
+      ]
+    },
+    "fresh_o2_wrappers": {
+      "withdraw-benchmark.circom": "pragma circom 2.2.0;\ninclude \"./packages/circuits/circuits/withdraw.circom\";\ncomponent main {public [withdrawnValue, stateRoot, stateTreeDepth, ASPRoot, ASPTreeDepth, context]} = Withdraw(32);\n",
+      "commitment-benchmark.circom": "pragma circom 2.2.0;\ninclude \"./packages/circuits/circuits/commitment.circom\";\ncomponent main {public [value, label]} = CommitmentHasher();\n"
+    },
+    "fresh_o2_withdraw_r1cs": {
+      "sha256": "148de2ffdce53490007bec31fba36993db24828174c29dc6d1158ca9f3322b57",
+      "rows": 17442,
+      "columns_including_one": 17513,
+      "nnz_total": 215714
+    },
+    "fresh_o2_withdraw_repeat": {
+      "before": {
+        "rows": 17442,
+        "columns_including_one": 17513,
+        "nnz_total": 215714
+      },
+      "after": {
+        "rows": 17412,
+        "columns_including_one": 17483,
+        "nnz_total": 215684
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      },
+      "search_and_verify_seconds": 8.906,
+      "max_accepted_combination": 2,
+      "steps": 60,
+      "eliminated_wire_names": [
+        "main.ASPRootChecker.nodes[1]",
+        "main.ASPRootChecker.nodes[3]",
+        "main.ASPRootChecker.nodes[5]",
+        "main.ASPRootChecker.nodes[7]",
+        "main.ASPRootChecker.nodes[9]",
+        "main.ASPRootChecker.nodes[11]",
+        "main.ASPRootChecker.nodes[13]",
+        "main.ASPRootChecker.nodes[15]",
+        "main.ASPRootChecker.nodes[17]",
+        "main.ASPRootChecker.nodes[19]",
+        "main.ASPRootChecker.nodes[21]",
+        "main.ASPRootChecker.nodes[23]",
+        "main.ASPRootChecker.nodes[25]",
+        "main.ASPRootChecker.nodes[27]",
+        "main.ASPRootChecker.nodes[29]",
+        "main.ASPRootChecker.nodes[2]",
+        "main.ASPRootChecker.nodes[4]",
+        "main.ASPRootChecker.nodes[6]",
+        "main.ASPRootChecker.nodes[8]",
+        "main.ASPRootChecker.nodes[10]",
+        "main.ASPRootChecker.nodes[12]",
+        "main.ASPRootChecker.nodes[14]",
+        "main.ASPRootChecker.nodes[16]",
+        "main.ASPRootChecker.nodes[18]",
+        "main.ASPRootChecker.nodes[20]",
+        "main.ASPRootChecker.nodes[22]",
+        "main.ASPRootChecker.nodes[24]",
+        "main.ASPRootChecker.nodes[26]",
+        "main.ASPRootChecker.nodes[28]",
+        "main.ASPRootChecker.nodes[30]"
+      ]
+    }
+  }
+}
