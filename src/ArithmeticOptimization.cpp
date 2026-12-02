@@ -1,6 +1,7 @@
 // Pure field peepholes and staged, multi-root egglog optimization before R1CS.
 #include "zkcompiler/Transforms/Passes.h"
 
+#include "llzk/Dialect/Constrain/IR/Ops.h"
 #include "llzk/Dialect/Felt/IR/Ops.h"
 #include "llzk/Dialect/Function/IR/Ops.h"
 #include "llzk/Transforms/LLZKTransformationPassPipelines.h"
@@ -231,13 +232,20 @@ struct ExpressionGroup {
 
   llvm::json::Object serialize() {
     llvm::json::Array rootIds;
-    for (Value root : roots)
+    llvm::json::Array constraintRoots;
+    for (auto [index, root] : llvm::enumerate(roots)) {
       rootIds.push_back(static_cast<int64_t>(nodeIds.lookup(root)));
+      if (llvm::any_of(rootUses[index], [](OpOperand *use) {
+            return isa<llzk::constrain::EmitEqualityOp>(use->getOwner());
+          }))
+        constraintRoots.push_back(static_cast<int64_t>(index));
+    }
     return llvm::json::Object{
         {"modulus",
          type.hasField() ? formatInteger(type.getField().prime()) : ""},
         {"nodes", std::move(nodes)},
-        {"roots", std::move(rootIds)}};
+        {"roots", std::move(rootIds)},
+        {"constraint_roots", std::move(constraintRoots)}};
   }
 };
 

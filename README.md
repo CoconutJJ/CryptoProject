@@ -110,8 +110,9 @@ the worker. Missing dependencies, timeouts, or malformed responses fail the pass
 Directed peepholes perform constant folding, neutral/absorbing element
 elimination, subtraction of identical values, double negation, and additive
 cancellation. These cheap rules run before saturation and after extraction.
-Factoring, distribution, commutation, and reassociation live inside egglog so
-that different expression shapes can coexist without a rewrite loop.
+Egglog factors sums and differences of products, commutes products to expose
+shared factors, and regroups repeated factors to share squares. The search
+avoids general distributive expansion and reassociation.
 
 Each straight-line block and field type gets an independent e-graph. Only
 `felt.const`, `felt.add`, `felt.sub`, `felt.mul`, and `felt.neg` are imported.
@@ -122,14 +123,15 @@ integer-overflow, comparison, range, or Boolean-specific identities are assumed.
 Known fields use arbitrary-precision coefficients reduced modulo their prime;
 unspecified fields use exact integer coefficients and universal ring identities.
 
-Extraction considers all roots of a group together. It compares egglog's tree
-and greedy DAG extractors with the original DAG, counts shared emitted terms
-once, and selects the lowest proxy cost. The defaults charge 1000 for nonlinear
-multiplication and 1 for addition, negation, or multiplication by a constant.
-An original-DAG fallback prevents regression in this proxy. This is a heuristic,
-not globally optimal extraction or a calibrated weighted cost of R1CS rows,
-columns, and nonzeros. Those backend-dependent costs still need calibration;
-the proxy does not guarantee improvement in every actual matrix metric.
+Extraction considers all roots of a group together. Egglog's tree and greedy DAG
+extractors generate candidates using the arithmetic weights (1000 for nonlinear
+multiplication and 1 for addition, negation, or multiplication by a constant).
+The final selection compares both candidates with the original DAG. It first
+minimizes the estimated number of auxiliary wires and defining rows needed to
+fit one product per row, counting shared intermediates once. Only expressions
+feeding an equality are included in this estimate, and each side is modeled
+independently. Arithmetic cost breaks ties and guides rewrites of other
+expressions. Actual row, column, and nonzero counts come from R1CS lowering.
 
 The pass checks leaf dominance before rebuilding expressions at their uses.
 The struct witness `@compute` is not exported to egglog; LLZK generates the

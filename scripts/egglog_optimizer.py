@@ -41,6 +41,46 @@ def bigint(value: int | str) -> BigInt:
     return BigInt.from_string(str(value))
 
 
+def estimate_auxiliaries(nodes, roots):
+    """Estimate shared temporaries needed to fit one product per R1CS row."""
+    reachable = set(roots)
+    if not reachable:
+        return 0
+    for index in range(len(nodes) - 1, -1, -1):
+        if index in reachable:
+            reachable.update(nodes[index].get("args", ()))
+    # Degree after cutting subexpressions into auxiliary wires. A row can
+    # keep one quadratic product inline; any product used as a factor needs
+    # its own wire so that each factor is linear.
+    degrees = [0] * len(nodes)
+    materialized = set()
+    for index, node in enumerate(nodes):
+        if index not in reachable:
+            continue
+        op = node["op"]
+        if op in ("const", "leaf"):
+            degree = int(op == "leaf")
+        elif op == "neg":
+            degree = degrees[node["args"][0]]
+        else:
+            lhs, rhs = node["args"]
+            left, right = degrees[lhs], degrees[rhs]
+            if op == "add":
+                if left == right == 2:
+                    materialized.add(lhs)
+                degree = max(left, right)
+            elif min(left, right) == 0:
+                degree = max(left, right)
+            else:
+                if left == 2:
+                    materialized.add(lhs)
+                if right == 2:
+                    materialized.add(rhs)
+                degree = 2
+        degrees[index] = degree
+    return len(materialized)
+
+
 def optimize_group(group: dict, options: dict) -> dict:
     modulus = int(group["modulus"]) if group.get("modulus") else None
     if modulus is not None and modulus < 2:
@@ -52,23 +92,25 @@ def optimize_group(group: dict, options: dict) -> dict:
     zero, one = Term.num(bigint(0)), Term.num(bigint(1))
     folded = (lambda value: (value % p + p) % p) if modulus else (lambda value: value)
     simplifications = ruleset(
-        rewrite(a + zero).to(a), rewrite(a * one).to(a),
-        rewrite(a * zero).to(zero), rewrite(a + -a).to(zero),
+        rewrite(a + zero).to(a), rewrite(zero + a).to(a),
+        rewrite(a * one).to(a), rewrite(a * zero).to(zero),
+        rewrite(a + -a).to(zero), rewrite(-a + a).to(zero),
         rewrite(-(-a)).to(a),
         rewrite(Term.num(n) + Term.num(m)).to(Term.num(folded(n + m))),
         rewrite(Term.num(n) * Term.num(m)).to(Term.num(folded(n * m))),
         rewrite(-Term.num(n)).to(Term.num(folded(BigInt(0) - n))),
         rule(eq(x).to(Term.num(n))).then(set_(known_constant(x)).to(n)),
     )
-    alternatives = ruleset(
-        rewrite(a + b).to(b + a), rewrite(a * b).to(b * a),
-        rewrite((a + b) + c).to(a + (b + c)),
-        rewrite(a + (b + c)).to((a + b) + c),
-        rewrite((a * b) * c).to(a * (b * c)),
-        rewrite(a * (b * c)).to((a * b) * c),
+    r1cs_rewrites = ruleset(
+        # A common factor fits two products into one row. Commuting products
+        # exposes factors on either side and lets roots share swapped products.
+        rewrite(a * b).to(b * a),
         rewrite(a * b + a * c).to(a * (b + c)),
-        rewrite(a * (b + c)).to(a * b + a * c),
-        rewrite(-(a + b)).to(-a + -b),
+        rewrite(a * b + -(a * c)).to(a * (b + -c)),
+        rewrite(-(a * b) + a * c).to(a * (-b + c)),
+        # Reassociate repeated factors to expose a shareable square, without
+        # enumerating parenthesizations of arbitrary products.
+        rewrite((a * b) * b).to(a * (b * b)),
         rewrite(a * -b).to(-(a * b)),
     )
     terms = []
@@ -91,6 +133,7 @@ def optimize_group(group: dict, options: dict) -> dict:
             raise ValueError(f"Unsupported input operation: {op}")
         terms.append(term)
     original_roots = [terms[i] for i in group["roots"]]
+    constraint_roots = group.get("constraint_roots", range(len(original_roots)))
     graph = EGraph()
     bundle = Vec[Term](*original_roots)
     graph.register(bundle)
@@ -111,8 +154,7 @@ def optimize_group(group: dict, options: dict) -> dict:
     iterations = 0
     limit_hit = False
     for _ in range(int(options.get("iterations", 4))):
-        graph.run(simplifications * 2)
-        report = graph.run(alternatives)
+        report = graph.run(simplifications * 2 + r1cs_rewrites)
         iterations += 1
         if sum(size for _, size in graph.all_function_sizes()) > int(options.get("max_nodes", 30000)):
             limit_hit = True
@@ -160,7 +202,9 @@ def optimize_group(group: dict, options: dict) -> dict:
                 score += linear_cost if any(j in constants for j in node["args"]) else nonlinear_cost
             elif node["op"] in ("add", "neg"):
                 score += linear_cost
-        return {"nodes": nodes, "roots": result_roots, "score": score}
+        return {"nodes": nodes, "roots": result_roots, "score": score,
+                "estimated_auxiliaries": estimate_auxiliaries(
+                    nodes, (result_roots[i] for i in constraint_roots))}
 
     candidates = [encode(original_roots)]
     for mode in ("tree", "greedy-dag"):
@@ -168,9 +212,11 @@ def optimize_group(group: dict, options: dict) -> dict:
         # Ask egglog to check every extracted root against its original e-class.
         graph.check(*(eq(a).to(b) for a, b in zip(original_roots, extracted, strict=True)))
         candidates.append(encode(extracted))
-    result = min(candidates, key=lambda candidate: (candidate["score"], len(candidate["nodes"])))
+    result = min(candidates, key=lambda candidate: (
+        candidate["estimated_auxiliaries"], candidate["score"], len(candidate["nodes"])))
     result["statistics"] = {"iterations": iterations, "node_limit_hit": limit_hit,
-                            "input_score": candidates[0]["score"], "output_score": result["score"]}
+                            "input_score": candidates[0]["score"], "output_score": result["score"],
+                            "input_estimated_auxiliaries": candidates[0]["estimated_auxiliaries"]}
     return result
 
 

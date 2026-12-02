@@ -127,12 +127,49 @@ class OptimizerTests(unittest.TestCase):
                 group = {"modulus": str(prime) if prime else "", "nodes": nodes,
                          "roots": [len(nodes) - 1, len(nodes) - 2, len(nodes) - 3]}
                 output = optimize_group(group, {"iterations": 3, "max_nodes": 3000})
-                self.assertLessEqual(output["score"], output["statistics"]["input_score"])
+                statistics = output["statistics"]
+                self.assertLessEqual(
+                    (output["estimated_auxiliaries"], output["score"]),
+                    (statistics["input_estimated_auxiliaries"], statistics["input_score"]),
+                )
                 for _ in range(12):
                     modulus = prime or 101
                     inputs = [rng.randrange(modulus) for _ in range(3)]
                     self.assertEqual(evaluate_dag(group, inputs, modulus),
                                      evaluate_dag(output, inputs, modulus))
+
+    def test_worker_factors_differences_and_shares_powers(self):
+        leaves = [{"op": "leaf", "leaf": i} for i in range(3)]
+        difference = leaves + [
+            {"op": "mul", "args": [0, 1]}, {"op": "mul", "args": [2, 0]},
+            {"op": "sub", "args": [3, 4]},
+        ]
+        seventh_power = leaves[:1] + [{"op": "mul", "args": [i, 0]} for i in range(6)]
+        for nodes, expected_auxiliaries, expected_products in (
+            (difference, 0, 1), (seventh_power, 3, 4),
+        ):
+            with self.subTest(expected_products=expected_products):
+                group = {"modulus": "7", "nodes": nodes, "roots": [len(nodes) - 1]}
+                output = optimize_group(group, {})
+                self.assertEqual(output["estimated_auxiliaries"], expected_auxiliaries)
+                self.assertEqual(sum(node["op"] == "mul" for node in output["nodes"]),
+                                 expected_products)
+                for vector in itertools.product(range(7), repeat=3):
+                    self.assertEqual(evaluate_dag(group, vector, 7),
+                                     evaluate_dag(output, vector, 7))
+
+    def test_worker_prefers_fewer_auxiliaries_over_arithmetic_sharing(self):
+        nodes = [{"op": "leaf", "leaf": i} for i in range(3)]
+        nodes += [{"op": "mul", "args": [0, 1]}, {"op": "mul", "args": [0, 2]},
+                  {"op": "add", "args": [3, 4]}]
+        # Both products have their own uses. Keeping them shared in the sum
+        # saves a multiplication but requires an auxiliary in that equation.
+        group = {"nodes": nodes, "roots": [3, 4, 5]}
+        output = optimize_group(group, {})
+        statistics = output["statistics"]
+        self.assertEqual(statistics["input_estimated_auxiliaries"], 1)
+        self.assertEqual(output["estimated_auxiliaries"], 0)
+        self.assertGreater(output["score"], statistics["input_score"])
 
     def test_shared_roots_and_dominance(self):
         source = function("""%a = felt.mul %x, %y : !F, !F
@@ -248,7 +285,10 @@ Path(sys.argv[2]).write_text(json.dumps({"groups": [{
         self.assertEqual(report["egglog"]["rows"], 365)
         self.assertEqual(report["egglog"]["columns_including_one"], 368)
         self.assertEqual(report["egglog"]["nnz_total"], 1638)
-        self.assertEqual(report["egglog"], report["manual_chain_with_cleanup"])
+        # Commuting a product can move coefficients between A and B.
+        for metric, expected in report["manual_chain_with_cleanup"].items():
+            if metric not in ("nnz_A", "nnz_B"):
+                self.assertEqual(report["egglog"][metric], expected, metric)
 
 
 if __name__ == "__main__":
