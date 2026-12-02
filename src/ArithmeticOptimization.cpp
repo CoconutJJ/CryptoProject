@@ -1,16 +1,22 @@
 // Pure field peepholes and staged, multi-root egglog optimization before R1CS.
 #include "zkcompiler/Transforms/Passes.h"
 
+#include "llzk/Dialect/Array/IR/Ops.h"
 #include "llzk/Dialect/Constrain/IR/Ops.h"
 #include "llzk/Dialect/Felt/IR/Ops.h"
 #include "llzk/Dialect/Function/IR/Ops.h"
+#include "llzk/Dialect/Struct/IR/Ops.h"
 #include "llzk/Transforms/LLZKTransformationPassPipelines.h"
 #include "llzk/Util/DynamicAPIntHelper.h"
 #include "llzk/Util/Field.h"
+#include "llzk/Util/LLZKLayout.h"
+#include "llzk/Util/SymbolHelper.h"
 #include "r1cs/Transforms/TransformationPasses.h"
 
+#include <mlir/Dialect/Arith/IR/Arith.h>
 #include <mlir/IR/BuiltinOps.h>
 #include <mlir/IR/Dominance.h>
+#include <mlir/IR/Matchers.h>
 #include <mlir/Pass/Pass.h>
 #include <mlir/Pass/PassManager.h>
 #include <mlir/Transforms/GreedyPatternRewriteDriver.h>
@@ -24,6 +30,9 @@
 #include <llvm/Support/MemoryBuffer.h>
 #include <llvm/Support/Path.h>
 #include <llvm/Support/Program.h>
+
+#include <algorithm>
+#include <utility>
 
 using namespace mlir;
 using namespace llzk::felt;
@@ -228,6 +237,38 @@ struct ExpressionGroup {
     roots.push_back(value);
     rootUses.push_back(std::move(uses));
     importValue(value);
+  }
+
+  bool fitsRankOneRows() const {
+    if (!llvm::all_of(rootUses, [](const auto &uses) {
+          return llvm::all_of(uses, [](OpOperand *use) {
+            return isa<llzk::constrain::EmitEqualityOp>(use->getOwner());
+          });
+        }))
+      return false;
+    SmallVector<unsigned> degrees;
+    for (const auto &node : nodes) {
+      const auto &object = *node.getAsObject();
+      StringRef op = *object.getString("op");
+      unsigned degree = op == "leaf" ? 1 : 0;
+      if (const auto *args = object.getArray("args")) {
+        degree = degrees[*args->front().getAsInteger()];
+        if (args->size() == 2) {
+          unsigned right = degrees[*args->back().getAsInteger()];
+          if (op == "mul") {
+            degree += right;
+          } else {
+            if (degree == 2 && right == 2)
+              return false;
+            degree = std::max(degree, right);
+          }
+        }
+      }
+      if (degree > 2)
+        return false;
+      degrees.push_back(degree);
+    }
+    return true;
   }
 
   llvm::json::Object serialize() {
@@ -654,7 +695,9 @@ class EgglogPass : public PassWrapper<EgglogPass, OperationPass<ModuleOp>> {
 public:
   MLIR_DEFINE_EXPLICIT_INTERNAL_INLINE_TYPE_ID(EgglogPass)
   EgglogPass() = default;
-  EgglogPass(const EgglogPass &other) : PassWrapper(other) {}
+  explicit EgglogPass(bool skipRankOne) : skipRankOne(skipRankOne) {}
+  EgglogPass(const EgglogPass &other)
+      : PassWrapper(other), skipRankOne(other.skipRankOne) {}
   StringRef getArgument() const final { return "zk-egglog-opt"; }
   StringRef getDescription() const final {
     return "Optimize pure field DAGs with egglog equality saturation";
@@ -666,6 +709,9 @@ public:
       return signalPassFailure();
 
     ExpressionGroups groups = collectExpressions(module);
+    if (skipRankOne)
+      llvm::erase_if(
+          groups, [](const auto &group) { return group->fitsRankOneRows(); });
     if (groups.empty())
       return;
     if (failed(validateInputBudgets(groups, options.maxNodes, module)))
@@ -679,6 +725,8 @@ public:
   }
 
 private:
+  bool skipRankOne = false;
+
   EgglogOptions getWorkerOptions() const {
     return {python,  worker,        iterations, maxNodes,
             timeout, nonlinearCost, linearCost};
@@ -708,6 +756,308 @@ private:
                               llvm::cl::init(1)};
 };
 
+using llzk::component::MemberReadOp;
+using llzk::component::MemberWriteOp;
+using llzk::constrain::EmitEqualityOp;
+
+struct WireStorage {
+  MemberReadOp member;
+  int64_t index = -1;
+};
+
+/// Support direct scalar reads and unaliased, statically indexed felt arrays.
+DenseMap<Value, WireStorage>
+collectPrivateWires(llzk::component::StructDefOp main, Block &block,
+                    Value instance, Block &compute) {
+  DenseMap<StringAttr, unsigned> initializations;
+  for (Operation *use : instance.getUsers()) {
+    if (auto write = dyn_cast<MemberWriteOp>(use)) {
+      if (write->getBlock() != &compute || write.getComponent() != instance)
+        return DenseMap<Value, WireStorage>();
+      ++initializations[write.getMemberNameAttr().getAttr()];
+    } else if (!isa<MemberReadOp, llzk::function::ReturnOp>(use)) {
+      return DenseMap<Value, WireStorage>();
+    }
+  }
+
+  DenseMap<Value, WireStorage> wires;
+  llvm::DenseSet<StringAttr> seen;
+  for (Operation *use : block.getArgument(0).getUsers()) {
+    auto read = dyn_cast<MemberReadOp>(use);
+    if (!read || read.getComponent() != block.getArgument(0) ||
+        read.getTableOffset() || !read.getMapOperands().empty() ||
+        !seen.insert(read.getMemberNameAttr().getAttr()).second)
+      return DenseMap<Value, WireStorage>();
+    StringAttr name = read.getMemberNameAttr().getAttr();
+    auto member = main.getMemberDef(name);
+    if (!member || !llzk::isLayoutSignalMember(member, true) ||
+        member.hasPublicAttr() || initializations.lookup(name) != 1)
+      continue;
+    if (isa<FeltType>(read.getType())) {
+      wires[read.getResult()] = {read};
+      continue;
+    }
+    auto array = dyn_cast<llzk::array::ArrayType>(read.getType());
+    if (!array || !array.hasStaticShape() || array.getRank() != 1 ||
+        !isa<FeltType>(array.getElementType()))
+      continue;
+    llvm::DenseMap<int64_t, Value> elements;
+    for (Operation *arrayUse : read->getUsers()) {
+      auto element = dyn_cast<llzk::array::ReadArrayOp>(arrayUse);
+      APInt index;
+      if (!element || element.getIndices().size() != 1 ||
+          !matchPattern(element.getIndices().front(), m_ConstantInt(&index)) ||
+          !index.isSignedIntN(64) || index.isNegative() ||
+          index.getSExtValue() >= array.getShape()[0] ||
+          !elements.try_emplace(index.getSExtValue(), element.getResult())
+               .second) {
+        elements.clear();
+        break;
+      }
+    }
+    if (std::cmp_equal(elements.size(), array.getShape()[0])) {
+      for (auto [index, element] : elements)
+        wires[element] = {read, index};
+    }
+  }
+  return wires;
+}
+
+struct WireShift {
+  Value expression;
+  Value wire;
+  BlockArgument input;
+  FeltConstantOp constant;
+  EmitEqualityOp definition;
+  unsigned wireOperand;
+};
+
+std::optional<WireShift> validateWireShift(Value expression, Value wire,
+                                           BlockArgument input,
+                                           FeltConstantOp constant) {
+  // Independently check the worker's proposed identity and isolate the old
+  // wire's uses. An accepted shift changes a definition and all of its uses.
+  SmallVector<Value, 4> pending{expression}, leaves;
+  llvm::DenseSet<Operation *> additions;
+  while (!pending.empty()) {
+    Value current = pending.pop_back_val();
+    if (auto add = current.getDefiningOp<AddFeltOp>()) {
+      if (!additions.insert(add).second || additions.size() > 2 ||
+          (current != expression && !current.hasOneUse()))
+        return std::nullopt;
+      pending.append(add->operand_begin(), add->operand_end());
+    } else {
+      leaves.push_back(current);
+    }
+  }
+  SmallVector<Value, 3> expected{wire};
+  if (input)
+    expected.push_back(input);
+  if (constant)
+    expected.push_back(constant.getResult());
+  if (expected.size() < 2 ||
+      !std::is_permutation(leaves.begin(), leaves.end(), expected.begin(),
+                           expected.end()))
+    return std::nullopt;
+
+  EmitEqualityOp definition;
+  unsigned wireOperand = 0;
+  for (OpOperand &use : wire.getUses()) {
+    if (additions.contains(use.getOwner()))
+      continue;
+    auto equality = dyn_cast<EmitEqualityOp>(use.getOwner());
+    if (!equality || definition)
+      return std::nullopt;
+    wireOperand = use.getOperandNumber();
+    auto product =
+        equality->getOperand(1 - wireOperand).getDefiningOp<MulFeltOp>();
+    if (!product || llvm::any_of(product->getOperands(), [](Value value) {
+          return value.getDefiningOp<FeltConstantOp>() != nullptr;
+        }))
+      return std::nullopt;
+    definition = equality;
+  }
+
+  // Charge the added coefficients once at the defining row. Require their
+  // removal from multiple nonlinear product factors in the consuming rows.
+  if (!definition || llvm::range_size(expression.getUses()) < 2 ||
+      !llvm::all_of(expression.getUses(), [&](OpOperand &use) {
+        auto product = dyn_cast<MulFeltOp>(use.getOwner());
+        return product &&
+               llvm::all_of(product->getOperands(), [&](Value value) {
+                 return value == expression || isa<BlockArgument>(value) ||
+                        value.getDefiningOp<MemberReadOp>() ||
+                        value.getDefiningOp<llzk::array::ReadArrayOp>();
+               });
+      }))
+    return std::nullopt;
+  return WireShift{expression, wire, input, constant, definition, wireOperand};
+}
+
+Value addShift(OpBuilder &builder, Location loc, Value value,
+               const WireShift &shift, Block *compute = nullptr) {
+  if (shift.input) {
+    Value input = compute ? compute->getArgument(shift.input.getArgNumber() - 1)
+                          : shift.input;
+    value = AddFeltOp::create(builder, loc, value.getType(), value, input);
+  }
+  if (shift.constant) {
+    Value constant = shift.constant->getResult(0);
+    if (compute)
+      constant = builder.clone(*shift.constant)->getResult(0);
+    value = AddFeltOp::create(builder, loc, value.getType(), value, constant);
+  }
+  return value;
+}
+
+class EgglogWireShiftPass
+    : public PassWrapper<EgglogWireShiftPass, OperationPass<ModuleOp>> {
+public:
+  MLIR_DEFINE_EXPLICIT_INTERNAL_INLINE_TYPE_ID(EgglogWireShiftPass)
+
+  void runOnOperation() override {
+    ModuleOp module = getOperation();
+    SymbolTableCollection tables;
+    auto found = llzk::getMainInstanceDef(tables, module);
+    if (failed(found) || !*found)
+      return;
+    auto main = found->get();
+    auto compute = main.getComputeFuncOp();
+    auto constrain = main.getConstrainFuncOp();
+    if (!compute || !constrain || !compute.getBody().hasOneBlock() ||
+        !constrain.getBody().hasOneBlock() ||
+        compute.getNumArguments() + 1 != constrain.getNumArguments())
+      return;
+    Block &computeBlock = compute.getBody().front();
+    Block &block = constrain.getBody().front();
+    auto ret = dyn_cast<llzk::function::ReturnOp>(computeBlock.getTerminator());
+    if (!ret || ret->getNumOperands() != 1 ||
+        !ret->getOperand(0).getDefiningOp<llzk::component::CreateStructOp>() ||
+        llvm::any_of(block,
+                     [](Operation &op) { return op.getNumRegions() != 0; }))
+      return;
+    Value instance = ret->getOperand(0);
+    auto wires = collectPrivateWires(main, block, instance, computeBlock);
+    if (wires.empty())
+      return;
+
+    llvm::MapVector<Value, int64_t> ids;
+    auto id = [&](Value value) {
+      return ids.try_emplace(value, ids.size()).first->second;
+    };
+    llvm::json::Array adds, constants, inputs, privateWires;
+    for (BlockArgument arg : block.getArguments().drop_front()) {
+      if (isa<FeltType>(arg.getType()) &&
+          arg.getType() ==
+              computeBlock.getArgument(arg.getArgNumber() - 1).getType())
+        inputs.push_back(id(arg));
+    }
+    for (Operation &op : block) {
+      if (op.getNumResults() == 1 && wires.contains(op.getResult(0)))
+        privateWires.push_back(id(op.getResult(0)));
+      if (auto constant = dyn_cast<FeltConstantOp>(op))
+        constants.push_back(id(constant.getResult()));
+      else if (auto add = dyn_cast<AddFeltOp>(op))
+        adds.push_back(llvm::json::Array{id(add.getResult()),
+                                         id(add->getOperand(0)),
+                                         id(add->getOperand(1))});
+    }
+    if (adds.empty())
+      return;
+
+    EgglogOptions options{
+        ZK_EGGLOG_PYTHON, ZK_EGGLOG_WORKER, 4, 30000, 30, 1000, 1};
+    if (ids.size() > options.maxNodes)
+      return;
+    auto response = runWorker(
+        llvm::json::Object{
+            {"wire_shift_problem",
+             llvm::json::Object{{"adds", std::move(adds)},
+                                {"constants", std::move(constants)},
+                                {"inputs", std::move(inputs)},
+                                {"wires", std::move(privateWires)}}}},
+        options, module);
+    if (failed(response))
+      return signalPassFailure();
+    auto *object = response->getAsObject();
+    auto *candidates = object ? object->getArray("wire_shifts") : nullptr;
+    if (!candidates) {
+      module.emitError("invalid egglog wire shift response");
+      return signalPassFailure();
+    }
+
+    auto decode = [&](const llvm::json::Value &item) -> Value {
+      auto index = getIndex(&item, ids.size());
+      return index ? ids.begin()[*index].first : Value{};
+    };
+    llvm::MapVector<Value, WireShift> shifts;
+    for (const auto &candidate : *candidates) {
+      auto *tuple = candidate.getAsArray();
+      if (!tuple || tuple->size() != 4)
+        continue;
+      auto expression = decode((*tuple)[0]);
+      auto wire = decode((*tuple)[1]);
+      auto input = dyn_cast_or_null<BlockArgument>(decode((*tuple)[2]));
+      auto constant = decode((*tuple)[3]);
+      FeltConstantOp literal = constant
+                                   ? constant.getDefiningOp<FeltConstantOp>()
+                                   : FeltConstantOp{};
+      if (!expression || !wires.contains(wire) ||
+          (input &&
+           (input.getOwner() != &block || input.getArgNumber() == 0 ||
+            input.getType() !=
+                computeBlock.getArgument(input.getArgNumber() - 1).getType())))
+        continue;
+      if (auto shift = validateWireShift(expression, wire, input, literal))
+        shifts.try_emplace(wire, *shift);
+    }
+
+    llvm::MapVector<StringAttr,
+                    SmallVector<std::pair<WireStorage, const WireShift *>>>
+        members;
+    for (auto &[wire, shift] : shifts) {
+      shift.expression.replaceAllUsesWith(wire);
+      auto storage = wires.lookup(wire);
+      members[storage.member.getMemberNameAttr().getAttr()].emplace_back(
+          storage, &shift);
+    }
+    for (auto &[wire, shift] : shifts) {
+      OpBuilder builder(shift.definition);
+      auto &rhs = shift.definition->getOpOperand(1 - shift.wireOperand);
+      rhs.set(addShift(builder, shift.definition.getLoc(), rhs.get(), shift));
+    }
+
+    // Change the completed witness at return, leaving earlier computations
+    // in the original coordinates. A fresh array preserves existing aliases.
+    OpBuilder builder(ret);
+    Location loc = ret.getLoc();
+    for (auto &[member, updates] : members) {
+      Type type = updates.front().first.member.getType();
+      Value value = MemberReadOp::create(builder, loc, type, instance, member);
+      if (auto array = dyn_cast<llzk::array::ArrayType>(type)) {
+        DenseMap<int64_t, const WireShift *> offsets;
+        for (auto [storage, shift] : updates)
+          offsets[storage.index] = shift;
+        SmallVector<Value> elements;
+        for (int64_t i = 0; i < array.getShape()[0]; ++i) {
+          Value index = arith::ConstantIndexOp::create(builder, loc, i);
+          Value element = llzk::array::ReadArrayOp::create(
+              builder, loc, array.getElementType(), value, ValueRange{index});
+          if (auto *shift = offsets.lookup(i))
+            element = addShift(builder, loc, element, *shift, &computeBlock);
+          elements.push_back(element);
+        }
+        value =
+            llzk::array::CreateArrayOp::create(builder, loc, array, elements);
+      } else {
+        value = addShift(builder, loc, value, *updates.front().second,
+                         &computeBlock);
+      }
+      MemberWriteOp::create(builder, loc, instance, member, value);
+    }
+  }
+};
+
 void addCanonicalizationAndCSE(OpPassManager &pm) {
   pm.addPass(createCanonicalizerPass());
   pm.addPass(createCSEPass());
@@ -718,13 +1068,17 @@ void addArithmeticCleanup(OpPassManager &pm) {
   addCanonicalizationAndCSE(pm);
 }
 
-void buildArithmeticPipeline(OpPassManager &pm) {
+void addArithmeticPipeline(OpPassManager &pm, bool forR1CS) {
   llzk::buildConstraintFlatteningPipeline(pm);
   llzk::buildRemoveUnnecessaryOpsPipeline(pm);
   addArithmeticCleanup(pm);
-  pm.addPass(std::make_unique<EgglogPass>());
+  pm.addPass(std::make_unique<EgglogPass>(forR1CS));
   addArithmeticCleanup(pm);
   llzk::buildRemoveUnnecessaryOpsPipeline(pm);
+}
+
+void buildArithmeticPipeline(OpPassManager &pm) {
+  addArithmeticPipeline(pm, false);
 }
 
 struct OutputOptions : PassPipelineOptions<OutputOptions> {
@@ -736,10 +1090,11 @@ struct OutputOptions : PassPipelineOptions<OutputOptions> {
 };
 
 void buildR1CSPipeline(OpPassManager &pm, const OutputOptions &options) {
-  buildArithmeticPipeline(pm);
+  addArithmeticPipeline(pm, true);
   pm.addPass(llzk::createPolyLoweringPass(
       llzk::PolyLoweringPassOptions{.mainOnly = true, .maxDegree = 2}));
   addCanonicalizationAndCSE(pm);
+  pm.addPass(std::make_unique<EgglogWireShiftPass>());
   pm.addPass(r1cs::createR1CSLoweringPass(r1cs::R1CSLoweringPassOptions{
       .outputLLZK = options.llzk, .outputLayout = options.layout}));
   pm.addPass(createCSEPass());

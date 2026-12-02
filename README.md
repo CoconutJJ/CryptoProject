@@ -162,7 +162,7 @@ egglog recovers a shared four-multiplication seventh-power chain.
 | Rows | 547 | 547 | 365 | 365 |
 | Columns, including constant-one | 550 | 550 | 368 | 368 |
 | Additional auxiliary variables | 455 | 455 | 273 | 273 |
-| Total nonzeros | 2,908 | 2,908 | 1,638 | 1,638 |
+| Total nonzeros | 2,908 | 2,908 | 1,278 | 1,638 |
 
 Reproduce the counts and run the regression suite:
 
@@ -181,6 +181,36 @@ large constants, unknown fields, shared roots, dominance, distinct nondeterminis
 leaves, preservation of assertion obligations, control-flow fallback, and failure
 diagnostics. These checks do not constitute a formal soundness proof or measure
 prover runtime.
+
+## MiMC7 with shifted round state
+
+The checked-in circomlib implementation already uses four multiplication rows
+per round. The shifted-state variant stores the next round's input by adding
+the key and next round constant in the current round's last row. The next
+round can then use a single wire each time it needs its input.
+
+After degree lowering, the R1CS pipeline uses Egglog rules to detect repeated
+affine uses of private wires. When a supported substitution saves coefficients,
+the compiler moves the offset to the defining equality and adjusts the witness
+assignment to match. The rule supports an offset made from a scalar input, a
+field constant, or both. It requires a unique quadratic defining equality and
+accounts for all uses of the original wire.
+
+| Compiler and circuit | Rows | Columns | Nonzeros |
+| --- | ---: | ---: | ---: |
+| Circom 2.2.2 `--O2`, original circomlib | 364 | 367 | 1,636 |
+| Circom 2.2.2 `--O2`, hand-written shifted state | 364 | 367 | 1,276 |
+| LLZK baseline, transcription of the original circomlib constraints | 364 | 367 | 1,636 |
+| LLZK with Egglog, same transcription | 364 | 367 | 1,276 |
+
+The benchmark checks every emitted row and compares the witnesses with the
+independent MiMC7 reference on 13 input pairs in each configuration.
+
+```sh
+python3 scripts/benchmark_mimc7_shifted_state.py /path/to/circom --llzk build/llzk_mlir_app
+```
+
+The benchmark uses Node.js to run Circom's generated WebAssembly witness code.
 
 ## Full benchmark corpus
 

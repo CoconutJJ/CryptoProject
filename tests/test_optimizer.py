@@ -15,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BINARY = Path(sys.argv.pop(1)).resolve()
 sys.path.insert(0, str(ROOT / "scripts"))
 from egglog_optimizer import optimize_group
-from benchmark_mimc7 import PRIME, R1CS, benchmark, compile_circuit
+from benchmark_mimc7 import PRIME, R1CS, benchmark, compile_circuit, compute_witness, reference_trace
+from benchmark_mimc7_shifted_state import circomlib_llzk, measure_llzk
 
 
 def run(source, *passes, success=True):
@@ -284,11 +285,28 @@ Path(sys.argv[2]).write_text(json.dumps({"groups": [{
         self.assertEqual(report["baseline_with_cleanup"]["rows"], 547)
         self.assertEqual(report["egglog"]["rows"], 365)
         self.assertEqual(report["egglog"]["columns_including_one"], 368)
-        self.assertEqual(report["egglog"]["nnz_total"], 1638)
-        # Commuting a product can move coefficients between A and B.
-        for metric, expected in report["manual_chain_with_cleanup"].items():
-            if metric not in ("nnz_A", "nnz_B"):
-                self.assertEqual(report["egglog"][metric], expected, metric)
+        self.assertEqual(report["manual_chain_with_cleanup"]["nnz_total"], 1638)
+        self.assertEqual(report["egglog"]["nnz_total"], 1278)
+
+    def test_mimc7_wire_shifts_match_handwritten_circom(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = measure_llzk(BINARY, Path(directory), [(0, 0), (1, 2), (PRIME - 1, PRIME - 1)])
+        self.assertEqual(report["llzk"], {
+            "rows": 364, "columns_including_one": 367, "nnz_total": 1636,
+        })
+        self.assertEqual(report["llzk_egglog"], {
+            "rows": 364, "columns_including_one": 367, "nnz_total": 1276,
+        })
+
+    def test_wire_shift_preserves_public_round_state(self):
+        source = circomlib_llzk().replace("@r0state : !F {signal}", "@r0state : !F {llzk.pub}")
+        with tempfile.TemporaryDirectory() as directory:
+            snapshot, layout = Path(directory) / "w.llzk", Path(directory) / "l.csv"
+            circuit = R1CS(compile_circuit(BINARY, source, True, snapshot, layout))
+            witness = compute_witness(snapshot.read_text(), layout.read_text(), 7, 11)
+        self.assertEqual(witness[2], reference_trace(7, 11)[0])
+        self.assertTrue(circuit.satisfied(witness))
+        self.assertEqual(circuit.metrics()["nnz_total"], 1280)
 
 
 if __name__ == "__main__":

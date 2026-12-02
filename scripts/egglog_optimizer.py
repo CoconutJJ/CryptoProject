@@ -14,7 +14,7 @@ import sys
 
 from egglog import (
     BigInt, DagCostModel, EGraph, Expr, Vec, eq, function, i64,
-    rewrite, rule, ruleset, set_, vars_,
+    relation, rewrite, rule, ruleset, set_, vars_,
 )
 from egglog.deconstruct import get_callable_args, get_callable_fn
 
@@ -220,7 +220,36 @@ def optimize_group(group: dict, options: dict) -> dict:
     return result
 
 
+def discover_wire_shifts(problem):
+    """Find wire + input, wire + constant, and their reassociations."""
+    add = relation("affine_add", i64, i64, i64)
+    wire = relation("private_wire", i64)
+    input_value = relation("scalar_input", i64)
+    constant = relation("offset_constant", i64)
+    candidate = relation("wire_shift", i64, i64, i64, i64)
+    root, inner, state, arg, literal = vars_("root inner state arg literal", i64)
+    graph = EGraph()
+    graph.register(*(wire(i) for i in problem["wires"]),
+                   *(input_value(i) for i in problem["inputs"]),
+                   *(constant(i) for i in problem["constants"]),
+                   *(edge for r, a, b in problem["adds"] for edge in (add(r, a, b), add(r, b, a))))
+    graph.run(ruleset(
+        rule(add(root, state, arg), wire(state), input_value(arg)).then(candidate(root, state, arg, -1)),
+        rule(add(root, state, literal), wire(state), constant(literal)).then(candidate(root, state, -1, literal)),
+        rule(add(root, inner, literal), add(inner, state, arg), wire(state),
+             input_value(arg), constant(literal)).then(candidate(root, state, arg, literal)),
+        rule(add(root, inner, arg), add(inner, state, literal), wire(state),
+             input_value(arg), constant(literal)).then(candidate(root, state, arg, literal)),
+        rule(add(root, state, inner), add(inner, arg, literal), wire(state),
+             input_value(arg), constant(literal)).then(candidate(root, state, arg, literal)),
+    ))
+    return sorted([arg.value for arg in get_callable_args(match)]
+                  for match in graph.function_values(candidate))
+
+
 def optimize(request: dict) -> dict:
+    if "wire_shift_problem" in request:
+        return {"wire_shifts": discover_wire_shifts(request["wire_shift_problem"])}
     return {"groups": [optimize_group(group, request.get("options", {})) for group in request["groups"]]}
 
 

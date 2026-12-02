@@ -134,6 +134,8 @@ def compute_witness(snapshot, layout, message, key):
             values[match[1]] = -values[match[2]] % PRIME
         elif match := re.search(rf"({SSA}) = function.call @mimc7_trace[\w]*\(({SSA}), ({SSA})\)", line):
             values[match[1]] = reference_trace(values[match[2]], values[match[3]])
+        elif match := re.search(rf"({SSA}) = array.new ([^:]+):", line):
+            values[match[1]] = [values[name] for name in re.findall(SSA, match[2])]
         elif match := re.search(rf"({SSA}) = struct.readm {SSA}\[@([\w]+)\]", line):
             values[match[1]] = members[match[2]]
         elif match := re.search(rf"({SSA}) = array.read ({SSA})\[({SSA})\]", line):
