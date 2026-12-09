@@ -221,7 +221,8 @@
 })
 
 #title-slide[
-  
+= Discovering better R1CS Lowerings for ZKP Compilers
+David Yue, Leo Sciortino
 ]
 
 #slide([Motivation], [We improved on LLZK. Circom was harder.], [
@@ -401,7 +402,7 @@
 ])
 
 #slide([E-graph optimization], [Factor products into a single R1CS row], [
-  #mathline([$x y + x z → x(y + z) quad x y - x z → x(y - z)$])
+  #mathline([$x y + x z → x(y + z)$])
   #v(14pt)
   Commuting products exposes factors on either side. Factoring then turns a sum or difference of two products into one product of linear forms.
   #v(12pt)
@@ -414,9 +415,33 @@
   The targeted reassociation rule exposes squares that can be reused. On MiMC7, the extracted computation uses four multiplications. One such chain is shown below.
   #v(14pt)
   #mathline([$t^2 = t dot t, quad t^4 = t^2 dot t^2, quad t^6 = t^4 dot t^2, quad t^7 = t^6 dot t$])
-  #v(10pt)
-  #small[This search uses a repeated-factor pattern. General reassociation was outside the implemented rule set.]
 ])
+
+#slide([E-graph optimization], [The Egglog rules we run], [
+  #text(size: 18pt)[
+    #pair(
+      [
+        *Simplification · 10 rewrites*
+        #v(5pt)
+        $a + 0 → a$, $0 + a → a$ #linebreak()
+        $a dot 1 → a$, $a dot 0 → 0$ #linebreak()
+        $a + (-a) → 0$, $(-a) + a → 0$ #linebreak()
+        $-(-a) → a$ #linebreak()
+        Fold $n + m$, $n dot m$, and $-n$ for constants.
+      ],
+      [
+        *R1CS-oriented arithmetic · 6 rewrites*
+        #v(5pt)
+        $a b → b a$ #linebreak()
+        $a b + a c → a(b + c)$ #linebreak()
+        $a b + (-(a c)) → a(b - c)$ #linebreak()
+        $-(a b) + a c → a(-b + c)$ #linebreak()
+        $(a b)b → a(b b)$, $a(-b) → -(a b)$
+      ],
+    )
+  ]
+
+], credit: [Sources · `scripts/egglog_optimizer.py` and `scripts/egglog_r1cs_search.py`])
 
 #slide([E-graph optimization], [Extract shared arithmetic across roots], [
   The `--zk-egglog-opt` pass imports groups of straight-line field expressions and compares the original graph with tree and shared-graph candidates.
@@ -426,7 +451,6 @@
     [*Then compare arithmetic costs* #linebreak() The default search weights count a nonlinear product at 1,000 and linear operations at 1.],
   )
   #v(11pt)
-  #small[The estimates guide extraction. The emitted matrices give the actual row, column, and NNZ counts.]
 ])
 
 #slide([LLZK pass added], [Shift a private wire to reduce repeated coefficients], [
@@ -439,15 +463,15 @@
   #small[The pass requires a unique quadratic definition, accounts for every use, and applies the shift when it saves coefficients.]
 ])
 
-#slide([Experimental R1CS optimization], [Combine rows to cancel terms and eliminate wires], [
-  After Circom’s `--O2` substitutions, we look for additional cancellations across quadratic rows. A standalone script groups rows that share private wires, and Egglog identifies pairs with terms that can cancel.
-  #v(12pt)
-  + Try an invertible row combination over the field.
-  + Refactor the new equation into R1CS form and try eliminating a uniquely defined private wire.
-  + Accept a move only if it improves one measured cost and increases none.
-  #v(10pt)
-  #small[The default search combines pairs. The sweep also tried wider windows and combinations of three or four rows.]
-])
+// #slide([Experimental R1CS optimization], [Combine rows to cancel terms and eliminate wires], [
+//   After Circom’s `--O2` substitutions, we look for additional cancellations across quadratic rows. A standalone script groups rows that share private wires, and Egglog identifies pairs with terms that can cancel.
+//   #v(12pt)
+//   + Try an invertible row combination over the field.
+//   + Refactor the new equation into R1CS form and try eliminating a uniquely defined private wire.
+//   + Accept a move only if it improves one measured cost and increases none.
+//   #v(10pt)
+//   #small[The default search combines pairs. The sweep also tried wider windows and combinations of three or four rows.]
+// ])
 
 #slide([Results], [We beat baseline LLZK on MiMC7], [
   #stats((2.4fr, 1fr, 1fr, 1.14fr),
@@ -458,8 +482,22 @@
     [circomlib MiMC7 transcription, wire shift], [364 → 364], [367 → 367], [1,636 → 1,276],
   )
   #v(14pt)
-  #small[The Egglog pipeline cuts rows by 33% on the repeated-product input. On the circomlib transcription, which already uses four products per round, the wire shift cuts NNZ by 22% with the same row count.]
 ])
+
+#slide([Results], [More measured gains after Circom’s `--O2`], [
+  #text(size: 18pt)[
+    #stats((2.4fr, 1fr, 1fr, 1.3fr),
+      [*Benchmark*], [*Rows*], [*Columns*], [*NNZ*],
+      [PointCompress], [692 → 686], [686 → 680], [3,340 → 3,280],
+      [EdDSA], [7,554 → 7,551], [8,381 → 8,378], [47,462 → 47,450],
+      [EdDSA–MiMC], [5,712 → 5,709], [5,714 → 5,711], [29,308 → 29,296],
+      [EdDSA–Poseidon], [4,217 → 4,214], [4,217 → 4,214], [29,497 → 29,485],
+      [Window4], [38 → 38], [45 → 45], [215 → 212],
+      [WindowMulFix], [37 → 37], [43 → 43], [211 → 208],
+      [mux2\_1], [3 → 3], [4 → 4], [15 → 14],
+    )
+  ]
+], credit: [Source: `reports/r1cs-search/results.json`])
 
 #slide([Results], [Circom’s `--O2` left fewer gains for row search], [
   #pair(
@@ -484,6 +522,7 @@
 ])
 
 #slide([], "Future Work",[
+  #set text(size: 30pt)
   - Using linear algebra to reduce the number of R1CS constraints
     - Tried a form of tensor analysis over the R1CS $A z dot B z = C z => T (z^T z) = C z$
       - Find linear dependences in the last two dimensions of $T$.
