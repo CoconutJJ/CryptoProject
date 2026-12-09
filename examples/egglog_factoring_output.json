@@ -1,0 +1,67 @@
+{
+    "groups": [
+        {
+            "nodes": [
+                {
+                    "op": "leaf",
+                    "leaf": 0
+                },
+                {
+                    "op": "leaf",
+                    "leaf": 1
+                },
+                {
+                    "op": "leaf",
+                    "leaf": 2
+                },
+                {
+                    "op": "add",
+                    "args": [
+                        1,
+                        2
+                    ]
+                },
+                {
+                    "op": "mul",
+                    "args": [
+                        0,
+                        3
+                    ]
+                },
+                {
+                    "op": "neg",
+                    "args": [
+                        2
+                    ]
+                },
+                {
+                    "op": "add",
+                    "args": [
+                        1,
+                        5
+                    ]
+                },
+                {
+                    "op": "mul",
+                    "args": [
+                        0,
+                        6
+                    ]
+                }
+            ],
+            "roots": [
+                4,
+                7
+            ],
+            "score": 2003,
+            "estimated_auxiliaries": 0,
+            "statistics": {
+                "iterations": 3,
+                "node_limit_hit": false,
+                "input_score": 2003,
+                "output_score": 2003,
+                "input_estimated_auxiliaries": 1
+            }
+        }
+    ]
+}
