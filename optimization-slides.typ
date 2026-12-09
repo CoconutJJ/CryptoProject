@@ -100,6 +100,126 @@
   content((17, 1.7), text(size: 14pt, fill: muted)[Use witness])
 })
 
+#let direct-compiler-matrix(
+  frontends: ([rustc], [clang], [flang]),
+  backends: ([RISC-V], [AArch64], [x86]),
+) = cetz.canvas(length: 0.45cm, {
+  import cetz.draw: content, line, rect
+  let outline = rgb("#A6B5C4") + 0.9pt
+  let connection = rgb("#91A3B5") + 0.65pt
+
+  // Every source language needs a direct implementation for every target.
+  for source-y in (5.6, 3.2, 0.8) {
+    for target-y in (5.6, 3.2, 0.8) {
+      line((5.5, source-y), (19.5, target-y), stroke: connection, mark: (end: ">"))
+    }
+  }
+
+  rect((0, 4.85), (5.5, 6.35), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 2.45), (5.5, 3.95), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 0.05), (5.5, 1.55), fill: white, stroke: outline, radius: 0.14)
+  content((2.75, 5.6), text(size: 14pt)[#frontends.at(0)])
+  content((2.75, 3.2), text(size: 14pt)[#frontends.at(1)])
+  content((2.75, 0.8), text(size: 14pt)[#frontends.at(2)])
+
+  rect((19.5, 4.85), (25, 6.35), fill: pale, stroke: teal + 1pt, radius: 0.14)
+  rect((19.5, 2.45), (25, 3.95), fill: pale, stroke: teal + 1pt, radius: 0.14)
+  rect((19.5, 0.05), (25, 1.55), fill: pale, stroke: teal + 1pt, radius: 0.14)
+  content((22.25, 5.6), text(size: 14pt)[#backends.at(0)])
+  content((22.25, 3.2), text(size: 14pt)[#backends.at(1)])
+  content((22.25, 0.8), text(size: 14pt)[#backends.at(2)])
+
+  content((12.5, 7.05), text(size: 14pt, weight: "bold", fill: teal)[$n times m$ compilers])
+})
+
+#let shared-ir-pipeline(
+  frontends: ([rustc], [clang], [flang]),
+  backends: ([RISC-V], [AArch64], [x86]),
+) = cetz.canvas(length: 0.45cm, {
+  import cetz.draw: content, line, rect
+  let outline = rgb("#A6B5C4") + 0.9pt
+  let connection = rgb("#91A3B5") + 0.85pt
+
+  rect((0, 4.85), (5.5, 6.35), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 2.45), (5.5, 3.95), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 0.05), (5.5, 1.55), fill: white, stroke: outline, radius: 0.14)
+  content((2.75, 5.6), text(size: 14pt)[#frontends.at(0)])
+  content((2.75, 3.2), text(size: 14pt)[#frontends.at(1)])
+  content((2.75, 0.8), text(size: 14pt)[#frontends.at(2)])
+
+  rect((9, 0.05), (16, 6.35), fill: pale, stroke: teal + 1.1pt, radius: 0.16)
+  content((12.5, 3.55), text(size: 17pt, weight: "bold", fill: teal)[Shared IR])
+  // content((12.5, 2.65), text(size: 12pt, fill: muted)[e.g., LLZK / MLIR])
+
+  rect((19.5, 4.85), (25, 6.35), fill: white, stroke: outline, radius: 0.14)
+  rect((19.5, 2.45), (25, 3.95), fill: white, stroke: outline, radius: 0.14)
+  rect((19.5, 0.05), (25, 1.55), fill: white, stroke: outline, radius: 0.14)
+  content((22.25, 5.6), text(size: 14pt)[#backends.at(0)])
+  content((22.25, 3.2), text(size: 14pt)[#backends.at(1)])
+  content((22.25, 0.8), text(size: 14pt)[#backends.at(2)])
+
+  for y in (5.6, 3.2, 0.8) {
+    line((5.75, y), (8.75, y), stroke: connection, mark: (end: ">"))
+    line((16.25, y), (19.25, y), stroke: connection, mark: (end: ">"))
+  }
+  content((5, 7.05), text(size: 13pt, weight: "bold", fill: teal)[$n$ frontends])
+  content((20, 7.05), text(size: 13pt, weight: "bold", fill: teal)[$m$ backends])
+})
+
+#let llzk-direct-matrix = cetz.canvas(length: 0.45cm, {
+  import cetz.draw: content, line, rect
+  let outline = rgb("#A6B5C4") + 0.9pt
+  let connection = rgb("#91A3B5") + 0.65pt
+
+  for source-y in (5.6, 3.2, 0.8) {
+    for target-y in (5.6, 1.35) {
+      line((5.5, source-y), (19.5, target-y), stroke: connection, mark: (end: ">"))
+    }
+  }
+  rect((0, 4.85), (5.5, 6.35), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 2.45), (5.5, 3.95), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 0.05), (5.5, 1.55), fill: white, stroke: outline, radius: 0.14)
+  content((2.75, 5.6), text(size: 14pt)[Noir])
+  content((2.75, 3.2), text(size: 14pt)[Circom])
+  content((2.75, 0.8), text(size: 14pt)[Halo2])
+
+  rect((19.5, 4.85), (25, 6.35), fill: pale, stroke: teal + 1pt, radius: 0.14)
+  rect((19.5, 0.6), (25, 2.1), fill: pale, stroke: teal + 1pt, radius: 0.14)
+  content((22.25, 5.6), text(size: 14pt)[R1CS])
+  content((22.25, 1.35), text(size: 14pt)[Others…])
+  content((12.5, 7.05), text(size: 14pt, weight: "bold", fill: teal)[$n times m$ compilers])
+})
+
+#let llzk-shared-ir = cetz.canvas(length: 0.45cm, {
+  import cetz.draw: content, line, rect
+  let outline = rgb("#A6B5C4") + 0.9pt
+  let connection = rgb("#91A3B5") + 0.85pt
+
+  rect((0, 4.85), (5.5, 6.35), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 2.45), (5.5, 3.95), fill: white, stroke: outline, radius: 0.14)
+  rect((0, 0.05), (5.5, 1.55), fill: white, stroke: outline, radius: 0.14)
+  content((2.75, 5.6), text(size: 14pt)[Noir])
+  content((2.75, 3.2), text(size: 14pt)[Circom])
+  content((2.75, 0.8), text(size: 14pt)[Halo2])
+
+  rect((9, 0.05), (16, 6.35), fill: pale, stroke: teal + 1.1pt, radius: 0.16)
+  content((12.5, 3.55), text(size: 17pt, weight: "bold", fill: teal)[Shared IR])
+
+  rect((19.5, 4.85), (25, 6.35), fill: white, stroke: outline, radius: 0.14)
+  rect((19.5, 0.6), (25, 2.1), fill: white, stroke: outline, radius: 0.14)
+  content((22.25, 5.6), text(size: 14pt)[R1CS])
+  content((22.25, 1.35), text(size: 14pt)[Others…])
+
+  for y in (5.6, 3.2, 0.8) {
+    line((5.75, y), (8.75, y), stroke: connection, mark: (end: ">"))
+  }
+  for y in (5.6, 1.35) {
+    line((16.25, y), (19.25, y), stroke: connection, mark: (end: ">"))
+  }
+  content((5, 7.05), text(size: 13pt, weight: "bold", fill: teal)[$n$ frontends])
+  content((20, 7.05), text(size: 13pt, weight: "bold", fill: teal)[$m$ backends])
+})
+
 #title-slide[
   
 ]
@@ -126,20 +246,21 @@
   #small[The compiler optimizes these equations before the prover uses them. Equivalent equations can change how much work proof generation requires.]
 ])
 
-#slide([Motivation], [Different backends reward different costs], [
-  #pair(
-    [*Groth16 / QAP* #linebreak() #small[Rows affect the polynomial domain. Wire count affects witness-indexed work such as multi-scalar multiplication.]],
-    [*Spartan / sparse R1CS* #linebreak() #small[The sparse matrix encoding also depends on how many coefficients are nonzero. Track NNZ alongside rows and columns.]],
-  )
-  #v(16pt)
-  *Example.* Three products reuse the four-term sum $a + b + c + d$. Storing that sum costs one defining constraint and one wire.
-  #v(9pt)
-  #stats((2.5fr, 0.8fr, 1.1fr, 0.8fr),
-    [*Representation*], [*Rows*], [*Extra wires*], [*NNZ*],
-    [Inline the sum in each product], [3], [0], [18],
-    [Store the sum once and reuse it], [4], [1], [15],
-  )
-])
+
+// #slide([Motivation], [Different backends reward different costs], [
+//   #pair(
+//     [*Groth16 / QAP* #linebreak() #small[Rows affect the polynomial domain. Wire count affects witness-indexed work such as multi-scalar multiplication.]],
+//     [*Spartan / sparse R1CS* #linebreak() #small[The sparse matrix encoding also depends on how many coefficients are nonzero. Track NNZ alongside rows and columns.]],
+//   )
+//   #v(16pt)
+//   *Example.* Three products reuse the four-term sum $a + b + c + d$. Storing that sum costs one defining constraint and one wire.
+//   #v(9pt)
+//   #stats((2.5fr, 0.8fr, 1.1fr, 0.8fr),
+//     [*Representation*], [*Rows*], [*Extra wires*], [*NNZ*],
+//     [Inline the sum in each product], [3], [0], [18],
+//     [Store the sum once and reuse it], [4], [1], [15],
+//   )
+// ], credit: [#link("https://eprint.iacr.org/2016/260")[Groth, 2016] · #link("https://www.microsoft.com/en-us/research/publication/spartan-efficient-and-general-purpose-zksnarks-without-trusted-setup/")[Setty, Spartan, 2020] · Illustrative R1CS counts across A, B, and C])
 
 #slide([Prior work], [Tabby and Circom], [
   #panel[
@@ -151,6 +272,25 @@
   ]
 ])
 
+#slide([Prior work], [Traditional Compilers], [
+  #pair(
+    [*Before LLVM* #linebreak() #align(center, direct-compiler-matrix()) ],
+    [*LLVM* #linebreak() #align(center, shared-ir-pipeline()) ],
+  )
+  #v(14pt)
+  #panel[In Zero-Knowledge we have a similar problem, many DSLs have different ways to represent circuits, and all do similar optimizations.]
+], credit: [#link("https://mlir.llvm.org/")[MLIR documentation] · #link("https://project-llzk.github.io/llzk-lib/")[LLZK documentation]])
+
+#slide([Prior work], [LLZK], [
+  #pair(
+    [*Before LLZK* #linebreak() #align(center, llzk-direct-matrix) ],
+    [*LLZK* #linebreak() #align(center, llzk-shared-ir) ],
+  )
+  #v(14pt)
+  #panel[LLZK applies this design to zero-knowledge circuits: its dialects sit between circuit-program frontends and lowerings such as R1CS.]
+], credit: [#link("https://project-llzk.github.io/llzk-lib/")[LLZK documentation]])
+
+
 #slide([Prior work], [LLZK and the R1CS representation], [
   *LLZK* is an MLIR-based intermediate representation for zero-knowledge circuits. It represents witness computation and constraints and provides passes that flatten constraints and lower them to R1CS.
   #v(14pt)
@@ -160,6 +300,45 @@
   #v(8pt)
   #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
 ])
+
+#slide([Prior work], [LLZK has computation and constraints], [
+  #pair(
+    [*Witness computation: `@compute`* #linebreak() A program that calculates the values for private and internal fields from the inputs. These values form the *witness* supplied by the prover.],
+    [*Constraint generation: `@constrain`* #linebreak() Assertions that the witness must satisfy. For example, `constrain.eq` states that two field expressions must be equal.],
+  )
+  #v(16pt)
+  #mathline([`@compute`: $"out" ← a dot b$ #h(40pt) `@constrain`: $"out" = a dot b$])
+  #v(14pt)
+  #panel[*Why both?* R1CS rows check whether a witness is valid, but do not by themselves calculate its intermediate or auxiliary values. LLZK keeps the computation and constraints aligned while optimization and lowering change the circuit.]
+], credit: [LLZK documentation · Syntax: `struct.def`, `compute()`, and `constrain()` · R1CS backend lowering])
+
+#slide([Prior work], [Example: an LLZK AND gate], [
+  #pair(
+    [*`@compute` builds the witness* #v(8pt)
+      ```mlir
+      function.def @compute(%a, %b) {
+        %self = struct.new
+        %v = felt.mul %a, %b
+        struct.writem %self[@out] = %v
+        function.return %self
+      }
+      ```
+    ],
+    [*`@constrain` checks the witness* #v(8pt)
+      ```mlir
+      function.def @constrain(%self, %a, %b) {
+        %out = struct.readm %self[@out]
+        %v = felt.mul %a, %b
+        constrain.eq %out, %v
+      }
+      ```
+    ],
+  )
+  #v(16pt)
+  #panel[The `@out` struct member becomes a circuit field. `writem` supplies its value; `readm` retrieves that same claimed value so `constrain.eq` can enforce $"out" = a dot b$.]
+  #v(8pt)
+  #small[Adapted from LLZK’s documented Circom AND-gate example; types and result annotations are omitted for readability.]
+], credit: [#link("https://project-llzk.github.io/llzk-lib/")[LLZK documentation] · `doc/doxygen/03_syntax.md`])
 
 #slide([E-graphs and Egglog], [An e-graph stores equivalent expressions], [
   #pair(
