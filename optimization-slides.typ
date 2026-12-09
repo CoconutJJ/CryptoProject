@@ -114,7 +114,7 @@
   #mathline([$x(y + z) = o$])
   #v(10pt)
   #small[Factoring replaces three equations with one and preserves the relation on $x$, $y$, $z$, and $o$.]
-], credit: [Project benchmarks · README.md · #link("https://docs.circom.io/circom-language/circom-insight/simplification/")[Circom documentation, Constraint simplification]])
+])
 
 #slide([Motivation], [Where R1CS fits in a zero-knowledge proof], [
   A prover can show that a public statement is true while keeping the private evidence, called the *witness*, hidden. The verifier checks the proof against the public statement.
@@ -124,7 +124,7 @@
   *Example.* Publish a hash $h$ and prove knowledge of a secret $s$ such that $"Hash"(s) = h$. The circuit compiler expresses the hash computation as finite-field equations in a rank-1 constraint system (R1CS).
   #v(10pt)
   #small[The compiler optimizes these equations before the prover uses them. Equivalent equations can change how much work proof generation requires.]
-], credit: [#link("https://docs.circom.io/background/background/")[Circom documentation, Background in zero knowledge] · #link("https://eprint.iacr.org/2016/260")[Groth, 2016]])
+])
 
 #slide([Motivation], [Different backends reward different costs], [
   #pair(
@@ -139,7 +139,7 @@
     [Inline the sum in each product], [3], [0], [18],
     [Store the sum once and reuse it], [4], [1], [15],
   )
-], credit: [#link("https://eprint.iacr.org/2016/260")[Groth, 2016] · #link("https://www.microsoft.com/en-us/research/publication/spartan-efficient-and-general-purpose-zksnarks-without-trusted-setup/")[Setty, Spartan, 2020] · Illustrative R1CS counts across A, B, and C])
+])
 
 #slide([Prior work], [Tabby and Circom], [
   #panel[
@@ -149,7 +149,7 @@
   #panel[
     *Circom* compiles circuit templates to R1CS and generates witness code. Its `--O2` mode already substitutes eligible wires using linear equations. Our Circom experiment starts with those optimized matrices and searches for further reductions.
   ]
-], credit: [#link("https://chyanju.github.io/publications/oopsla25-tabby.pdf")[Liu et al., Tabby, OOPSLA 2025] · #link("https://docs.circom.io/circom-language/circom-insight/simplification/")[Circom documentation, Constraint simplification]])
+])
 
 #slide([Prior work], [LLZK and the R1CS representation], [
   *LLZK* is an MLIR-based intermediate representation for zero-knowledge circuits. It represents witness computation and constraints and provides passes that flatten constraints and lower them to R1CS.
@@ -159,7 +159,7 @@
   Each row enforces one product of two linear forms equal to a third. For $x y = o$, the three forms select $x$, $y$, and $o$ respectively.
   #v(8pt)
   #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
-], credit: [#link("https://project-llzk.github.io/llzk-lib/")[LLZK documentation] · #link("https://docs.circom.io/background/background/")[Circom documentation, R1CS background]])
+])
 
 #slide([E-graphs and Egglog], [An e-graph stores equivalent expressions], [
   #pair(
@@ -170,7 +170,7 @@
   #align(center, product-eclass)
   #v(9pt)
   #small[The two product nodes share a class by commutativity. *Congruence* propagates that equality to parent expressions, such as $(x y) + z$ and $(y x) + z$.]
-], credit: [#link("https://arxiv.org/abs/2304.04332")[Zhang et al., Better Together, PLDI 2023]])
+])
 
 #slide([E-graphs and Egglog], [Equality saturation searches with rewrite rules], [
   #align(center, factoring-eclass)
@@ -180,7 +180,7 @@
   + Propagate equalities to parent nodes and repeat until no new alternatives appear or a budget is reached.
   #v(8pt)
   #small[The original and factored forms remain available for extraction.]
-], credit: [#link("https://arxiv.org/abs/2304.04332")[Zhang et al., Better Together, PLDI 2023] · Project source · scripts/egglog_optimizer.py])
+])
 
 #slide([E-graphs and Egglog], [Egglog combines rewriting with relational rules], [
   #pair(
@@ -191,7 +191,7 @@
   In our pipeline, LLZK sends a typed arithmetic graph to a Python Egglog worker. The worker returns the selected expressions. LLZK rebuilds them and lowers the constraints.
   #v(8pt)
   #small[The arithmetic search handles field constants, addition, subtraction, multiplication, and negation. Other values enter as distinct leaves.]
-], credit: [#link("https://arxiv.org/abs/2304.04332")[Zhang et al., Better Together, PLDI 2023] · Project source · README.md])
+])
 
 #slide([LLZK pass tried], [Condense loops with chains of recurrences], [
   The original `--zk-cor-condense` pass ran before loop unrolling and summarized supported static loops by their final values.
@@ -201,7 +201,7 @@
   For MiMC7, it emitted a shared multiplication chain for the seventh power. The pass also summarized additive recurrences, such as triangular sums.
   #v(11pt)
   #small[This was an earlier prototype. The current pipeline uses LLZK unrolling followed by Egglog arithmetic rewrites.]
-], credit: [Project history · commit f703642 · README.md and src/Transforms/CondenseLoops.cpp])
+])
 
 #slide([LLZK pass added], [Simplify field arithmetic before and after search], [
   #mathline([$x + 0 → x quad x dot 1 → x quad x - x → 0$])
@@ -209,7 +209,7 @@
   - The `--zk-field-peephole` pass folds known constants, removes identities, and cancels terms locally.
   - MLIR canonicalization and common subexpression elimination clean the IR and reuse identical computations.
   - The pipeline runs this cleanup both before saturation and after rebuilding the selected expressions.
-], credit: [Project source · src/ArithmeticOptimization.cpp · PeepholePass and addArithmeticCleanup])
+])
 
 #slide([E-graph optimization], [Factor products into a single R1CS row], [
   #mathline([$x y + x z → x(y + z) quad x y - x z → x(y - z)$])
@@ -217,7 +217,7 @@
   Commuting products exposes factors on either side. Factoring then turns a sum or difference of two products into one product of linear forms.
   #v(12pt)
   #panel[*Example row* #linebreak() Select $x$ in the first factor, $y + z$ in the second factor, and $o$ as the result. The row enforces $o = x(y + z)$.]
-], credit: [Project source · scripts/egglog_optimizer.py · r1cs_rewrites])
+])
 
 #slide([E-graph optimization], [Regroup repeated factors to share powers], [
   #mathline([$(a b)b → a(b b)$])
@@ -227,7 +227,7 @@
   #mathline([$t^2 = t dot t, quad t^4 = t^2 dot t^2, quad t^6 = t^4 dot t^2, quad t^7 = t^6 dot t$])
   #v(10pt)
   #small[This search uses a repeated-factor pattern. General reassociation was outside the implemented rule set.]
-], credit: [Project source · scripts/egglog_optimizer.py · repeated-factor rewrite and tests/test_optimizer.py])
+])
 
 #slide([E-graph optimization], [Extract shared arithmetic across roots], [
   The `--zk-egglog-opt` pass imports groups of straight-line field expressions and compares the original graph with tree and shared-graph candidates.
@@ -238,7 +238,7 @@
   )
   #v(11pt)
   #small[The estimates guide extraction. The emitted matrices give the actual row, column, and NNZ counts.]
-], credit: [Project source · README.md · Rewrites and extraction])
+])
 
 #slide([LLZK pass added], [Shift a private wire to reduce repeated coefficients], [
   #mathline([$s_"next" = s + k + c_"next"$])
@@ -248,7 +248,7 @@
   The wire-shift pass moves the offset into the wire’s defining equality and updates its witness assignment. In MiMC7, it stores the next round’s input at the end of the current round.
   #v(9pt)
   #small[The pass requires a unique quadratic definition, accounts for every use, and applies the shift when it saves coefficients.]
-], credit: [Project source · src/ArithmeticOptimization.cpp · EgglogWireShiftPass and scripts/egglog_optimizer.py])
+])
 
 #slide([Experimental R1CS optimization], [Combine rows to cancel terms and eliminate wires], [
   After Circom’s `--O2` substitutions, we look for additional cancellations across quadratic rows. A standalone script groups rows that share private wires, and Egglog identifies pairs with terms that can cancel.
@@ -258,7 +258,7 @@
   + Accept a move only if it improves one measured cost and increases none.
   #v(10pt)
   #small[The default search combines pairs. The sweep also tried wider windows and combinations of three or four rows.]
-], credit: [Project source · scripts/egglog_r1cs_search.py · README.md, Experimental R1CS row search])
+])
 
 #slide([Results], [We beat baseline LLZK on MiMC7], [
   #stats((2.4fr, 1fr, 1fr, 1.14fr),
@@ -270,7 +270,7 @@
   )
   #v(14pt)
   #small[The Egglog pipeline cuts rows by 33% on the repeated-product input. On the circomlib transcription, which already uses four products per round, the wire shift cuts NNZ by 22% with the same row count.]
-], credit: [Project sources · current README.md · historical README.md at f703642 · counts include the constant-one column])
+])
 
 #slide([Results], [Circom’s `--O2` left fewer gains for row search], [
   #pair(
@@ -281,7 +281,7 @@
   Wider windows found more pairwise rewrites and timed out more often. Every accepted corpus move combined two equations.
   #v(8pt)
   #small[On MiMC7 specifically, our wire shift also beat the original circomlib circuit’s NNZ and matched a hand-shifted Circom circuit at 1,276 NNZ.]
-], credit: [Project sources · R1CS search results and window sweep · README.md, MiMC7 with shifted round state])
+])
 
 #slide([Results], [LLZK gains were concentrated in targeted circuits], [
   #pair(
@@ -292,12 +292,13 @@
   The largest gains came from changing the arithmetic before LLZK emitted R1CS. Searching after Circom’s optimized output produced smaller, less frequent gains.
   #v(9pt)
   #small[The experiments measured compiler behavior and R1CS matrix costs. Prover runtime remains unmeasured.]
-], credit: [Project source · reports/benchmark-suite/SUMMARY.md])
+])
 
-#slide([], "Other Ideas we tried",[
+#slide([], "Future Work",[
   - Using linear algebra to reduce the number of R1CS constraints
     - Tried a form of tensor analysis over the R1CS $A z dot B z = C z => T (z^T z) = C z$
       - Find linear dependences in the last two dimensions of $T$.
-  - Considered improving upon EinsumCheck from zkTransformer.
-  -  
+  - Try narrowing the possible inputs. For instance, consider improving 
+    upon EinsumCheck from zkTransformer.
+  - Improving Egglog convergence. Many of our test cases caused Egglog to time out during search. We need constrain our set of possible rewrites more. 
 ])
