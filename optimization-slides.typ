@@ -221,7 +221,8 @@
 })
 
 #title-slide[
-  
+= Discovering better R1CS Lowerings for ZKP Compilers
+David Yue, Leo Sciortino
 ]
 
 #slide([Motivation], [We improved on LLZK. Circom was harder.], [
@@ -450,6 +451,23 @@
   #v(14pt)
   #small[The Egglog pipeline cuts rows by 33% on the repeated-product input. On the circomlib transcription, which already uses four products per round, the wire shift cuts NNZ by 22% with the same row count.]
 ])
+
+#slide([Results], [More measured gains after Circom’s `--O2`], [
+  #text(size: 18pt)[
+    #stats((2.4fr, 1fr, 1fr, 1.3fr),
+      [*Benchmark*], [*Rows*], [*Columns*], [*NNZ*],
+      [PointCompress], [692 → 686], [686 → 680], [3,340 → 3,280],
+      [EdDSA], [7,554 → 7,551], [8,381 → 8,378], [47,462 → 47,450],
+      [EdDSA–MiMC], [5,712 → 5,709], [5,714 → 5,711], [29,308 → 29,296],
+      [EdDSA–Poseidon], [4,217 → 4,214], [4,217 → 4,214], [29,497 → 29,485],
+      [Window4], [38 → 38], [45 → 45], [215 → 212],
+      [WindowMulFix], [37 → 37], [43 → 43], [211 → 208],
+      [mux2\_1], [3 → 3], [4 → 4], [15 → 14],
+    )
+  ]
+  #v(10pt)
+  #small[Before → after standalone Egglog row search, starting from Circom 2.2.2 `--O2`. Columns include constant one. These are all seven improved cases in the 65-circuit run.]
+], credit: [Source: `reports/r1cs-search/results.json`])
 
 #slide([Results], [Circom’s `--O2` left fewer gains for row search], [
   #pair(
