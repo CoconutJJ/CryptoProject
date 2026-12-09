@@ -337,9 +337,19 @@
   #v(16pt)
   #panel[The `@out` struct member becomes a circuit field. `writem` supplies its value; `readm` retrieves that same claimed value so `constrain.eq` can enforce $"out" = a dot b$.]
   #v(8pt)
-  #small[Adapted from LLZK’s documented Circom AND-gate example; types and result annotations are omitted for readability.]
 ], credit: [#link("https://project-llzk.github.io/llzk-lib/")[LLZK documentation] · `doc/doxygen/03_syntax.md`])
+#slide([E-graphs and Egglog], [What are egraphs?], [
+  An e-graph groups equivalent expressions. Each rewrite can expose new places to apply existing rewrite rules.
+  #v(14pt)
+  Equality saturation sidesteps the phase-ordering problem by keeping equivalent expressions available throughout the search. At the end, a cost model selects which expression to extract.
+  #v(16pt)
+  #panel[
+    An e-graph maintains the congruence closure of a set of term equalities.
 
+    - *Transitivity.* If $a = b$ and $b = c$, then $a = c$.
+    - *Congruence.* If $a = b$, then $f(a) = f(b)$ whenever both terms are represented in the e-graph.
+  ]
+])
 #slide([E-graphs and Egglog], [An e-graph stores equivalent expressions], [
   #pair(
     [*E-node* #linebreak() An operator whose operands point to e-classes.],
