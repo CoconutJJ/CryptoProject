@@ -269,7 +269,7 @@ David Yue, Leo Sciortino
   ]
   #v(10pt)
   #panel[
-    *Circom* compiles circuit templates to R1CS and generates witness code. Its `--O2` mode already substitutes eligible wires using linear equations. Our Circom experiment starts with those optimized matrices and searches for further reductions.
+    *Circom* compiles circuit templates to R1CS and generates witness code. Its `--O2` mode already substitutes eligible wires using linear equations. We are trying to see if we can improve upon or match circom optimizations.
   ]
 ])
 
