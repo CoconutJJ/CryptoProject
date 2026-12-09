@@ -1,0 +1,19 @@
+Your presentation should typically address the following aspects:
+    Problem description, including the threat model and security goals
+    Problem motivation and impact of (not) having "good" solutions
+    All relevant prior work and their limitations
+    Details about your solution(s), including why it is secure and how it performs (results), and a comparison with prior works
+    Connection to the course (one slide): which course topics and techniques your project uses, what you had to learn beyond the course, and honestly, how much (if at all) the course helped
+    Mention two problems for follow-up work
+
+Slide 1
+    ZK Compilers LLZK, CIRCOM, Tabby, one sentecne about each
+    Efficient proving depends on the size of the r1cs circuit
+    Diagram that shows the stack of zk from program, to some intermediate (r1cs) the going to prover
+        prover PCS + IOP?? KZG scheme
+    r1 cs is a critical part
+
+Slide 2
+    Problem description: given a program that is in llzk dialects (fetl etc) can we lower it to R1CS while reducing the cost (constraints) and wires?
+
+Slide 3

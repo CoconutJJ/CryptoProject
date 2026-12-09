@@ -1,6 +1,6 @@
 #import "@preview/cetz:0.5.3"
 #import "@preview/touying:0.8.0": config-common, config-info, config-page, themes
-#import themes.simple: simple-theme, slide as touying-slide
+#import themes.simple: simple-theme, slide as touying-slide, title-slide
 
 #show: simple-theme.with(
   aspect-ratio: "16-9",
@@ -99,6 +99,10 @@
   content((8, 1.7), text(size: 14pt, fill: muted)[Compile])
   content((17, 1.7), text(size: 14pt, fill: muted)[Use witness])
 })
+
+#title-slide[
+  
+]
 
 #slide([Motivation], [We improved on LLZK. Circom was harder.], [
   Egglog cut MiMC7 from *547 to 365 constraints* against baseline LLZK. Our search after Circom’s `--O2` improved *7 of 65 circuits*.
@@ -289,3 +293,11 @@
   #v(9pt)
   #small[The experiments measured compiler behavior and R1CS matrix costs. Prover runtime remains unmeasured.]
 ], credit: [Project source · reports/benchmark-suite/SUMMARY.md])
+
+#slide([], "Other Ideas we tried",[
+  - Using linear algebra to reduce the number of R1CS constraints
+    - Tried a form of tensor analysis over the R1CS $A z dot B z = C z => T (z^T z) = C z$
+      - Find linear dependences in the last two dimensions of $T$.
+  - Considered improving upon EinsumCheck from zkTransformer.
+  -  
+])
