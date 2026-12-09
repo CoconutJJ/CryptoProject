@@ -223,18 +223,20 @@
 #title-slide[
 = Discovering better R1CS Lowerings for ZKP Compilers
 David Yue, Leo Sciortino
+
+#align(bottom + left, [#text(size: 12pt, "If you like these slides try Typst!")])
 ]
 
-#slide([Motivation], [We improved on LLZK. Circom was harder.], [
-  Egglog cut MiMC7 from *547 to 365 constraints* against baseline LLZK. Our search after Circom’s `--O2` improved *7 of 65 circuits*.
+#slide([Motivation], [Improving R1CS Generation in LLZK], [
+ - We use PL techniques like egraphs combined with a common IR ZKP compiler LLZK to reduce constraints.  
+ - MiMC7 from *547 to 365 constraints* against baseline LLZK.
   #v(12pt)
   A prover must show that a witness satisfies the circuit. Rewriting the same relation can reduce the equations the prover works with.
   #v(8pt)
   #mathline([$x y = u, quad x z = v, quad u + v = o$])
   #v(5pt)
   #mathline([$x(y + z) = o$])
-  #v(10pt)
-  #small[Factoring replaces three equations with one and preserves the relation on $x$, $y$, $z$, and $o$.]
+  
 ])
 
 #slide([Motivation], [Where R1CS fits in a zero-knowledge proof], [
@@ -244,7 +246,7 @@ David Yue, Leo Sciortino
   #v(16pt)
   *Example.* Publish a hash $h$ and prove knowledge of a secret $s$ such that $"Hash"(s) = h$. The circuit compiler expresses the hash computation as finite-field equations in a rank-1 constraint system (R1CS).
   #v(10pt)
-  #small[The compiler optimizes these equations before the prover uses them. Equivalent equations can change how much work proof generation requires.]
+
 ])
 
 
@@ -265,12 +267,22 @@ David Yue, Leo Sciortino
 
 #slide([Prior work], [Tabby and Circom], [
   #panel[
-    *Tabby* compiles to PLONKish circuits. It splits a computation into components, infers partial gadget templates, then uses counterexamples to guide synthesis and check equivalence. Its search targets the size of a PLONKish trace.
+    *Tabby* compiles to PLONKish circuits. It splits a computation into components, infers partial gadget templates, then uses counter example guided synthesis and check equivalence. Its search targets the size of a PLONKish trace.
   ]
   #v(10pt)
   #panel[
     *Circom* compiles circuit templates to R1CS and generates witness code. Its `--O2` mode already substitutes eligible wires using linear equations. We are trying to see if we can improve upon or match circom optimizations.
   ]
+])
+
+#slide([Prior work], [LLZK and the R1CS representation], [
+  *LLZK* is an MLIR-based intermediate representation for zero-knowledge circuits. It represents witness computation and constraints and provides passes that flatten constraints and lower them to R1CS.
+  #v(14pt)
+  #mathline([$ (A w) circle.small (B w) = C w $])
+  #v(8pt)
+  Each row enforces one product of two linear forms equal to a third. For $x y = o$, the three forms select $x$, $y$, and $o$ respectively.
+  #v(8pt)
+  #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
 ])
 
 #slide([Prior work], [Traditional Compilers], [
@@ -292,15 +304,7 @@ David Yue, Leo Sciortino
 ], credit: [#link("https://project-llzk.github.io/llzk-lib/")[LLZK documentation]])
 
 
-#slide([Prior work], [LLZK and the R1CS representation], [
-  *LLZK* is an MLIR-based intermediate representation for zero-knowledge circuits. It represents witness computation and constraints and provides passes that flatten constraints and lower them to R1CS.
-  #v(14pt)
-  #mathline([$ (A w) circle.small (B w) = C w $])
-  #v(8pt)
-  Each row enforces one product of two linear forms equal to a third. For $x y = o$, the three forms select $x$, $y$, and $o$ respectively.
-  #v(8pt)
-  #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
-])
+
 
 #slide([Prior work], [LLZK has computation and constraints], [
   #pair(
@@ -359,7 +363,7 @@ David Yue, Leo Sciortino
   #v(12pt)
   #align(center, product-eclass)
   #v(9pt)
-  #small[The two product nodes share a class by commutativity. *Congruence* propagates that equality to parent expressions, such as $(x y) + z$ and $(y x) + z$.]
+  
 ])
 
 #slide([E-graphs and Egglog], [Equality saturation searches with rewrite rules], [
@@ -369,18 +373,31 @@ David Yue, Leo Sciortino
   + Match rules such as multiplication commutativity and common-factor extraction. Add each result to the corresponding e-class.
   + Propagate equalities to parent nodes and repeat until no new alternatives appear or a budget is reached.
   #v(8pt)
-  #small[The original and factored forms remain available for extraction.]
+  #block(fill: white, inset: 10pt, radius: 8pt, width: 100%)[
+    #set text(size: 24pt)
+    ```python
+    a, b, c = vars_("a b c", Term)
+    rewrite(a * b + a * c).to(a * (b + c))
+    ```
+  ]
 ])
 
-#slide([E-graphs and Egglog], [Egglog combines rewriting with relational rules], [
-  #pair(
-    [*Rewriting* #linebreak() Store arithmetic terms and merge equivalent forms. Extract an expression or a shared graph using a cost model.],
-    [*Relational rules* #linebreak() Join facts and derive new facts. For example, match a private wire and a scalar input that feed the same addition.],
+#slide([E-graphs and Egglog], [How our LLZK pass uses Egglog], [
+  The pass starts with field arithmetic that feeds `constrain.eq` inside `@constrain`.
+  #v(16pt)
+  #grid(
+    columns: (1fr, auto, 1.35fr, auto, 1fr, auto, 0.6fr),
+    gutter: 8pt,
+    align: center + horizon,
+    panel([Expression graph]), [→],
+    panel([Egglog rewrites and extracts], fill: pale), [→],
+    panel([Rebuilt LLZK]), [→],
+    panel([R1CS]),
   )
   #v(16pt)
-  In our pipeline, LLZK sends a typed arithmetic graph to a Python Egglog worker. The worker returns the selected expressions. LLZK rebuilds them and lowers the constraints.
-  #v(8pt)
-  #small[The arithmetic search handles field constants, addition, subtraction, multiplication, and negation. Other values enter as distinct leaves.]
+  #panel[The Egglog pass skips `@compute`. LLZK adds assignments for any new auxiliary witness wires during degree lowering.]
+  #v(10pt)
+  Egglog sees field constants, addition, subtraction, multiplication, and negation. Other values enter the graph as symbolic leaves.
 ])
 
 #slide([LLZK pass tried], [Condense loops with chains of recurrences], [
