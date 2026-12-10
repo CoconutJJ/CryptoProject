@@ -1,6 +1,7 @@
 """Arithmetic equivalence, MLIR integration, and actual R1CS regression tests."""
 
 import itertools
+import csv
 from pathlib import Path
 import random
 import re
@@ -278,6 +279,37 @@ Path(sys.argv[2]).write_text(json.dumps({"groups": [{
         self.assertEqual([len(c.rows) for c in circuits], [2, 1])
         self.assertEqual([c.columns for c in circuits], [6, 5])
         self.assertEqual([sum(len(v) for row in c.rows for v in row) for c in circuits], [7, 4])
+
+    def test_row_search_projects_witness_layout(self):
+        source = (ROOT / "tests/fixtures/r1cs_row_search.llzk").read_text()
+        with tempfile.TemporaryDirectory() as directory:
+            snapshot, layout = Path(directory) / "w.llzk", Path(directory) / "layout.csv"
+            outputs = f"output-llzk={snapshot} output-layout={layout}"
+            before = R1CS(run(source, f"--zk-optimize-r1cs=row-search=false {outputs}"))
+            original_snapshot = snapshot.read_text()
+            with layout.open() as stream:
+                original = {row["access_path"]: int(row["r1cs_wire_id"])
+                            for row in csv.DictReader(stream)}
+            after = R1CS(run(source, f"--zk-optimize-r1cs={outputs}"))
+            with layout.open() as stream:
+                projection = {row["access_path"]: int(row["r1cs_wire_id"])
+                              for row in csv.DictReader(stream)}
+            self.assertEqual(original_snapshot, snapshot.read_text())
+            self.assertEqual(original['main["square"]'], 6)
+            self.assertEqual(projection['main["square"]'], 5)
+            self.assertNotIn('main["product"]', projection)
+            self.assertEqual((len(before.rows), before.columns), (3, 7))
+            self.assertEqual((len(after.rows), after.columns), (2, 6))
+            for x, y, z in itertools.product(range(4), repeat=3):
+                values = {"arg1": x, "arg2": y, "arg3": z,
+                          'main["out"]': x * (y + z), 'main["product"]': x * y,
+                          'main["square"]': z * z}
+                witness = {0: 1, **{index: values[path] for path, index in original.items()}}
+                self.assertTrue(before.satisfied(witness))
+                witness = {0: 1, **{index: values[path] for path, index in projection.items()}}
+                self.assertTrue(after.satisfied(witness))
+                witness[1] += 1
+                self.assertFalse(after.satisfied(witness))
 
     def test_full_mimc7(self):
         report = benchmark(BINARY, samples=3)

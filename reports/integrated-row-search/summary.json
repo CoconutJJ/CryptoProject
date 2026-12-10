@@ -1,0 +1,2255 @@
+{
+  "cases": 258,
+  "paired": 174,
+  "improved": 84,
+  "coverage": {
+    "before": {
+      "success": 174,
+      "failure": 70,
+      "timeout": 14
+    },
+    "after": {
+      "success": 175,
+      "failure": 69,
+      "timeout": 14
+    }
+  },
+  "differing_coverage": [
+    "applications/maci/src/quadVoteTally_test.circom"
+  ],
+  "search_timeouts": 47,
+  "field_skips": 0,
+  "integrated_comparison": {
+    "rows": {
+      "before": 1262264,
+      "after": 1235272,
+      "fewer": 84,
+      "equal": 90,
+      "more": 0
+    },
+    "columns_including_one": {
+      "before": 1281052,
+      "after": 1254060,
+      "fewer": 84,
+      "equal": 90,
+      "more": 0
+    },
+    "nnz_total": {
+      "before": 3748922,
+      "after": 3694581,
+      "fewer": 84,
+      "equal": 90,
+      "more": 0
+    }
+  },
+  "archived_circom_pairs": 175,
+  "archived_circom_comparison": {
+    "rows": {
+      "before": 406302,
+      "after": 1316035,
+      "fewer": 2,
+      "equal": 33,
+      "more": 140
+    },
+    "columns_including_one": {
+      "before": 421688,
+      "after": 1334999,
+      "fewer": 2,
+      "equal": 27,
+      "more": 146
+    },
+    "nnz_total": {
+      "before": 3029893,
+      "after": 3928041,
+      "fewer": 52,
+      "equal": 33,
+      "more": 90
+    }
+  },
+  "improvements": [
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/ReLU_test.circom",
+      "before": {
+        "rows": 3108,
+        "columns_including_one": 3106,
+        "nnz_A": 1551,
+        "nnz_B": 2718,
+        "nnz_C": 5787,
+        "nnz_total": 10056,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1571,
+        "columns_including_one": 1569,
+        "nnz_A": 1551,
+        "nnz_B": 2721,
+        "nnz_C": 2710,
+        "nnz_total": 6982,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1537,
+        "columns_including_one": -1537,
+        "nnz_total": -3074
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/ReLU_test.circom",
+      "before": {
+        "rows": 3108,
+        "columns_including_one": 3106,
+        "nnz_A": 1551,
+        "nnz_B": 2718,
+        "nnz_C": 5787,
+        "nnz_total": 10056,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1571,
+        "columns_including_one": 1569,
+        "nnz_A": 1551,
+        "nnz_B": 2721,
+        "nnz_C": 2710,
+        "nnz_total": 6982,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1537,
+        "columns_including_one": -1537,
+        "nnz_total": -3074
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/AveragePooling2D_stride_test.circom",
+      "before": {
+        "rows": 1308,
+        "columns_including_one": 1609,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 3000,
+        "nnz_total": 3000,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 82,
+        "columns_including_one": 383,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 548,
+        "nnz_total": 548,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1226,
+        "columns_including_one": -1226,
+        "nnz_total": -2452
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/AveragePooling2D_stride_test.circom",
+      "before": {
+        "rows": 1308,
+        "columns_including_one": 1609,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 3000,
+        "nnz_total": 3000,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 82,
+        "columns_including_one": 383,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 548,
+        "nnz_total": 548,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1226,
+        "columns_including_one": -1226,
+        "nnz_total": -2452
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/Conv2D_stride_test.circom",
+      "before": {
+        "rows": 4518,
+        "columns_including_one": 4917,
+        "nnz_A": 864,
+        "nnz_B": 864,
+        "nnz_C": 9036,
+        "nnz_total": 10764,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 3304,
+        "columns_including_one": 3703,
+        "nnz_A": 864,
+        "nnz_B": 864,
+        "nnz_C": 6608,
+        "nnz_total": 8336,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1214,
+        "columns_including_one": -1214,
+        "nnz_total": -2428
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/Conv2D_stride_test.circom",
+      "before": {
+        "rows": 4518,
+        "columns_including_one": 4917,
+        "nnz_A": 864,
+        "nnz_B": 864,
+        "nnz_C": 9036,
+        "nnz_total": 10764,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 3305,
+        "columns_including_one": 3704,
+        "nnz_A": 864,
+        "nnz_B": 864,
+        "nnz_C": 6610,
+        "nnz_total": 8338,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1213,
+        "columns_including_one": -1213,
+        "nnz_total": -2426
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/Conv2D_test.circom",
+      "before": {
+        "rows": 2628,
+        "columns_including_one": 2760,
+        "nnz_A": 486,
+        "nnz_B": 486,
+        "nnz_C": 5256,
+        "nnz_total": 6228,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1419,
+        "columns_including_one": 1551,
+        "nnz_A": 486,
+        "nnz_B": 486,
+        "nnz_C": 2838,
+        "nnz_total": 3810,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1209,
+        "columns_including_one": -1209,
+        "nnz_total": -2418
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/Conv2D_test.circom",
+      "before": {
+        "rows": 2628,
+        "columns_including_one": 2760,
+        "nnz_A": 486,
+        "nnz_B": 486,
+        "nnz_C": 5256,
+        "nnz_total": 6228,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1421,
+        "columns_including_one": 1553,
+        "nnz_A": 486,
+        "nnz_B": 486,
+        "nnz_C": 2842,
+        "nnz_total": 3814,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1207,
+        "columns_including_one": -1207,
+        "nnz_total": -2414
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/model1_test.circom",
+      "before": {
+        "rows": 2152,
+        "columns_including_one": 2160,
+        "nnz_A": 1042,
+        "nnz_B": 1820,
+        "nnz_C": 4015,
+        "nnz_total": 6877,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1052,
+        "columns_including_one": 1060,
+        "nnz_A": 1042,
+        "nnz_B": 1822,
+        "nnz_C": 1813,
+        "nnz_total": 4677,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1100,
+        "columns_including_one": -1100,
+        "nnz_total": -2200
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/model1_test.circom",
+      "before": {
+        "rows": 2152,
+        "columns_including_one": 2160,
+        "nnz_A": 1042,
+        "nnz_B": 1820,
+        "nnz_C": 4015,
+        "nnz_total": 6877,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1052,
+        "columns_including_one": 1060,
+        "nnz_A": 1042,
+        "nnz_B": 1822,
+        "nnz_C": 1813,
+        "nnz_total": 4677,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1100,
+        "columns_including_one": -1100,
+        "nnz_total": -2200
+      }
+    },
+    {
+      "benchmark": "applications/keccak256-circom/src/pad_test.circom",
+      "before": {
+        "rows": 3000,
+        "columns_including_one": 2433,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 4339,
+        "nnz_total": 4339,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1912,
+        "columns_including_one": 1345,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 2171,
+        "nnz_total": 2171,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -1088,
+        "columns_including_one": -1088,
+        "nnz_total": -2168
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/escalarmul_min_test.circom",
+      "before": {
+        "rows": 6150,
+        "columns_including_one": 6407,
+        "nnz_A": 11840,
+        "nnz_B": 2624,
+        "nnz_C": 11019,
+        "nnz_total": 25483,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 5369,
+        "columns_including_one": 5626,
+        "nnz_A": 11800,
+        "nnz_B": 2618,
+        "nnz_C": 9448,
+        "nnz_total": 23866,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -781,
+        "columns_including_one": -781,
+        "nnz_total": -1617
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/Conv1D_test.circom",
+      "before": {
+        "rows": 852,
+        "columns_including_one": 939,
+        "nnz_A": 144,
+        "nnz_B": 144,
+        "nnz_C": 1704,
+        "nnz_total": 1992,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 144,
+        "columns_including_one": 231,
+        "nnz_A": 144,
+        "nnz_B": 144,
+        "nnz_C": 288,
+        "nnz_total": 576,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -708,
+        "columns_including_one": -708,
+        "nnz_total": -1416
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/Conv1D_test.circom",
+      "before": {
+        "rows": 852,
+        "columns_including_one": 939,
+        "nnz_A": 144,
+        "nnz_B": 144,
+        "nnz_C": 1704,
+        "nnz_total": 1992,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 155,
+        "columns_including_one": 242,
+        "nnz_A": 144,
+        "nnz_B": 144,
+        "nnz_C": 310,
+        "nnz_total": 598,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -697,
+        "columns_including_one": -697,
+        "nnz_total": -1394
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/hasher5_test.circom",
+      "before": {
+        "rows": 1359,
+        "columns_including_one": 1365,
+        "nnz_A": 324,
+        "nnz_B": 324,
+        "nnz_C": 3316,
+        "nnz_total": 3964,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 741,
+        "columns_including_one": 747,
+        "nnz_A": 326,
+        "nnz_B": 331,
+        "nnz_C": 2077,
+        "nnz_total": 2734,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -618,
+        "columns_including_one": -618,
+        "nnz_total": -1230
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/poseidon6_test.circom",
+      "before": {
+        "rows": 1347,
+        "columns_including_one": 1353,
+        "nnz_A": 324,
+        "nnz_B": 324,
+        "nnz_C": 3292,
+        "nnz_total": 3940,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 741,
+        "columns_including_one": 747,
+        "nnz_A": 326,
+        "nnz_B": 331,
+        "nnz_C": 2077,
+        "nnz_total": 2734,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -606,
+        "columns_including_one": -606,
+        "nnz_total": -1206
+      }
+    },
+    {
+      "benchmark": "applications/zk-SQL/src/insert.circom",
+      "before": {
+        "rows": 2158,
+        "columns_including_one": 2219,
+        "nnz_A": 648,
+        "nnz_B": 648,
+        "nnz_C": 4379,
+        "nnz_total": 5675,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1558,
+        "columns_including_one": 1619,
+        "nnz_A": 656,
+        "nnz_B": 667,
+        "nnz_C": 3170,
+        "nnz_total": 4493,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -600,
+        "columns_including_one": -600,
+        "nnz_total": -1182
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/merkleTreeInclusionProof_test.circom",
+      "before": {
+        "rows": 3130,
+        "columns_including_one": 3136,
+        "nnz_A": 992,
+        "nnz_B": 988,
+        "nnz_C": 6688,
+        "nnz_total": 8668,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 2563,
+        "columns_including_one": 2569,
+        "nnz_A": 989,
+        "nnz_B": 986,
+        "nnz_C": 5612,
+        "nnz_total": 7587,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -567,
+        "columns_including_one": -567,
+        "nnz_total": -1081
+      }
+    },
+    {
+      "benchmark": "applications/keccak256-circom/src/iota10_test.circom",
+      "before": {
+        "rows": 2048,
+        "columns_including_one": 3649,
+        "nnz_A": 64,
+        "nnz_B": 64,
+        "nnz_C": 4100,
+        "nnz_total": 4228,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1600,
+        "columns_including_one": 3201,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 3204,
+        "nnz_total": 3204,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -448,
+        "columns_including_one": -448,
+        "nnz_total": -1024
+      }
+    },
+    {
+      "benchmark": "applications/keccak256-circom/src/iota3_test.circom",
+      "before": {
+        "rows": 2048,
+        "columns_including_one": 3649,
+        "nnz_A": 64,
+        "nnz_B": 64,
+        "nnz_C": 4099,
+        "nnz_total": 4227,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1600,
+        "columns_including_one": 3201,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 3203,
+        "nnz_total": 3203,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -448,
+        "columns_including_one": -448,
+        "nnz_total": -1024
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/IsNegative_test.circom",
+      "before": {
+        "rows": 1032,
+        "columns_including_one": 1032,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 1921,
+        "nnz_total": 3342,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 522,
+        "columns_including_one": 522,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 901,
+        "nnz_total": 2322,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -510,
+        "columns_including_one": -510,
+        "nnz_total": -1020
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/IsPositive_test.circom",
+      "before": {
+        "rows": 1032,
+        "columns_including_one": 1032,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 1922,
+        "nnz_total": 3343,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 522,
+        "columns_including_one": 522,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 902,
+        "nnz_total": 2323,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -510,
+        "columns_including_one": -510,
+        "nnz_total": -1020
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/IsNegative_test.circom",
+      "before": {
+        "rows": 1032,
+        "columns_including_one": 1032,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 1921,
+        "nnz_total": 3342,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 522,
+        "columns_including_one": 522,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 901,
+        "nnz_total": 2322,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -510,
+        "columns_including_one": -510,
+        "nnz_total": -1020
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/IsPositive_test.circom",
+      "before": {
+        "rows": 1032,
+        "columns_including_one": 1032,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 1922,
+        "nnz_total": 3343,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 522,
+        "columns_including_one": 522,
+        "nnz_A": 516,
+        "nnz_B": 905,
+        "nnz_C": 902,
+        "nnz_total": 2323,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -510,
+        "columns_including_one": -510,
+        "nnz_total": -1020
+      }
+    },
+    {
+      "benchmark": "applications/iden3-core/src/poseidon.circom",
+      "before": {
+        "rows": 935,
+        "columns_including_one": 939,
+        "nnz_A": 264,
+        "nnz_B": 264,
+        "nnz_C": 2116,
+        "nnz_total": 2644,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 427,
+        "columns_including_one": 431,
+        "nnz_A": 268,
+        "nnz_B": 273,
+        "nnz_C": 1099,
+        "nnz_total": 1640,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -508,
+        "columns_including_one": -508,
+        "nnz_total": -1004
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-matrix/test/circuits/matPow_test.circom",
+      "before": {
+        "rows": 522,
+        "columns_including_one": 532,
+        "nnz_A": 81,
+        "nnz_B": 81,
+        "nnz_C": 1011,
+        "nnz_total": 1173,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 50,
+        "columns_including_one": 60,
+        "nnz_A": 54,
+        "nnz_B": 50,
+        "nnz_C": 82,
+        "nnz_total": 186,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -472,
+        "columns_including_one": -472,
+        "nnz_total": -987
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-matrix/test/circuits/matPow_test.circom",
+      "before": {
+        "rows": 522,
+        "columns_including_one": 532,
+        "nnz_A": 81,
+        "nnz_B": 81,
+        "nnz_C": 1011,
+        "nnz_total": 1173,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 51,
+        "columns_including_one": 61,
+        "nnz_A": 54,
+        "nnz_B": 51,
+        "nnz_C": 84,
+        "nnz_total": 189,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -471,
+        "columns_including_one": -471,
+        "nnz_total": -984
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/poseidon3_test.circom",
+      "before": {
+        "rows": 765,
+        "columns_including_one": 768,
+        "nnz_A": 243,
+        "nnz_B": 243,
+        "nnz_C": 1639,
+        "nnz_total": 2125,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 309,
+        "columns_including_one": 312,
+        "nnz_A": 242,
+        "nnz_B": 244,
+        "nnz_C": 738,
+        "nnz_total": 1224,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -456,
+        "columns_including_one": -456,
+        "nnz_total": -901
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/hashleftright_test.circom",
+      "before": {
+        "rows": 771,
+        "columns_including_one": 774,
+        "nnz_A": 243,
+        "nnz_B": 243,
+        "nnz_C": 1651,
+        "nnz_total": 2137,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 298,
+        "columns_including_one": 301,
+        "nnz_A": 243,
+        "nnz_B": 246,
+        "nnz_C": 756,
+        "nnz_total": 1245,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -473,
+        "columns_including_one": -473,
+        "nnz_total": -892
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/splicer_test.circom",
+      "before": {
+        "rows": 425,
+        "columns_including_one": 417,
+        "nnz_A": 135,
+        "nnz_B": 170,
+        "nnz_C": 787,
+        "nnz_total": 1092,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 130,
+        "columns_including_one": 122,
+        "nnz_A": 192,
+        "nnz_B": 169,
+        "nnz_C": 134,
+        "nnz_total": 495,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -295,
+        "columns_including_one": -295,
+        "nnz_total": -597
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/sign_test.circom",
+      "before": {
+        "rows": 521,
+        "columns_including_one": 775,
+        "nnz_A": 262,
+        "nnz_B": 397,
+        "nnz_C": 1154,
+        "nnz_total": 1813,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 266,
+        "columns_including_one": 520,
+        "nnz_A": 262,
+        "nnz_B": 397,
+        "nnz_C": 644,
+        "nnz_total": 1303,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -255,
+        "columns_including_one": -255,
+        "nnz_total": -510
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/SumPooling2D_stride_test.circom",
+      "before": {
+        "rows": 270,
+        "columns_including_one": 571,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 621,
+        "nnz_total": 621,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 27,
+        "columns_including_one": 328,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 135,
+        "nnz_total": 135,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -243,
+        "columns_including_one": -243,
+        "nnz_total": -486
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/SumPooling2D_stride_test.circom",
+      "before": {
+        "rows": 270,
+        "columns_including_one": 571,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 621,
+        "nnz_total": 621,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 27,
+        "columns_including_one": 328,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 135,
+        "nnz_total": 135,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -243,
+        "columns_including_one": -243,
+        "nnz_total": -486
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/GlobalAveragePooling2D_test.circom",
+      "before": {
+        "rows": 234,
+        "columns_including_one": 310,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 540,
+        "nnz_total": 540,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 3,
+        "columns_including_one": 79,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 78,
+        "nnz_total": 78,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -231,
+        "columns_including_one": -231,
+        "nnz_total": -462
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/GlobalAveragePooling2D_test.circom",
+      "before": {
+        "rows": 234,
+        "columns_including_one": 310,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 540,
+        "nnz_total": 540,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 3,
+        "columns_including_one": 79,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 78,
+        "nnz_total": 78,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -231,
+        "columns_including_one": -231,
+        "nnz_total": -462
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/AveragePooling2D_test.circom",
+      "before": {
+        "rows": 207,
+        "columns_including_one": 283,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 450,
+        "nnz_total": 450,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 12,
+        "columns_including_one": 88,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 60,
+        "nnz_total": 60,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -195,
+        "columns_including_one": -195,
+        "nnz_total": -390
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/AveragePooling2D_test.circom",
+      "before": {
+        "rows": 207,
+        "columns_including_one": 283,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 450,
+        "nnz_total": 450,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 12,
+        "columns_including_one": 88,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 60,
+        "nnz_total": 60,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -195,
+        "columns_including_one": -195,
+        "nnz_total": -390
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/SumPooling2D_test.circom",
+      "before": {
+        "rows": 120,
+        "columns_including_one": 196,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 276,
+        "nnz_total": 276,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 12,
+        "columns_including_one": 88,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 60,
+        "nnz_total": 60,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -108,
+        "columns_including_one": -108,
+        "nnz_total": -216
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/SumPooling2D_test.circom",
+      "before": {
+        "rows": 120,
+        "columns_including_one": 196,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 276,
+        "nnz_total": 276,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 12,
+        "columns_including_one": 88,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 60,
+        "nnz_total": 60,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -108,
+        "columns_including_one": -108,
+        "nnz_total": -216
+      }
+    },
+    {
+      "benchmark": "applications/iden3-core/src/utils_getClaimSubjectOtherIden.circom",
+      "before": {
+        "rows": 489,
+        "columns_including_one": 496,
+        "nnz_A": 267,
+        "nnz_B": 520,
+        "nnz_C": 844,
+        "nnz_total": 1631,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 393,
+        "columns_including_one": 400,
+        "nnz_A": 262,
+        "nnz_B": 519,
+        "nnz_C": 653,
+        "nnz_total": 1434,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -96,
+        "columns_including_one": -96,
+        "nnz_total": -197
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/mimc_sponge_hash_test.circom",
+      "before": {
+        "rows": 3535,
+        "columns_including_one": 3539,
+        "nnz_A": 4392,
+        "nnz_B": 6144,
+        "nnz_C": 5310,
+        "nnz_total": 15846,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 3438,
+        "columns_including_one": 3442,
+        "nnz_A": 4392,
+        "nnz_B": 6144,
+        "nnz_C": 5116,
+        "nnz_total": 15652,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -97,
+        "columns_including_one": -97,
+        "nnz_total": -194
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/mimc_sponge_test.circom",
+      "before": {
+        "rows": 880,
+        "columns_including_one": 884,
+        "nnz_A": 1098,
+        "nnz_B": 1536,
+        "nnz_C": 1320,
+        "nnz_total": 3954,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 794,
+        "columns_including_one": 798,
+        "nnz_A": 1098,
+        "nnz_B": 1536,
+        "nnz_C": 1148,
+        "nnz_total": 3782,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -86,
+        "columns_including_one": -86,
+        "nnz_total": -172
+      }
+    },
+    {
+      "benchmark": "applications/iden3-core/src/queryTest.circom",
+      "before": {
+        "rows": 848,
+        "columns_including_one": 850,
+        "nnz_A": 799,
+        "nnz_B": 1540,
+        "nnz_C": 932,
+        "nnz_total": 3271,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 786,
+        "columns_including_one": 788,
+        "nnz_A": 802,
+        "nnz_B": 1544,
+        "nnz_C": 802,
+        "nnz_total": 3148,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -62,
+        "columns_including_one": -62,
+        "nnz_total": -123
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/mux4_1.circom",
+      "before": {
+        "rows": 85,
+        "columns_including_one": 86,
+        "nnz_A": 94,
+        "nnz_B": 27,
+        "nnz_C": 155,
+        "nnz_total": 276,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 33,
+        "columns_including_one": 34,
+        "nnz_A": 65,
+        "nnz_B": 36,
+        "nnz_C": 53,
+        "nnz_total": 154,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -52,
+        "columns_including_one": -52,
+        "nnz_total": -122
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/Max_test.circom",
+      "before": {
+        "rows": 1077,
+        "columns_including_one": 1081,
+        "nnz_A": 1022,
+        "nnz_B": 2029,
+        "nnz_C": 1155,
+        "nnz_total": 4206,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1022,
+        "columns_including_one": 1026,
+        "nnz_A": 1020,
+        "nnz_B": 2031,
+        "nnz_C": 1035,
+        "nnz_total": 4086,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -55,
+        "columns_including_one": -55,
+        "nnz_total": -120
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/Max_test.circom",
+      "before": {
+        "rows": 1077,
+        "columns_including_one": 1081,
+        "nnz_A": 1022,
+        "nnz_B": 2029,
+        "nnz_C": 1155,
+        "nnz_total": 4206,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1022,
+        "columns_including_one": 1026,
+        "nnz_A": 1020,
+        "nnz_B": 2031,
+        "nnz_C": 1035,
+        "nnz_total": 4086,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -55,
+        "columns_including_one": -55,
+        "nnz_total": -120
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circom-ecdsa/test/circuits/test_bigsub_15.circom",
+      "before": {
+        "rows": 73,
+        "columns_including_one": 79,
+        "nnz_A": 14,
+        "nnz_B": 28,
+        "nnz_C": 156,
+        "nnz_total": 198,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 18,
+        "columns_including_one": 24,
+        "nnz_A": 29,
+        "nnz_B": 33,
+        "nnz_C": 22,
+        "nnz_total": 84,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -55,
+        "columns_including_one": -55,
+        "nnz_total": -114
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-matrix/test/circuits/matMul_test.circom",
+      "before": {
+        "rows": 68,
+        "columns_including_one": 81,
+        "nnz_A": 12,
+        "nnz_B": 12,
+        "nnz_C": 132,
+        "nnz_total": 156,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 12,
+        "columns_including_one": 25,
+        "nnz_A": 12,
+        "nnz_B": 12,
+        "nnz_C": 20,
+        "nnz_total": 44,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -56,
+        "columns_including_one": -56,
+        "nnz_total": -112
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-matrix/test/circuits/matMul_test.circom",
+      "before": {
+        "rows": 68,
+        "columns_including_one": 81,
+        "nnz_A": 12,
+        "nnz_B": 12,
+        "nnz_C": 132,
+        "nnz_total": 156,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 12,
+        "columns_including_one": 25,
+        "nnz_A": 12,
+        "nnz_B": 12,
+        "nnz_C": 20,
+        "nnz_total": 44,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -56,
+        "columns_including_one": -56,
+        "nnz_total": -112
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circom-ecdsa/test/circuits/test_bigsubmodp_32.circom",
+      "before": {
+        "rows": 70,
+        "columns_including_one": 73,
+        "nnz_A": 24,
+        "nnz_B": 40,
+        "nnz_C": 136,
+        "nnz_total": 200,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 24,
+        "columns_including_one": 27,
+        "nnz_A": 31,
+        "nnz_B": 47,
+        "nnz_C": 24,
+        "nnz_total": 102,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -46,
+        "columns_including_one": -46,
+        "nnz_total": -98
+      }
+    },
+    {
+      "benchmark": "applications/WindowMulFix/src/main.circom",
+      "before": {
+        "rows": 90,
+        "columns_including_one": 96,
+        "nnz_A": 79,
+        "nnz_B": 50,
+        "nnz_C": 188,
+        "nnz_total": 317,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 44,
+        "columns_including_one": 50,
+        "nnz_A": 77,
+        "nnz_B": 50,
+        "nnz_C": 95,
+        "nnz_total": 222,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -46,
+        "columns_including_one": -46,
+        "nnz_total": -95
+      }
+    },
+    {
+      "benchmark": "applications/Window4/src/main.circom",
+      "before": {
+        "rows": 90,
+        "columns_including_one": 97,
+        "nnz_A": 80,
+        "nnz_B": 51,
+        "nnz_C": 188,
+        "nnz_total": 319,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 45,
+        "columns_including_one": 52,
+        "nnz_A": 78,
+        "nnz_B": 51,
+        "nnz_C": 97,
+        "nnz_total": 226,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -45,
+        "columns_including_one": -45,
+        "nnz_total": -93
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/quinGeneratePathIndices_test.circom",
+      "before": {
+        "rows": 54,
+        "columns_including_one": 52,
+        "nnz_A": 16,
+        "nnz_B": 32,
+        "nnz_C": 107,
+        "nnz_total": 155,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 17,
+        "columns_including_one": 15,
+        "nnz_A": 24,
+        "nnz_B": 36,
+        "nnz_C": 5,
+        "nnz_total": 65,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -37,
+        "columns_including_one": -37,
+        "nnz_total": -90
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/Dense_test.circom",
+      "before": {
+        "rows": 48,
+        "columns_including_one": 60,
+        "nnz_A": 6,
+        "nnz_B": 6,
+        "nnz_C": 96,
+        "nnz_total": 108,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 6,
+        "columns_including_one": 18,
+        "nnz_A": 6,
+        "nnz_B": 6,
+        "nnz_C": 12,
+        "nnz_total": 24,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -42,
+        "columns_including_one": -42,
+        "nnz_total": -84
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circom-ecdsa/test/circuits/test_bigadd_15.circom",
+      "before": {
+        "rows": 54,
+        "columns_including_one": 60,
+        "nnz_A": 14,
+        "nnz_B": 28,
+        "nnz_C": 116,
+        "nnz_total": 158,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 19,
+        "columns_including_one": 25,
+        "nnz_A": 18,
+        "nnz_B": 32,
+        "nnz_C": 24,
+        "nnz_total": 74,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -35,
+        "columns_including_one": -35,
+        "nnz_total": -84
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/Dense_test.circom",
+      "before": {
+        "rows": 48,
+        "columns_including_one": 60,
+        "nnz_A": 6,
+        "nnz_B": 6,
+        "nnz_C": 96,
+        "nnz_total": 108,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 6,
+        "columns_including_one": 18,
+        "nnz_A": 6,
+        "nnz_B": 6,
+        "nnz_C": 12,
+        "nnz_total": 24,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -42,
+        "columns_including_one": -42,
+        "nnz_total": -84
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/mux3_1.circom",
+      "before": {
+        "rows": 47,
+        "columns_including_one": 48,
+        "nnz_A": 32,
+        "nnz_B": 14,
+        "nnz_C": 87,
+        "nnz_total": 133,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 14,
+        "columns_including_one": 15,
+        "nnz_A": 22,
+        "nnz_B": 14,
+        "nnz_C": 22,
+        "nnz_total": 58,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -33,
+        "columns_including_one": -33,
+        "nnz_total": -75
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circom-ecdsa/test/circuits/test_bigsub_23.circom",
+      "before": {
+        "rows": 46,
+        "columns_including_one": 50,
+        "nnz_A": 11,
+        "nnz_B": 22,
+        "nnz_C": 95,
+        "nnz_total": 128,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 15,
+        "columns_including_one": 19,
+        "nnz_A": 17,
+        "nnz_B": 22,
+        "nnz_C": 22,
+        "nnz_total": 61,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -31,
+        "columns_including_one": -31,
+        "nnz_total": -67
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/quinSelector_test.circom",
+      "before": {
+        "rows": 52,
+        "columns_including_one": 57,
+        "nnz_A": 19,
+        "nnz_B": 23,
+        "nnz_C": 95,
+        "nnz_total": 137,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 19,
+        "columns_including_one": 24,
+        "nnz_A": 29,
+        "nnz_B": 24,
+        "nnz_C": 19,
+        "nnz_total": 72,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -33,
+        "columns_including_one": -33,
+        "nnz_total": -65
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/binsub_test.circom",
+      "before": {
+        "rows": 104,
+        "columns_including_one": 104,
+        "nnz_A": 49,
+        "nnz_B": 98,
+        "nnz_C": 203,
+        "nnz_total": 350,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 72,
+        "columns_including_one": 72,
+        "nnz_A": 49,
+        "nnz_B": 98,
+        "nnz_C": 139,
+        "nnz_total": 286,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -32,
+        "columns_including_one": -32,
+        "nnz_total": -64
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom",
+      "before": {
+        "rows": 28,
+        "columns_including_one": 29,
+        "nnz_A": 11,
+        "nnz_B": 8,
+        "nnz_C": 52,
+        "nnz_total": 71,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 5,
+        "columns_including_one": 6,
+        "nnz_A": 3,
+        "nnz_B": 5,
+        "nnz_C": 9,
+        "nnz_total": 17,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -23,
+        "columns_including_one": -23,
+        "nnz_total": -54
+      }
+    },
+    {
+      "benchmark": "applications/iden3-core/src/utils_GetValueByIndex.circom",
+      "before": {
+        "rows": 44,
+        "columns_including_one": 53,
+        "nnz_A": 37,
+        "nnz_B": 24,
+        "nnz_C": 76,
+        "nnz_total": 137,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 19,
+        "columns_including_one": 28,
+        "nnz_A": 31,
+        "nnz_B": 27,
+        "nnz_C": 26,
+        "nnz_total": 84,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -25,
+        "columns_including_one": -25,
+        "nnz_total": -53
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/sum_test.circom",
+      "before": {
+        "rows": 200,
+        "columns_including_one": 200,
+        "nnz_A": 97,
+        "nnz_B": 194,
+        "nnz_C": 394,
+        "nnz_total": 685,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 176,
+        "columns_including_one": 176,
+        "nnz_A": 97,
+        "nnz_B": 194,
+        "nnz_C": 346,
+        "nnz_total": 637,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -24,
+        "columns_including_one": -24,
+        "nnz_total": -48
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circom-ecdsa/test/circuits/test_bigadd_23.circom",
+      "before": {
+        "rows": 35,
+        "columns_including_one": 39,
+        "nnz_A": 11,
+        "nnz_B": 22,
+        "nnz_C": 71,
+        "nnz_total": 104,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 14,
+        "columns_including_one": 18,
+        "nnz_A": 16,
+        "nnz_B": 27,
+        "nnz_C": 14,
+        "nnz_total": 57,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -21,
+        "columns_including_one": -21,
+        "nnz_total": -47
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-matrix/test/circuits/matElemPow_test.circom",
+      "before": {
+        "rows": 48,
+        "columns_including_one": 55,
+        "nnz_A": 24,
+        "nnz_B": 24,
+        "nnz_C": 72,
+        "nnz_total": 120,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 30,
+        "columns_including_one": 37,
+        "nnz_A": 24,
+        "nnz_B": 24,
+        "nnz_C": 36,
+        "nnz_total": 84,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -18,
+        "columns_including_one": -18,
+        "nnz_total": -36
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-matrix/test/circuits/matElemPow_test.circom",
+      "before": {
+        "rows": 48,
+        "columns_including_one": 55,
+        "nnz_A": 24,
+        "nnz_B": 24,
+        "nnz_C": 72,
+        "nnz_total": 120,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 30,
+        "columns_including_one": 37,
+        "nnz_A": 24,
+        "nnz_B": 24,
+        "nnz_C": 36,
+        "nnz_total": 84,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -18,
+        "columns_including_one": -18,
+        "nnz_total": -36
+      }
+    },
+    {
+      "benchmark": "applications/iden3-core/src/inTest.circom",
+      "before": {
+        "rows": 280,
+        "columns_including_one": 284,
+        "nnz_A": 259,
+        "nnz_B": 512,
+        "nnz_C": 307,
+        "nnz_total": 1078,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 261,
+        "columns_including_one": 265,
+        "nnz_A": 265,
+        "nnz_B": 515,
+        "nnz_C": 265,
+        "nnz_total": 1045,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -19,
+        "columns_including_one": -19,
+        "nnz_total": -33
+      }
+    },
+    {
+      "benchmark": "applications/BitElementMulAny/src/main.circom",
+      "before": {
+        "rows": 24,
+        "columns_including_one": 30,
+        "nnz_A": 11,
+        "nnz_B": 12,
+        "nnz_C": 51,
+        "nnz_total": 74,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 11,
+        "columns_including_one": 17,
+        "nnz_A": 11,
+        "nnz_B": 12,
+        "nnz_C": 25,
+        "nnz_total": 48,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -13,
+        "columns_including_one": -13,
+        "nnz_total": -26
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/mux1_1.circom",
+      "before": {
+        "rows": 14,
+        "columns_including_one": 15,
+        "nnz_A": 3,
+        "nnz_B": 3,
+        "nnz_C": 26,
+        "nnz_total": 32,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 2,
+        "columns_including_one": 3,
+        "nnz_A": 1,
+        "nnz_B": 2,
+        "nnz_C": 3,
+        "nnz_total": 6,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -12,
+        "columns_including_one": -12,
+        "nnz_total": -26
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/decrypt_test.circom",
+      "before": {
+        "rows": 1835,
+        "columns_including_one": 1843,
+        "nnz_A": 2725,
+        "nnz_B": 3630,
+        "nnz_C": 1864,
+        "nnz_total": 8219,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1825,
+        "columns_including_one": 1833,
+        "nnz_A": 2725,
+        "nnz_B": 3630,
+        "nnz_C": 1844,
+        "nnz_total": 8199,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -10,
+        "columns_including_one": -10,
+        "nnz_total": -20
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/encrypt_test.circom",
+      "before": {
+        "rows": 739,
+        "columns_including_one": 742,
+        "nnz_A": 1090,
+        "nnz_B": 1452,
+        "nnz_C": 754,
+        "nnz_total": 3296,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 730,
+        "columns_including_one": 733,
+        "nnz_A": 1090,
+        "nnz_B": 1452,
+        "nnz_C": 735,
+        "nnz_total": 3277,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -9,
+        "columns_including_one": -9,
+        "nnz_total": -19
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-matrix/test/circuits/trace_test.circom",
+      "before": {
+        "rows": 8,
+        "columns_including_one": 18,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 18,
+        "nnz_total": 18,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1,
+        "columns_including_one": 11,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 4,
+        "nnz_total": 4,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -7,
+        "columns_including_one": -7,
+        "nnz_total": -14
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-matrix/test/circuits/trace_test.circom",
+      "before": {
+        "rows": 8,
+        "columns_including_one": 18,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 18,
+        "nnz_total": 18,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1,
+        "columns_including_one": 11,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 4,
+        "nnz_total": 4,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -7,
+        "columns_including_one": -7,
+        "nnz_total": -14
+      }
+    },
+    {
+      "benchmark": "applications/maci/src/calculateTotal_test.circom",
+      "before": {
+        "rows": 7,
+        "columns_including_one": 14,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 19,
+        "nnz_total": 19,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1,
+        "columns_including_one": 8,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 7,
+        "nnz_total": 7,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -6,
+        "columns_including_one": -6,
+        "nnz_total": -12
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/greatereqthan.circom",
+      "before": {
+        "rows": 39,
+        "columns_including_one": 41,
+        "nnz_A": 33,
+        "nnz_B": 66,
+        "nnz_C": 48,
+        "nnz_total": 147,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 34,
+        "columns_including_one": 36,
+        "nnz_A": 34,
+        "nnz_B": 65,
+        "nnz_C": 36,
+        "nnz_total": 135,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -5,
+        "columns_including_one": -5,
+        "nnz_total": -12
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/greaterthan.circom",
+      "before": {
+        "rows": 39,
+        "columns_including_one": 41,
+        "nnz_A": 33,
+        "nnz_B": 66,
+        "nnz_C": 47,
+        "nnz_total": 146,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 34,
+        "columns_including_one": 36,
+        "nnz_A": 34,
+        "nnz_B": 65,
+        "nnz_C": 35,
+        "nnz_total": 134,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -5,
+        "columns_including_one": -5,
+        "nnz_total": -12
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/lesseqthan.circom",
+      "before": {
+        "rows": 39,
+        "columns_including_one": 41,
+        "nnz_A": 33,
+        "nnz_B": 66,
+        "nnz_C": 48,
+        "nnz_total": 147,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 34,
+        "columns_including_one": 36,
+        "nnz_A": 34,
+        "nnz_B": 65,
+        "nnz_C": 36,
+        "nnz_total": 135,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -5,
+        "columns_including_one": -5,
+        "nnz_total": -12
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/encrypt_test.circom",
+      "before": {
+        "rows": 739,
+        "columns_including_one": 742,
+        "nnz_A": 1090,
+        "nnz_B": 1452,
+        "nnz_C": 754,
+        "nnz_total": 3296,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 734,
+        "columns_including_one": 737,
+        "nnz_A": 1090,
+        "nnz_B": 1452,
+        "nnz_C": 744,
+        "nnz_total": 3286,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -5,
+        "columns_including_one": -5,
+        "nnz_total": -10
+      }
+    },
+    {
+      "benchmark": "applications/iden3-core/src/utils_getSubjectLocation.circom",
+      "before": {
+        "rows": 5,
+        "columns_including_one": 38,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 12,
+        "nnz_total": 12,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 1,
+        "columns_including_one": 34,
+        "nnz_A": 0,
+        "nnz_B": 0,
+        "nnz_C": 4,
+        "nnz_total": 4,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -4,
+        "columns_including_one": -4,
+        "nnz_total": -8
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/lessthan.circom",
+      "before": {
+        "rows": 36,
+        "columns_including_one": 38,
+        "nnz_A": 33,
+        "nnz_B": 66,
+        "nnz_C": 41,
+        "nnz_total": 140,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 34,
+        "columns_including_one": 36,
+        "nnz_A": 34,
+        "nnz_B": 65,
+        "nnz_C": 35,
+        "nnz_total": 134,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -2,
+        "columns_including_one": -2,
+        "nnz_total": -6
+      }
+    },
+    {
+      "benchmark": "applications/LessThanBounded/src/main.circom",
+      "before": {
+        "rows": 5,
+        "columns_including_one": 11,
+        "nnz_A": 3,
+        "nnz_B": 6,
+        "nnz_C": 4,
+        "nnz_total": 13,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 3,
+        "columns_including_one": 9,
+        "nnz_A": 3,
+        "nnz_B": 6,
+        "nnz_C": 0,
+        "nnz_total": 9,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -2,
+        "columns_including_one": -2,
+        "nnz_total": -4
+      }
+    },
+    {
+      "benchmark": "libs/circomlib-ml/test/circuits/decrypt_test.circom",
+      "before": {
+        "rows": 367,
+        "columns_including_one": 371,
+        "nnz_A": 545,
+        "nnz_B": 726,
+        "nnz_C": 372,
+        "nnz_total": 1643,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 365,
+        "columns_including_one": 369,
+        "nnz_A": 545,
+        "nnz_B": 726,
+        "nnz_C": 368,
+        "nnz_total": 1639,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -2,
+        "columns_including_one": -2,
+        "nnz_total": -4
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib-ml/test/circuits/decrypt_test.circom",
+      "before": {
+        "rows": 367,
+        "columns_including_one": 371,
+        "nnz_A": 545,
+        "nnz_B": 726,
+        "nnz_C": 372,
+        "nnz_total": 1643,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 365,
+        "columns_including_one": 369,
+        "nnz_A": 545,
+        "nnz_B": 726,
+        "nnz_C": 368,
+        "nnz_total": 1639,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -2,
+        "columns_including_one": -2,
+        "nnz_total": -4
+      }
+    },
+    {
+      "benchmark": "libs/zksolid-libs/circomlib/test/circuits/isequal.circom",
+      "before": {
+        "rows": 4,
+        "columns_including_one": 7,
+        "nnz_A": 2,
+        "nnz_B": 2,
+        "nnz_C": 7,
+        "nnz_total": 11,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "after": {
+        "rows": 2,
+        "columns_including_one": 5,
+        "nnz_A": 4,
+        "nnz_B": 2,
+        "nnz_C": 2,
+        "nnz_total": 8,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "delta": {
+        "rows": -2,
+        "columns_including_one": -2,
+        "nnz_total": -3
+      }
+    }
+  ]
+}

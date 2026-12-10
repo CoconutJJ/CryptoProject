@@ -1082,6 +1082,13 @@ void buildArithmeticPipeline(OpPassManager &pm) {
 }
 
 struct OutputOptions : PassPipelineOptions<OutputOptions> {
+  Option<bool> rowSearch{*this, "row-search",
+                         llvm::cl::desc("Search for sparse R1CS row combinations"),
+                         llvm::cl::init(true)};
+  Option<unsigned> rowSearchTimeout{
+      *this, "row-search-timeout",
+      llvm::cl::desc("R1CS row search time limit in seconds"),
+      llvm::cl::init(5)};
   Option<std::string> llzk{*this, "output-llzk",
                            llvm::cl::desc("Witness LLZK snapshot"),
                            llvm::cl::init("")};
@@ -1095,8 +1102,12 @@ void buildR1CSPipeline(OpPassManager &pm, const OutputOptions &options) {
       llzk::PolyLoweringPassOptions{.mainOnly = true, .maxDegree = 2}));
   addCanonicalizationAndCSE(pm);
   pm.addPass(std::make_unique<EgglogWireShiftPass>());
-  pm.addPass(r1cs::createR1CSLoweringPass(r1cs::R1CSLoweringPassOptions{
-      .outputLLZK = options.llzk, .outputLayout = options.layout}));
+  if (options.rowSearch)
+    pm.addPass(zkcompiler::createR1CSConversionWithSearchPass(
+        options.llzk, options.layout, options.rowSearchTimeout));
+  else
+    pm.addPass(r1cs::createR1CSLoweringPass(r1cs::R1CSLoweringPassOptions{
+        .outputLLZK = options.llzk, .outputLayout = options.layout}));
   pm.addPass(createCSEPass());
 }
 } // namespace

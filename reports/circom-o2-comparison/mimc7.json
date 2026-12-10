@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "rows": 547,
+    "columns_including_one": 550,
+    "internal_variables": 546,
+    "round_state_variables": 91,
+    "auxiliary_variables": 455,
+    "nnz_A": 727,
+    "nnz_B": 1632,
+    "nnz_C": 549,
+    "nnz_total": 2908
+  },
+  "egglog": {
+    "rows": 365,
+    "columns_including_one": 368,
+    "internal_variables": 364,
+    "round_state_variables": 91,
+    "auxiliary_variables": 273,
+    "nnz_A": 366,
+    "nnz_B": 365,
+    "nnz_C": 547,
+    "nnz_total": 1278
+  },
+  "baseline_with_cleanup": {
+    "rows": 547,
+    "columns_including_one": 550,
+    "internal_variables": 546,
+    "round_state_variables": 91,
+    "auxiliary_variables": 455,
+    "nnz_A": 727,
+    "nnz_B": 1632,
+    "nnz_C": 549,
+    "nnz_total": 2908
+  },
+  "manual_chain_with_cleanup": {
+    "rows": 365,
+    "columns_including_one": 368,
+    "internal_variables": 364,
+    "round_state_variables": 91,
+    "auxiliary_variables": 273,
+    "nnz_A": 545,
+    "nnz_B": 726,
+    "nnz_C": 367,
+    "nnz_total": 1638
+  },
+  "validation_vectors_per_case": 10
+}

@@ -1,0 +1,107 @@
+Benchmark results and commands
+==============================
+
+Full Circom suite (319 source cases)
+-----------------------------------
+
+Results: results.csv (all cases and matrix counts), results.json (same cases
+with exact argv arrays, exit status, artifact hashes, and diagnostic logs),
+run_info.json (versions, revisions, SHA-256 hashes, and time limits).
+CSV deltas are LLZK minus Circom O2. Blank cells mean the measurement is
+unavailable. A numeric 0 is an actual measured value.
+
+Commands executed from the repository root:
+
+    cmake --build build --target llzk_mlir_app -j 4 > build/circom-o2-build.log 2>&1
+    .venv/bin/python -B build/circom-o2-comparison/run.py > build/circom-o2-comparison/progress.log 2>&1
+
+run.py in this directory is the saved copy of that driver. To replay it on
+the same checkout with the existing frontend inventory and artifacts,
+run this from the repository root. The driver writes to the same result paths,
+so save prior runs separately if they need to be retained.
+
+    mkdir -p build/circom-o2-comparison
+    .venv/bin/python -B reports/circom-o2-comparison/run.py
+
+The driver used the 319 source paths and arguments in
+build/benchmark-frontends/circom/concrete/run_info.json. It reused 258 successful
+concrete LLZK artifacts and attempted new frontend runs for the other 61 cases.
+The source-to-R1CS commands for an individual case have the following form.
+SOURCE, OUT_DIR, LLZK_FILE and R1CS_IR are paths.
+
+    build/frontend-target/debug/circom "$SOURCE" --r1cs --O2 --prime bn128 -o "$OUT_DIR"
+    build/frontend-target/debug/circom --llzk_plaintext --llzk=concrete -o "$OUT_DIR" "$SOURCE"
+    build/llzk_mlir_app "$LLZK_FILE" --zk-optimize-r1cs --mlir-print-op-on-diagnostic=false -o "$R1CS_IR"
+
+The second invocation is only needed if the saved LLZK artifact is unavailable.
+Native output and concrete LLZK generation run with benchmarks/circom-benchmarks
+as their working directory. Log paths are listed per invocation in results.json.
+Circom was the native R1CS path of the project-llzk fork reporting version 2.2.3.
+The comparison uses revision 13ca384 of this project and the standard passes
+from that revision, including wire shifting.
+
+Controlled MiMC7 experiments
+----------------------------
+
+Commands executed from the repository root:
+
+    .venv/bin/python -B scripts/benchmark_mimc7.py build/llzk_mlir_app > reports/circom-o2-comparison/mimc7.json
+    .venv/bin/python -B scripts/benchmark_mimc7_shifted_state.py build/frontend-target/debug/circom --llzk build/llzk_mlir_app > reports/circom-o2-comparison/mimc7-shifted-state.json
+
+The first script runs baseline LLZK, baseline with cleanup, the standard
+optimization pipeline, and a hand-written chain with baseline lowering and
+cleanup. The second script measures Circom O2 on original and hand-shifted
+MiMC7 and both LLZK pipelines on the circomlib transcription. It uses Node.js
+to evaluate the Circom witness generators.
+
+Earlier standalone R1CS search
+-----------------------------
+
+These are archived runs. Use a Circom 2.2.2 executable as CIRCOM_222 for the
+following replay commands. The commands follow the documented runners and
+saved settings. The archive does not retain the original shell command
+lines for all of these earlier runs.
+
+    .venv/bin/python -B scripts/benchmark_r1cs_search.py "$CIRCOM_222" \
+      benchmarks/circom-benchmarks/applications/*/src/main.circom \
+      benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/*.circom \
+      --output /tmp/r1cs-search-results.json
+
+    .venv/bin/python -B scripts/benchmark_r1cs_grid.py "$CIRCOM_222" \
+      benchmarks/circom-benchmarks/applications/*/src/main.circom \
+      benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/*.circom \
+      --jobs 4 --timeout 5 --output /tmp/r1cs-search-grid.json
+
+    .venv/bin/python -B scripts/benchmark_r1cs_grid.py "$CIRCOM_222" \
+      benchmarks/circom-benchmarks/applications/PointCompress/src/main.circom \
+      benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom \
+      benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux4_1.circom \
+      benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/sha256_test448.circom \
+      --setting 4:2 --setting 8:2 --setting 8:3 --jobs 3 --timeout 15 \
+      --output /tmp/r1cs-search-retry.json
+
+Archives under reports/r1cs-search/:
+  results.json             All 65 cases from the default search.
+  window-grid.json          All 585 trials and the common-case comparison.
+  window-grid-retry.json    All 12 retries at a 15-second limit.
+  application-pilot.json    Selected applications and released Privacy Pools
+                            R1CS artifacts, with source paths, hashes, and settings.
+
+The standalone command for a released R1CS artifact is:
+
+    .venv/bin/python -B scripts/egglog_r1cs_search.py "$R1CS_FILE" \
+      --summary-only --window-rows 4 --combination-size 2
+
+The released-artifact pilot used a 15-second outer limit and also tried
+--window-rows 8. The saved pilot JSON lists the released files and their
+hashes, all trial outcomes, and the time limits.
+
+Earlier LLZK baseline comparison
+---------------------------------
+
+reports/benchmark-suite/all_results.json contains all saved per-case
+commands and results for the earlier LLZK baseline versus Egglog comparison.
+reports/benchmark-suite/constraint-counts.csv contains the constraint counts.
+reports/benchmark-suite/PROVENANCE.md describes the frontend commands,
+inputs, versions, and replay instructions. These results use an earlier
+optimizer revision and are separate from the 319-case Circom O2 comparison.

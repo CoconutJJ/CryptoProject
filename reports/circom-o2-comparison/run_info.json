@@ -1,0 +1,19 @@
+{
+  "revision": "13ca3840e108854f20006fc48421617b34d37c46",
+  "benchmark_revision": "a6c18eb881f7f46af801943d4722b62cb0d9b25d",
+  "circom_version": "circom compiler 2.2.3",
+  "circom_fork_revision": "fbd9887967f8dfb8eb87049b346f4a700eed8888",
+  "timeouts_seconds": {
+    "circom_o2": 25,
+    "frontend": 20,
+    "ours": 40
+  },
+  "cases": 319,
+  "jobs": 10,
+  "hashes": {
+    "build/frontend-target/debug/circom": "4df5a026643175383e155b016cd0509007cf6fecb37356884ce5bae2e79be780",
+    "build/llzk_mlir_app": "b9bb3d67d7c01c3d4001dd32fa94572e37450e62738bff30d12885cf963ac7f1",
+    "scripts/egglog_optimizer.py": "a609d4ffba2defecdbe7035641a2ef72514cb502feb35aa845150bb959088b87",
+    "scripts/benchmark_suite.py": "ce6134a40a4087f8d539b8fef3448d0295d3a46351abb528fd22a278ea00e6ef"
+  }
+}

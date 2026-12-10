@@ -1,0 +1,32 @@
+!F = !felt.type<"bn128">
+module attributes {llzk.lang, llzk.main = !struct.type<@Main>} {
+  struct.def @Main {
+    struct.member @out : !F {llzk.pub}
+    struct.member @product : !F {signal}
+    struct.member @square : !F {signal}
+    function.def @compute(%x: !F, %y: !F, %z: !F) -> !struct.type<@Main> {
+      %self = struct.new : <@Main>
+      %xy = felt.mul %x, %y : !F, !F
+      %xz = felt.mul %x, %z : !F, !F
+      %zz = felt.mul %z, %z : !F, !F
+      %sum = felt.add %xy, %xz : !F, !F
+      struct.writem %self[@product] = %xy : !struct.type<@Main>, !F
+      struct.writem %self[@square] = %zz : !struct.type<@Main>, !F
+      struct.writem %self[@out] = %sum : !struct.type<@Main>, !F
+      function.return %self : !struct.type<@Main>
+    }
+    function.def @constrain(%self: !struct.type<@Main>, %x: !F, %y: !F, %z: !F) {
+      %product = struct.readm %self[@product] : !struct.type<@Main>, !F
+      %square = struct.readm %self[@square] : !struct.type<@Main>, !F
+      %out = struct.readm %self[@out] : !struct.type<@Main>, !F
+      %xy = felt.mul %x, %y : !F, !F
+      %xz = felt.mul %x, %z : !F, !F
+      %zz = felt.mul %z, %z : !F, !F
+      %sum = felt.add %product, %xz : !F, !F
+      constrain.eq %product, %xy : !F, !F
+      constrain.eq %out, %sum : !F, !F
+      constrain.eq %square, %zz : !F, !F
+      function.return
+    }
+  }
+}

@@ -1,0 +1,129 @@
+Ablation study of the standard LLZK pipeline
+
+Compiler revision: 13ca3840e108854f20006fc48421617b34d37c46
+All counts are rows / columns including constant one / nonzeros.
+Each compiler or search invocation had a 60-second limit with up to 6 jobs.
+The standard pipeline was compared with an instrumented control and 22 one-pass omissions.
+The pass sequence was checked against the expanded pipeline for each omission.
+The baseline is LLZK's built-in flattening and R1CS-lowering pipeline.
+Successful MiMC7 results also had their witnesses checked on four input pairs.
+
+Baseline and complete pipelines
+
+common-factor: baseline 2 / 6 / 7 → standard 1 / 5 / 4
+mimc7-repeated-product: baseline 547 / 550 / 2,908 → standard 365 / 368 / 1,278
+triangular-recurrence: baseline 1 / 5 / 4 → standard 1 / 5 / 4
+mimc7-circomlib: baseline 364 / 367 / 1,636 → standard 364 / 367 / 1,276
+point-compress: baseline failure → standard failure
+  /Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+eddsa: baseline failure → standard failure
+  /Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa-mimc: baseline failure → standard failure
+  /Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon: baseline failure → standard failure
+  /Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+window4: baseline 90 / 97 / 319 → standard 90 / 97 / 319
+window-mul-fix: baseline 90 / 96 / 317 → standard 90 / 96 / 317
+mux2_1: baseline 28 / 29 / 71 → standard 28 / 29 / 71
+
+One-pass omissions
+
+Matrix changes below compare each omission with its complete standard pipeline.
+A changed case can gain on one metric and lose on another.
+A missing result on both configurations is recorded as unavailable.
+
+01. Canonicalization before specialization
+    equal 7, unavailable both 4
+02. Template specialization
+    equal 4, unavailable both 4, lost matrix 3
+    window4: 90 / 97 / 319 → failure
+    window-mul-fix: 90 / 96 / 317 → failure
+    mux2_1: 28 / 29 / 71 → failure
+03. Expose child members
+    equal 4, unavailable both 4, lost matrix 3
+    window4: 90 / 97 / 319 → failure
+    window-mul-fix: 90 / 96 / 317 → failure
+    mux2_1: 28 / 29 / 71 → failure
+04. Canonicalization before flattening
+    equal 7, unavailable both 4
+05. Constraint flattening
+    equal 2, lost matrix 5, unavailable both 4
+    mimc7-repeated-product: 365 / 368 / 1,278 → failure
+    triangular-recurrence: 1 / 5 / 4 → failure
+    window4: 90 / 97 / 319 → failure
+    window-mul-fix: 90 / 96 / 317 → failure
+    mux2_1: 28 / 29 / 71 → failure
+06. Redundant read/write elimination before Egglog
+    equal 7, unavailable both 4
+07. Redundant operation elimination before Egglog
+    equal 7, unavailable both 4
+08. Field peepholes before Egglog
+    equal 6, lost matrix 1, unavailable both 4
+    mimc7-repeated-product: 365 / 368 / 1,278 → failure
+09. Canonicalization before Egglog
+    equal 7, unavailable both 4
+10. Common subexpression elimination before Egglog
+    equal 7, unavailable both 4
+11. Egglog arithmetic extraction
+    changed 2, equal 5, unavailable both 4
+    common-factor: 1 / 5 / 4 → 2 / 6 / 7
+    mimc7-repeated-product: 365 / 368 / 1,278 → 547 / 550 / 1,828
+12. Field peepholes after Egglog
+    equal 7, unavailable both 4
+13. Canonicalization after Egglog
+    equal 7, unavailable both 4
+14. Common subexpression elimination after Egglog
+    equal 7, unavailable both 4
+15. Redundant read/write elimination after Egglog
+    equal 7, unavailable both 4
+16. Redundant operation elimination after Egglog
+    equal 7, unavailable both 4
+17. Polynomial degree lowering
+    equal 6, lost matrix 1, unavailable both 4
+    mimc7-repeated-product: 365 / 368 / 1,278 → failure
+18. Canonicalization after degree lowering
+    equal 7, unavailable both 4
+19. Common subexpression elimination after degree lowering
+    equal 7, unavailable both 4
+20. Private variable shifting
+    equal 5, changed 2, unavailable both 4
+    mimc7-repeated-product: 365 / 368 / 1,278 → 365 / 368 / 1,638
+    mimc7-circomlib: 364 / 367 / 1,276 → 364 / 367 / 1,636
+21. R1CS conversion
+    lost matrix 7, unavailable both 4
+    common-factor: 1 / 5 / 4 → no r1cs
+    mimc7-repeated-product: 365 / 368 / 1,278 → no r1cs
+    triangular-recurrence: 1 / 5 / 4 → no r1cs
+    mimc7-circomlib: 364 / 367 / 1,276 → no r1cs
+    window4: 90 / 97 / 319 → no r1cs
+    window-mul-fix: 90 / 96 / 317 → no r1cs
+    mux2_1: 28 / 29 / 71 → no r1cs
+22. Final common subexpression elimination
+    equal 7, unavailable both 4
+
+Standalone comparison on native Circom O2 output
+
+The standalone row search runs separately from the 22 compiler passes.
+These seven cases use native R1CS from the installed Circom 2.2.3 fork.
+The earlier slide results used Circom 2.2.2.
+
+eddsa: native 7,554 / 8,381 / 47,462 → search 7,551 / 8,378 / 47,450
+eddsa-mimc: native 5,712 / 5,714 / 29,308 → search 5,709 / 5,711 / 29,296
+eddsa-poseidon: native 4,217 / 4,217 / 29,497 → search 4,214 / 4,214 / 29,485
+mux2_1: native 3 / 4 / 15 → search 3 / 4 / 14
+point-compress: native 692 / 686 / 3,340 → search 686 / 680 / 3,280
+window-mul-fix: native 37 / 43 / 211 → search 37 / 43 / 208
+window4: native 38 / 45 / 215 → search 38 / 45 / 212
+
+Reproduction (from the repository root)
+
+  cmake --build build --target llzk_mlir_app -j 4
+  .venv/bin/python -B reports/pass-ablation/build_driver.py
+  .venv/bin/python -B reports/pass-ablation/run.py
+  .venv/bin/python -B reports/pass-ablation/summarize.py
+
+The driver expects the existing CMake build and saved Circom frontend artifacts.
+results.json records every compiler invocation and its diagnostic log.
+native-search.json records each native compile and standalone search invocation.
+The retired recurrence pass appears in the slides as a historical comparison.
+The triangular loop example is included as a supplemental case.

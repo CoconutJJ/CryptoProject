@@ -1,0 +1,730 @@
+\documentclass[sigconf]{acmart}
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, fit}
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+\title{Discovering Better R1CS Lowerings for ZKP Compilers}
+\author{Leo Sciortino}
+\author{David Yue}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\section{From LLVM to Circuit Optimization}
+\label{sec:llvm-motivation}
+
+\subsection{A common representation for optimization}
+
+LLVM separates source-language translation, program optimization, and
+machine-code generation. A front end translates a source program into LLVM's
+intermediate representation (IR). Optimization passes transform that IR,
+and a back end translates it into instructions for a target machine. A common
+IR lets several front ends reuse the same optimization passes and lets those
+passes serve several back ends~\cite{lattner2004llvm}.
+
+LLVM IR uses static single assignment (SSA) form. Each SSA value has a single
+definition, and operations refer to the values they use. This structure makes
+dependencies explicit. For example, when two instructions compute the same
+pure expression and one result is available at both uses, an optimizer can
+reuse that result. LLVM also includes passes for constant propagation,
+instruction combining, and reassociation. The reassociation pass can change
+$4+(x+5)$ into $x+(4+5)$, exposing a constant expression that can be folded
+to $9$. This example illustrates how one pass can expose an opportunity
+that a later pass can use~\cite{llvm-passes}.
+
+\begin{figure*}[t]
+  \centering
+
+  \definecolor{compilerTeal}{HTML}{00675F}
+  \definecolor{compilerPale}{HTML}{E1EFED}
+  \definecolor{compilerOutline}{HTML}{A6B5C4}
+  \definecolor{compilerEdge}{HTML}{71869A}
+
+  \tikzset{
+    compiler box/.style={
+      draw=compilerOutline,
+      fill=white,
+      rounded corners=2pt,
+      minimum width=1.50cm,
+      minimum height=0.48cm,
+      inner sep=2pt,
+      font=\small
+    },
+    compiler highlighted/.style={
+      compiler box,
+      draw=compilerTeal,
+      fill=compilerPale
+    },
+    compiler edge/.style={
+      -{Stealth[length=1.8mm,width=1.3mm]},
+      draw=compilerEdge,
+      line width=0.45pt
+    },
+    compiler heading/.style={font=\small\bfseries},
+    compiler count/.style={font=\small\bfseries,text=compilerTeal}
+  }
+
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{%
+      \begin{tikzpicture}
+        \node[compiler heading] at (2.55,1.63) {Before LLVM};
+        \node[compiler count] at (2.55,1.18) {$n\times m$ compilers};
+
+        \foreach \i/\label/\row in {1/rustc/0.64,2/clang/0,3/flang/-0.64} {
+          \node[compiler box] (before-in-\i) at (0,\row) {\texttt{\label}};
+        }
+        \foreach \i/\label/\row in {1/RISC-V/0.64,2/AArch64/0,3/x86/-0.64} {
+          \node[compiler highlighted] (before-out-\i) at (5.10,\row) {\label};
+        }
+        \foreach \i in {1,2,3} {
+          \foreach \j in {1,2,3} {
+            \draw[compiler edge] (before-in-\i.east) -- (before-out-\j.west);
+          }
+        }
+      \end{tikzpicture}%
+    }
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{%
+      \begin{tikzpicture}
+        \node[compiler heading] at (2.55,1.63) {LLVM};
+        \node[compiler count] at (0.60,1.18) {$n$ frontends};
+        \node[compiler count] at (4.50,1.18) {$m$ backends};
+
+        \foreach \i/\label/\row in {1/rustc/0.64,2/clang/0,3/flang/-0.64} {
+          \node[compiler box] (after-in-\i) at (0,\row) {\texttt{\label}};
+        }
+        \foreach \i/\label/\row in {1/RISC-V/0.64,2/AArch64/0,3/x86/-0.64} {
+          \node[compiler box] (after-out-\i) at (5.10,\row) {\label};
+        }
+
+        \node[compiler highlighted, minimum width=1.55cm,
+              minimum height=1.76cm, font=\small\bfseries,
+              text=compilerTeal] (ir) at (2.55,0) {Shared IR};
+
+        \foreach \i in {1,2,3} {
+          \draw[compiler edge] (after-in-\i.east) --
+            (ir.west |- after-in-\i.east);
+          \draw[compiler edge] (ir.east |- after-out-\i.west) --
+            (after-out-\i.west);
+        }
+      \end{tikzpicture}%
+    }
+  \end{minipage}
+
+  \caption{Direct compilation requires one implementation per
+  frontend--target pair. A shared intermediate representation lets
+  $n$ frontends reuse $m$ target backends through a common interface.}
+  \label{fig:llvm-shared-ir}
+\end{figure*}
+
+\subsection{What changes when the target is a proof system}
+
+A circuit compiler can use the same approach of translating inputs into a
+common representation and applying a sequence of passes. The target changes
+the meaning of cost. In this work, the target is a rank-one constraint system
+(R1CS). Each row requires the product of two linear forms to equal a third
+linear form:
+\[
+    (A_i \cdot \mathbf{z})(B_i \cdot \mathbf{z})
+    = C_i \cdot \mathbf{z},
+\]
+where $\mathbf{z}$ contains a constant-one coordinate and the circuit's
+public and private values. We evaluate the resulting circuit by counting
+rows, witness columns, and nonzero coefficients across $A$, $B$, and $C$.
+
+For example, consider the field expression $o=xy+xz$. A direct lowering can
+introduce a private intermediate $t$ and emit two rows:
+\[
+    xy=t, \qquad xz=o-t.
+\]
+Factoring the common term $x$ gives $o=x(y+z)$. Since $y+z$ is a linear
+form, the factored equality fits in a single R1CS row. The rewrite removes
+one constraint and one private witness coordinate. It also reduces the
+number of nonzero coefficients from seven to four. This is a familiar
+algebraic identity, but its benefit follows from the structure of an R1CS
+row. An optimizer can capture that benefit by considering the form the
+expression will take after lowering.
+
+Circuit optimization must also preserve the relation being proved. The
+constraint system determines which assignments the verifier can accept, and
+the witness program computes an assignment that should satisfy those
+constraints. If a pass changes the meaning of a private intermediate variable, it must update
+the witness computation to agree with the rewritten constraints. For
+example, replacing a private value $w$ by $w'=w+k+c$ requires changing its
+defining equality and its uses. The inverse $w=w'-k-c$ explains how the
+original value can be recovered. The change can reduce the number of
+nonzero coefficients when several rows use the same offset, even when the
+row and column counts stay fixed.
+
+\subsection{Why LLZK}
+
+LIR extends LLVM's approach of sharing compiler infrastructure across
+front ends and back ends to multiple levels of abstraction. It lets a
+compiler begin with operations that are close to the source program and
+progressively lower them into simpler operations for the target. At each
+level, dialects define the operations and types that the compiler needs to
+represent. This allows optimization passes to use high-level information
+while it is still available. For example, LLZK can simplify finite-field
+expressions before lowering them to R1CS, where those expressions are
+represented as rows of coefficients~\cite{mlir-langref,llzk}
+LLZK uses MLIR to represent finite-field computation, witness generation,
+and constraints within a common compiler framework~\cite{llzk}.
+
+We use this structure to combine general compiler passes with circuit-specific
+optimization. Canonicalization and common subexpression elimination simplify
+the program and reuse identical computations. The arithmetic optimizer uses
+finite-field identities to expose shared products and reduce the number of
+intermediates needed during R1CS lowering. A later pass can inspect how private
+intermediate variables are used, rewrite their definitions to reduce matrix density, and
+update the witness program. LLZK provides a place to apply each transformation
+while the compiler still has the information needed to preserve the circuit's
+meaning.
+
+\section{E-Graphs and Equality Saturation}
+\label{sec:egraphs}
+
+An \emph{e-graph} represents expressions and records which expressions are
+known to be equal. It consists of \emph{equivalence classes}, or
+\emph{e-classes}. An e-class contains one or more \emph{e-nodes}. Each
+e-node describes an operation and refers to the e-classes of its operands.
+For example, if e-classes $C_x$ and $C_y$ contain e-nodes $x$ and $y$, then
+$\operatorname{mul}(C_x,C_y)$ represents $xy$. Referring to operand
+classes allows a single e-node to represent several expressions as those
+classes acquire equivalent forms~\cite{willsey2021egg}.
+
+Consider the commutativity rule $ab\to ba$ for field multiplication.
+When this rule matches $xy$, it produces $yx$ and records the equality
+$xy=yx$. The e-graph puts the two multiplication nodes,
+$\operatorname{mul}(C_x,C_y)$ and $\operatorname{mul}(C_y,C_x)$, in the
+same product class $C_p$. Both forms remain available to the optimizer.
+For example, an expression containing $zx$ can use the equivalent form
+$xz$ to expose a common factor in $xy+xz$.
+
+The second property is \emph{congruence}. If two expressions are equal,
+then substituting either one into the same argument of an operation
+gives equal results. Since $xy=yx$, adding the same $z$ gives
+\[
+    xy+z = yx+z.
+\]
+After the product classes are merged, both sums have the same
+representation, $\operatorname{add}(C_p,C_z)$. Figure~\ref{fig:egraph-example}
+shows the e-graph after this merge. The root class represents both sums
+through a single addition node whose first operand can be represented
+by either multiplication node.
+
+Extraction is the final step of equality saturation. Once the search
+ends, the e-graph may represent several equivalent forms of the same
+expression. The extractor uses a cost model to compare these forms,
+then selects one expression from the root e-class. For example, a cost
+model that counts arithmetic operations can favor an equivalent form
+that uses fewer operations~\cite{willsey2021egg}.
+A compiler pass can expose an optimization that an earlier pass would
+have found. For example, consider $x(y+z)-xy$. A cancellation pass sees no
+matching terms in this form. A later pass can distribute the multiplication
+to obtain $(xy+xz)-xy$, which simplifies to $xz$. If the compiler runs
+cancellation only before distribution, it misses that simplification
+unless it revisits the expression. The dependence of the result on the
+order of passes is known as the \emph{phase-ordering problem}.
+
+An e-graph reduces this dependence by keeping equivalent forms available
+at the same time. In this example, a distributivity rule adds the expanded
+form while keeping the original factored form. A cancellation rule can then
+match the expanded form and add $xz$ to the same e-class. This lets the
+optimizer explore a rewrite even when its immediate result is larger,
+because a later rewrite may make that form cheaper. Extraction makes the
+final choice after the search, using a cost model to compare the forms
+discovered within the search budget~\cite{willsey2021egg}.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    x=1cm, y=1cm,
+    font=\small,
+    enode/.style={
+      draw=black!40, fill=white, rounded corners=2pt,
+      minimum height=5.5mm, inner xsep=4pt
+    },
+    eclass/.style={
+      draw=teal!75!black, fill=teal!7, rounded corners=3pt,
+      inner sep=4pt
+    },
+    edge/.style={
+      -{Stealth[length=1.7mm]}, draw=black!65, semithick
+    }
+  ]
+    % Root class and its addition node.
+    \node (root-label) at (0,2.02) {Root class $C_s$};
+    \node[enode] (sum) at (0,1.47)
+      {$\operatorname{add}(C_p,C_z)$};
+    \begin{scope}
+      \pgfsetlayers{background,main}
+      \begin{pgfonlayer}{background}
+        \node[eclass,fit=(root-label)(sum)] (root) {};
+      \end{pgfonlayer}
+    \end{scope}
+
+    % Product class containing both operand orders.
+    \node (product-label) at (-0.65,0.35) {Product class $C_p$};
+    \node[enode] (xy) at (-1.55,-0.18)
+      {$\operatorname{mul}(C_x,C_y)$};
+    \node[enode] (yx) at (0.25,-0.18)
+      {$\operatorname{mul}(C_y,C_x)$};
+    \begin{pgfonlayer}{background}
+      \node[eclass,fit=(product-label)(xy)(yx)] (product) {};
+    \end{pgfonlayer}
+
+    % Leaf classes and their variable nodes.
+    \node[enode] (x) at (-1.55,-1.50) {$x$};
+    \node[enode] (y) at (0.25,-1.50) {$y$};
+    \node[enode] (z) at (2.25,-0.18) {$z$};
+    \begin{pgfonlayer}{background}
+      \node[eclass,fit=(x)] (class-x) {};
+      \node[eclass,fit=(y)] (class-y) {};
+      \node[eclass,fit=(z)] (class-z) {};
+    \end{pgfonlayer}
+    \node[below=2pt] at (class-x.south) {$C_x$};
+    \node[below=2pt] at (class-y.south) {$C_y$};
+    \node[below=2pt] at (class-z.south) {$C_z$};
+
+    \draw[edge] (sum.south west) -- (product.north);
+    \draw[edge] (sum.east) to[out=0,in=90] (class-z.north);
+    \draw[edge] (xy.south west) -- (class-x.north west);
+    \draw[edge] (xy.south east) -- (class-y.north west);
+    \draw[edge] (yx.south west) -- (class-y.north east);
+    \draw[edge] (yx.south east) -- (class-x.north east);
+  \end{tikzpicture}
+  \caption{The e-graph after applying multiplication commutativity.
+  Shaded boxes are e-classes, white boxes are e-nodes, and arrows point
+  to operand classes. The two multiplication nodes belong to $C_p$, so
+  the root class $C_s$ represents both $xy+z$ and $yx+z$.}
+  \label{fig:egraph-example}
+\end{figure}
+\subsection{Circom}
+\label{sec:circom-background}
+
+Circom is a domain-specific language for writing arithmetic circuits
+used in zero-knowledge proofs. A circuit is defined using templates that
+can be instantiated and connected to form larger circuits. The main
+component specifies the circuit's public interface. Its outputs are
+public, and its inputs are private unless they are explicitly declared
+public. Inputs, outputs, and intermediate values are represented as
+\emph{signals}, whose values are elements of a finite field
+\cite{circom-signals}.
+
+The Circom compiler produces two related artifacts. A rank-one
+constraint system (R1CS) specifies the equations that a valid assignment
+must satisfy. A witness generator computes an assignment from the
+circuit inputs. For example, the Circom statement
+\begin{verbatim}
+out <== x * y;
+\end{verbatim}
+assigns the product $xy$ to \texttt{out} in the witness generator and
+adds the equation $xy=\mathit{out}$ to the constraint system. Circom can
+express these actions separately. The operator \verb|<--| assigns a
+value in the witness generator, while \verb|===| adds an equation to
+the constraint system. The operator \verb|<==| combines witness assignment (\verb|<--|) and
+constraint generation (\verb|===|) in one statement~\cite{circom-constraints}. These two operations allow a circuit to specify
+both how a value is computed and what the proof must establish about
+that value~\cite{circom-constraints,circom-compilation}.
+
+Circom can simplify its constraint system before emitting it. The
+\verb|--O0| setting disables constraint simplification. The
+\verb|--O1| setting simplifies equalities between signals and
+equalities between a signal and a constant. The \verb|--O2| setting
+also uses a form of Gaussian elimination to solve linear equations
+for private signals and substitute their definitions into other
+equations. For example, if a private intermediate $t$ is defined by
+$t=x+y$ and used in $tz=o$, substitution gives $(x+y)z=o$. When all
+uses of $t$ are accounted for, the defining equation and the column
+for $t$ can be removed. This can reduce the number of rows and
+columns. The number of nonzero coefficients also depends on how
+many times the substituted expression appears
+\cite{circom-simplification}.
+
+The circomlib library provides reusable Circom templates for common
+circuit components, including the MiMC7 primitive. Its source code
+specifies the arithmetic and intermediate signals, while the compiler
+determines how those signals and equations are represented in the
+emitted R1CS. The final matrix dimensions and sparsity therefore
+depend on both the source circuit and the compiler's simplification
+settings~\cite{circomlib-mimc,circom-simplification}
+\section{Our Solution}
+In this project, we built an optimization pipeline for LLZK programs
+that lowers finite-field computations to rank-one constraint systems
+(R1CS). The pipeline uses Egglog to explore equivalent arithmetic
+expressions, such as factored products and shared multiplication chains,
+before LLZK introduces auxiliary variables. It also shifts selected
+private intermediate variables so that repeated linear expressions can
+be represented by a single variable, updating the witness computation to
+match. On a repeated-product implementation of 91-round MiMC7, the full
+pipeline reduced the circuit from 547 to 365 constraints. On a separate
+transcription of the already-optimized circomlib implementation, variable
+shifting reduced the number of nonzero matrix coefficients from 1,636
+to 1,276 while keeping the same 364 constraints
+
+\paragraph{Method.}
+We compare two ways to lower the same LLZK input to R1CS. The baseline
+uses LLZK's built-in constraint-flattening and R1CS-lowering pipeline.
+Our pipeline uses the same LLZK lowering stages and adds the methods
+described below. We count constraint rows, witness
+columns including constant one, and nonzero coefficients across $A$,
+$B$, and $C$ over BN254. We compare matrix sizes only when both
+pipelines produce an R1CS for the same input.
+
+\paragraph{Field simplification.}
+Our peephole pass applies local identities to LLZK field operations.
+When all operands are constants, it evaluates the operation using
+arbitrary-precision integers and reduces the result modulo the field
+prime when the field is declared. It also simplifies operations whose
+result follows from a literal operand or from the identity of two SSA
+values, such as multiplication by zero or subtraction of a value from
+itself. The pass runs after constraint flattening to reduce the
+arithmetic sent to Egglog. It runs again after extraction to simplify
+the arithmetic rebuilt from the selected expressions.
+
+\paragraph{IR cleanup around extraction.}
+We use LLZK's redundant read and write elimination and redundant
+operation elimination around the arithmetic optimization stage. Before
+import, these passes and MLIR's canonicalization and common
+subexpression elimination reduce repeated operations in the flattened
+constraint body. This ordering matters because Egglog treats distinct
+SSA values from storage reads as distinct inputs. After extraction,
+canonicalization removes unused arithmetic from the original expression
+graph, and common subexpression elimination merges identical operations
+in the rebuilt IR. We run canonicalization and common subexpression
+elimination again after degree lowering to prepare the constraint body
+for variable shifting, and run common subexpression elimination once
+more after R1CS conversion to reuse identical linear-form computations.
+
+\paragraph{Egglog arithmetic extraction.}
+The compiler groups expressions by field type within each straight-line
+block and sends their shared arithmetic and externally used results to
+the Egglog worker. Inputs and unsupported producers are represented by
+their SSA identities, and constraint equalities remain separate from
+the search. The R1CS pipeline skips a group when its roots feed only
+equalities and its expressions already pass a structural check for
+degree and products per row. For other groups, the worker applies the
+rewrites in Figure~\ref{fig:egglog-rewrites} to find common factors and
+expose reusable squares. It compares the original graph with results from
+tree extraction and greedy shared-graph extraction. The final choice
+first minimizes the estimated number of auxiliary variables for
+constraint results, then compares arithmetic cost and graph size.
+The default arithmetic weights are 1,000 for a nonlinear product and
+1 for a linear operation. The compiler checks that every input to the
+selected expression is available at the replacement site before
+rebuilding the expression in LLZK.
+
+\begin{figure}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Purpose} & \textbf{Rewrite} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Simplification}} \\
+    Additive identity & $a+0\to a$, \quad $0+a\to a$ \\
+    Multiplicative identity & $a\cdot 1\to a$ \\
+    Multiplication by zero & $a\cdot 0\to 0$ \\
+    Additive cancellation & $a+(-a)\to 0$, \quad $(-a)+a\to 0$ \\
+    Double negation & $-(-a)\to a$ \\
+    Constant addition & $[n]+[m]\to[\rho(n+m)]$ \\
+    Multiply constants & $[n]\cdot[m]\to[\rho(nm)]$ \\
+    Constant negation & $-[n]\to[\rho(-n)]$ \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{R1CS arithmetic}} \\
+    Commute factors & $ab\to ba$ \\
+    Factor two products & $ab+ac\to a(b+c)$ \\
+    Factor signed sums & $ab+(-(ac))\to a(b+(-c))$ \\
+                       & $(-(ab))+ac\to a((-b)+c)$ \\
+    Expose a shared square & $(ab)b\to a(bb)$ \\
+    Move negation outside & $a(-b)\to -(ab)$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{All 16 arithmetic rewrites in the Egglog worker.
+  The notation $[n]$ denotes a constant term. The function $\rho$
+  reduces an integer modulo the declared field prime and returns the
+  integer unchanged when no prime is specified. The worker represents
+  subtraction as addition of a negated term.}
+  \label{fig:egglog-rewrites}
+\end{figure}
+
+\paragraph{Private variable shifting.}
+After degree lowering, the compiler sends addition relationships to
+Egglog to find private variables repeatedly used with an offset. The
+offset may contain one scalar input, one constant, or both. The
+compiler checks that the original value has a unique quadratic
+defining equality, that it can account for all uses, and that the
+offset expression appears in at least two nonlinear product operand
+positions. For an accepted candidate, it adds the offset to the
+defining expression and replaces the offset expressions at the
+consuming products with the shifted variable. The corresponding
+witness update is inserted at the end of the compute function so
+earlier witness computations still see the original value. For
+supported statically indexed arrays, the pass builds a replacement
+array for the final assignment. This transformation retains the
+existing variable and defining row while reducing repeated
+coefficients in the consuming rows.
+
+\paragraph{Search after R1CS conversion.}
+The final pass uses the same row-search procedure evaluated separately
+in Section~\ref{sec:r1cs-row-search}. Once lowering has assigned the
+R1CS columns, the pass searches the resulting constraints when the
+program specifies a single odd prime field. It applies a verified
+result to the emitted constraint system and updates the witness
+layout to select the surviving
+variables in their new order. The original witness computation can
+still compute the complete assignment, since the optimized assignment
+is a projection of those values. The search uses groups of up to four
+rows, pairwise combinations, and a five-second time limit. When it
+reaches that limit, the compiler retains the converted constraints.
+
+\paragraph{Controlled MiMC7 experiments.}
+We use two 91-round MiMC7 inputs to distinguish changes to the multiplication
+chain from changes to the representation of private variables. The first input
+computes each seventh power by repeated multiplication. Baseline LLZK
+emits 547 rows and 550 columns. Our pipeline emits 365 rows and 368
+columns, a reduction of 33.3\% in rows. The number of nonzeros falls
+from 2,908 to 1,278, a reduction of 56.1\%. Running canonicalization
+and common subexpression elimination alongside baseline lowering gives
+the same counts as the baseline on this input. A hand-written
+four-multiplication chain lowered by LLZK with cleanup matches our row
+and column counts, with 1,638 nonzeros. This comparison shows that the
+shorter chain accounts for the reduction in rows and columns. Our full
+pipeline further reduces the nonzeros by changing how intermediate
+values are stored and used.
+
+\begin{table}[t]
+  \centering
+  \caption{MiMC7 circuit sizes under baseline LLZK and our pipeline.}
+  \label{tab:llzk-mimc}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Configuration & Rows & Columns & Nonzeros \\
+    \midrule
+    \multicolumn{4}{@{}l}{Repeated-product MiMC7} \\
+    Baseline LLZK & 547 & 550 & 2,908 \\
+    Hand-written chain & 365 & 368 & 1,638 \\
+    Our pipeline & 365 & 368 & 1,278 \\
+    \midrule
+    \multicolumn{4}{@{}l}{circomlib MiMC7 transcription} \\
+    Baseline LLZK & 364 & 367 & 1,636 \\
+    Our pipeline & 364 & 367 & 1,276 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The second input is a direct LLZK transcription of the circomlib
+MiMC7 constraints. The source already uses four multiplications per
+round. Baseline LLZK and our pipeline both emit 364 rows and 367
+columns (Table~\ref{tab:llzk-mimc}). Variable shifting reduces the nonzero
+count from 1,636 to 1,276, a reduction of 22.0\%. The shift stores the
+next round's input in the existing private state variable. Three factor
+occurrences in the next round can then refer to one coefficient each.
+The defining equality gains two offset coefficients, for a net saving
+of four nonzeros per shifted boundary. There are 90 such boundaries
+in the 91-round circuit. We checked the emitted rows and outputs against
+an independent MiMC7 reference on ten input pairs for the
+repeated-product circuit and thirteen for the transcription.
+Both sets of witness checks passed again with the final search enabled.
+The final search preserved the reported matrix counts on these two
+inputs.
+
+\paragraph{Broader benchmark suite.}
+To test the earlier optimization stages beyond MiMC7, we matched the
+results before adding the final row search with a saved baseline run
+using the same version of LLZK. All 258 concrete LLZK inputs in this comparison
+were generated from Circom sources. We checked that the input bytes
+matched for each pair. The two runs used different outer time limits:
+45 seconds for the saved baseline and 40 seconds for our pipeline.
+We therefore treat compilation counts as coverage under the recorded
+limits.
+
+Baseline LLZK produced measurable R1CS for 180 of the 258 inputs
+(69.8\%). The earlier optimized pipeline produced R1CS for 176 (68.2\%), all of which
+also lowered in the baseline. The 176 paired cases have identical
+row, column, and nonzero counts on every input. Each pipeline emitted
+a total of 1,710,027 rows, 1,729,994 columns, and 5,626,381 nonzeros
+on that paired set. The four cases that finished only in the baseline
+reached the optimized run's outer time limit. The different limits
+prevent attributing these four outcomes to the extra passes alone.
+
+The controlled MiMC7 examples show that the earlier passes can reduce
+rows or nonzeros when the input exposes the required arithmetic or
+storage patterns. The frontend-generated circuits that completed in
+both runs had the same matrix sizes after those passes. We measure the
+effect of adding the final row search separately in
+Section~\ref{sec:integrated-row-search}.
+
+\section{Introduction}
+\section{Model and Definitions}
+\section{System Design}
+\section{Security Analysis}
+\section{Evaluation}
+
+\subsection{Standalone R1CS row search}
+\label{sec:r1cs-row-search}
+
+\paragraph{Method.}
+The standalone search takes a binary R1CS as input. We use it to test
+whether circuits compiled with Circom
+\verb|--O2| still contain opportunities for local simplification.
+For each eligible row, the search expands
+$(A_i\cdot\mathbf{z})(B_i\cdot\mathbf{z})-C_i\cdot\mathbf{z}$ into a
+sparse polynomial over the declared field. It forms small groups of
+rows that share an internal variable. Egglog matches pairs in each
+group that contain a common monomial. If that monomial has coefficients
+$a$ and $b$ in rows $f$ and $g$, respectively, the search replaces
+$f=0$ with $f-(a/b)g=0$. The replacement cancels the monomial, and
+keeping $g=0$ makes the operation invertible. The search checks that
+the resulting polynomial can be represented as one R1CS row.
+It also tries to remove an internal variable when its defining equation
+determines it uniquely and every use is accounted for.
+
+\paragraph{Search and validation.}
+We accept a change only when it reduces at least one of the row,
+column, or nonzero counts and increases none of them. The default
+search uses groups of at most four rows and combines pairs of
+equations. Each round examines up to 256 groups and 2,048 distinct
+pairwise combinations, and the search runs at most eight rounds.
+The search excludes rows whose estimated polynomial expansion has more
+than 64 terms. The output contains the new matrices, a projection to
+the remaining witness coordinates, formulas for reconstructing removed
+variables, and a record of accepted changes. Before reporting the
+result, the verifier replays the changes over exact field polynomials,
+checks the definitions of removed variables, and checks that the
+replayed system matches the output matrices.
+
+\begin{table*}[t]
+  \centering
+  \caption{The seven circuits improved by the default standalone
+  search. Each pair shows the Circom 2.2.2 O2 result followed by the
+  result after search. Columns include the constant-one coordinate.}
+  \label{tab:r1cs-row-search}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Circuit & Rows & Columns & Nonzeros \\
+    \midrule
+    PointCompress & $692 \to 686$ & $686 \to 680$ & $3{,}340 \to 3{,}280$ \\
+    Window4 & $38 \to 38$ & $45 \to 45$ & $215 \to 212$ \\
+    WindowMulFix & $37 \to 37$ & $43 \to 43$ & $211 \to 208$ \\
+    EdDSA & $7{,}554 \to 7{,}551$ & $8{,}381 \to 8{,}378$ & $47{,}462 \to 47{,}450$ \\
+    EdDSA--MiMC & $5{,}712 \to 5{,}709$ & $5{,}714 \to 5{,}711$ & $29{,}308 \to 29{,}296$ \\
+    EdDSA--Poseidon & $4{,}217 \to 4{,}214$ & $4{,}217 \to 4{,}214$ & $29{,}497 \to 29{,}485$ \\
+    \texttt{mux2\_1} & $3 \to 3$ & $4 \to 4$ & $15 \to 14$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\paragraph{Default search results.}
+The default search completed on all 65 circuits compiled with
+Circom 2.2.2 O2. It improved seven and left the other 58 unchanged
+(Table~\ref{tab:r1cs-row-search}). Across the full set, the search
+removed 15 rows, 15 columns, and 103 nonzeros. The baseline contained
+197,332 rows and 1,335,588 nonzeros, so the aggregate reduction was
+less than 0.01\% for each of these measures. PointCompress accounted
+for six of the 15 removed rows and 60 of the 103 removed nonzeros.
+The three window and multiplexer cases improved only in sparsity.
+A rerun of the seven improved cases with native R1CS output from a
+Circom 2.2.3 build with LLZK support reproduced every count in the table.
+
+\paragraph{Effect of search limits.}
+We ran a separate sweep with group sizes of four, eight, and
+sixteen rows and a maximum of two, three, or four equations per
+combination. This gave 585 circuit-setting trials with a five-second
+limit per search. On the 54 circuits that finished at every setting,
+the four-row groups saved 19 nonzeros in total. The eight- and
+sixteen-row groups each saved 33. Timeouts rose from five per setting
+with four-row groups to six or seven with eight-row groups and ten or
+eleven with sixteen-row groups. Every accepted combination in this
+sweep used two equations. Thus the wider groups exposed additional
+pairwise cancellations, while increasing the maximum combination
+size yielded no extra accepted changes on the circuits that finished.
+
+\paragraph{Application pilot.}
+We also ran the search on selected larger applications with a
+15-second limit. With four-row groups, the MACI state-tree update
+lost two rows, two columns, and four nonzeros. The released Privacy
+Pools commitment R1CS lost 91 rows, 91 columns, and 174 nonzeros.
+The released Merkle-tree and withdrawal inputs reached the search
+limit at that setting. On a separate withdrawal circuit compiled
+with Circom O2 for the pilot, the four-row search removed 30 rows,
+30 columns, and 30 nonzeros. These measurements describe matrix
+size and search completion. We did not measure proving time.
+
+\subsection{Integrated R1CS row search}
+\label{sec:integrated-row-search}
+
+To isolate the contribution of the final search, we compiled each
+of the 258 available concrete LLZK inputs twice, using the same
+pipeline with the final pass enabled or disabled. Both configurations
+had a 45-second compilation limit. The enabled configuration used
+a five-second limit for the final search. A search that reached its
+limit returned the already-converted constraints, which still
+counted as a successful compilation. We report paired matrix sizes
+over cases where both configurations emitted R1CS.
+
+\paragraph{Results on LLZK output.}
+Both configurations emitted R1CS for 174 inputs. The enabled pass
+reduced rows, columns, and nonzeros in 84 cases. The other 90 paired
+cases had identical counts. The total fell from 1,262,264 to
+1,235,272 rows and from 1,281,052 to 1,254,060 columns. The nonzero
+count fell from 3,748,922 to 3,694,581. These are reductions of 2.14\%
+in rows, 2.11\% in columns, and 1.45\% in nonzeros. The totals count
+benchmark entries separately, including equivalent circuits from
+different library copies.
+
+The final search reached its own time limit in 47 compilations.
+In 46 of those cases, the compiler finished and emitted the
+converted constraints. One run also reached the outer compilation
+limit. Overall, 174 inputs compiled with the pass disabled and
+175 with it enabled. The extra successful case reached the outer
+limit with the pass disabled and used the timeout fallback with
+it enabled. We exclude that case from the paired size comparison.
+
+\begin{table*}[t]
+  \centering
+  \caption{Selected circuits before and after the integrated row
+  search. Each triple lists rows, columns, and nonzeros. The Circom
+  O2 column gives the native result on the same source.}
+  \label{tab:integrated-search-examples}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Circuit & Before search & After search & Circom O2 \\
+    \midrule
+    Matrix power & 522 / 532 / 1,173 & 50 / 60 / 186 & 54 / 64 / 198 \\
+    Window4 & 90 / 97 / 319 & 45 / 52 / 226 & 38 / 45 / 215 \\
+    Average pooling with stride & 1,308 / 1,609 / 3,000 & 82 / 383 / 548 & 0 / 49 / 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Table~\ref{tab:integrated-search-examples} gives examples of the
+range of outcomes. The matrix-power instance uses fewer rows,
+columns, and nonzeros than the native Circom O2 result after the
+search. On Window4 and the strided pooling test, the pass substantially
+reduces the LLZK matrices and Circom O2 still produces smaller ones.
+On the 175 cases for which both the integrated pipeline and the
+earlier native Circom O2 run produced R1CS, the integrated pipeline
+used fewer rows in two cases, tied in 33, and used more in 140.
+The two row reductions are instances of the same matrix-power
+benchmark from different library copies. The integrated pipeline
+used fewer nonzeros in 52 cases and more in 90, with 33 ties.
+Circom O2 still had the lower total nonzero count, at 3,029,893
+compared with 3,928,041. The benchmark measures matrix size and
+compilation coverage. Proving time was outside the evaluation.
+
+\section{Related Work and comparison}
+\section{Conclusion (impact, limitations, and future directions)}
+\end{document}
+

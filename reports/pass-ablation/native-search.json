@@ -1,0 +1,338 @@
+[
+  {
+    "case": "eddsa",
+    "source": "libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/eddsa/native-search"
+      ],
+      "seconds": 10.9917,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/eddsa/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 7554,
+      "columns_including_one": 8381,
+      "nnz_total": 47462
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/eddsa/native-search/eddsa_test.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 3.9248,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/eddsa/native-search/search.json",
+      "metrics": {
+        "rows": 7551,
+        "columns_including_one": 8378,
+        "nnz_total": 47450
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  },
+  {
+    "case": "eddsa-mimc",
+    "source": "libs/zksolid-libs/circomlib/test/circuits/eddsamimc_test.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsamimc_test.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/eddsa-mimc/native-search"
+      ],
+      "seconds": 5.9805,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/eddsa-mimc/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 5712,
+      "columns_including_one": 5714,
+      "nnz_total": 29308
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/eddsa-mimc/native-search/eddsamimc_test.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 2.1649,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/eddsa-mimc/native-search/search.json",
+      "metrics": {
+        "rows": 5709,
+        "columns_including_one": 5711,
+        "nnz_total": 29296
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  },
+  {
+    "case": "eddsa-poseidon",
+    "source": "libs/zksolid-libs/circomlib/test/circuits/eddsaposeidon_test.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/eddsaposeidon_test.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/eddsa-poseidon/native-search"
+      ],
+      "seconds": 8.7194,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/eddsa-poseidon/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 4217,
+      "columns_including_one": 4217,
+      "nnz_total": 29497
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/eddsa-poseidon/native-search/eddsaposeidon_test.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 3.555,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/eddsa-poseidon/native-search/search.json",
+      "metrics": {
+        "rows": 4214,
+        "columns_including_one": 4214,
+        "nnz_total": 29485
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  },
+  {
+    "case": "mux2_1",
+    "source": "libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/mux2_1/native-search"
+      ],
+      "seconds": 0.2048,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/mux2_1/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 3,
+      "columns_including_one": 4,
+      "nnz_total": 15
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/mux2_1/native-search/mux2_1.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 0.4107,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/mux2_1/native-search/search.json",
+      "metrics": {
+        "rows": 3,
+        "columns_including_one": 4,
+        "nnz_total": 14
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  },
+  {
+    "case": "point-compress",
+    "source": "applications/PointCompress/src/main.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/applications/PointCompress/src/main.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/point-compress/native-search"
+      ],
+      "seconds": 0.8011,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/point-compress/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 692,
+      "columns_including_one": 686,
+      "nnz_total": 3340
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/point-compress/native-search/main.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 0.9902,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/point-compress/native-search/search.json",
+      "metrics": {
+        "rows": 686,
+        "columns_including_one": 680,
+        "nnz_total": 3280
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  },
+  {
+    "case": "window-mul-fix",
+    "source": "applications/WindowMulFix/src/main.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/applications/WindowMulFix/src/main.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/window-mul-fix/native-search"
+      ],
+      "seconds": 0.328,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/window-mul-fix/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 37,
+      "columns_including_one": 43,
+      "nnz_total": 211
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/window-mul-fix/native-search/main.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 0.4511,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/window-mul-fix/native-search/search.json",
+      "metrics": {
+        "rows": 37,
+        "columns_including_one": 43,
+        "nnz_total": 208
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  },
+  {
+    "case": "window4",
+    "source": "applications/Window4/src/main.circom",
+    "circom": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/frontend-target/debug/circom",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/applications/Window4/src/main.circom",
+        "--r1cs",
+        "--O2",
+        "--prime",
+        "bn128",
+        "-o",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/window4/native-search"
+      ],
+      "seconds": 0.2825,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/window4/native-search/circom.log"
+    },
+    "baseline": {
+      "rows": 38,
+      "columns_including_one": 45,
+      "nnz_total": 215
+    },
+    "search": {
+      "command": [
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python",
+        "-B",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_r1cs_search.py",
+        "/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/build/pass-ablation/measurements/window4/native-search/main.r1cs",
+        "--summary-only"
+      ],
+      "seconds": 0.4972,
+      "status": "success",
+      "exit_code": 0,
+      "log": "build/pass-ablation/measurements/window4/native-search/search.json",
+      "metrics": {
+        "rows": 38,
+        "columns_including_one": 45,
+        "nnz_total": 212
+      },
+      "statistics": {
+        "pair_budget_hits": 0,
+        "multi_budget_hits": 0,
+        "multi_systems": 0
+      }
+    }
+  }
+]

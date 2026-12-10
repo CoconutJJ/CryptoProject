@@ -1,0 +1,276 @@
+case,variant,omitted_pass,status,seconds,rows,columns_including_one,nnz_total,validated_vectors,diagnostic
+common-factor,baseline,,success,0.0558,2,6,7,,
+common-factor,full,,success,0.5191,1,5,4,,
+common-factor,omit-01,1,success,0.4185,1,5,4,,
+common-factor,omit-02,2,success,0.4073,1,5,4,,
+common-factor,omit-03,3,success,0.4732,1,5,4,,
+common-factor,omit-04,4,success,0.4297,1,5,4,,
+common-factor,omit-05,5,success,0.5201,1,5,4,,
+common-factor,omit-06,6,success,0.5324,1,5,4,,
+common-factor,omit-07,7,success,0.5351,1,5,4,,
+common-factor,omit-08,8,success,0.5726,1,5,4,,
+common-factor,omit-09,9,success,0.403,1,5,4,,
+common-factor,omit-10,10,success,0.3377,1,5,4,,
+common-factor,omit-11,11,success,0.0376,2,6,7,,
+common-factor,omit-12,12,success,0.287,1,5,4,,
+common-factor,omit-13,13,success,0.2873,1,5,4,,
+common-factor,omit-14,14,success,0.3382,1,5,4,,
+common-factor,omit-15,15,success,0.3976,1,5,4,,
+common-factor,omit-16,16,success,0.2916,1,5,4,,
+common-factor,omit-17,17,success,0.3413,1,5,4,,
+common-factor,omit-18,18,success,0.3333,1,5,4,,
+common-factor,omit-19,19,success,0.234,1,5,4,,
+common-factor,omit-20,20,success,0.2391,1,5,4,,
+common-factor,omit-21,21,no_r1cs,0.2413,,,,,
+common-factor,omit-22,22,success,0.1794,1,5,4,,
+common-factor,standard,,success,0.4003,1,5,4,,
+eddsa,baseline,,failure,2.1333,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,full,,failure,2.1468,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-01,1,failure,0.4536,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/escalarmulany.circom:157:13: error: unsupported control flow in specialization discovery
+eddsa,omit-02,2,failure,0.3187,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsa.circom:27:23: error: llzk-expose-child-members requires monomorphized struct types
+eddsa,omit-03,3,failure,2.0926,,,,,<unknown>:0: error: llzk-flatten-constraints: run llzk-expose-child-members before reading child storage
+eddsa,omit-04,4,failure,2.2911,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-05,5,failure,2.1169,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsa.circom:46:5: error: poly lowering expects a straight-line constrain body; run `llzk-flatten` or another control-flow lowering pass first
+eddsa,omit-06,6,failure,2.2691,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-07,7,failure,2.232,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-08,8,failure,2.2994,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-09,9,failure,1.9904,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-10,10,failure,1.8522,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-11,11,failure,1.8964,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-12,12,failure,1.6423,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-13,13,failure,1.8975,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-14,14,failure,1.7872,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-15,15,failure,1.7438,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-16,16,failure,1.7438,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-17,17,failure,1.736,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-18,18,failure,1.7894,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-19,19,failure,0.9767,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-20,20,failure,1.0525,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-21,21,failure,1.056,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,omit-22,22,failure,1.0497,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa,standard,,failure,2.0732,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/pointbits.circom:103:21: error: llzk-flatten-constraints: lower non-native operations before constraint flattening
+eddsa-mimc,baseline,,failure,2.4817,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,full,,failure,5.3376,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-01,1,failure,0.3331,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/escalarmulfix.circom:260:13: error: unsupported control flow in specialization discovery
+eddsa-mimc,omit-02,2,failure,0.2644,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: llzk-expose-child-members requires monomorphized struct types
+eddsa-mimc,omit-03,3,failure,1.0755,,,,,<unknown>:0: error: llzk-flatten-constraints: run llzk-expose-child-members before reading child storage
+eddsa-mimc,omit-04,4,failure,5.9864,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-05,5,failure,1.5338,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:48:5: error: poly lowering expects a straight-line constrain body; run `llzk-flatten` or another control-flow lowering pass first
+eddsa-mimc,omit-06,6,failure,4.7372,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-07,7,failure,4.9474,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-08,8,failure,5.2581,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-09,9,failure,4.2434,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-10,10,failure,3.77,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-11,11,failure,3.7146,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-12,12,failure,3.4864,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-13,13,failure,3.9343,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-14,14,failure,3.6633,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-15,15,failure,3.4996,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-16,16,failure,3.6723,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-17,17,failure,3.8836,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-18,18,failure,2.4387,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-19,19,failure,2.3761,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-20,20,failure,2.2586,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,omit-21,21,no_r1cs,2.3867,,,,,
+eddsa-mimc,omit-22,22,failure,2.4494,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-mimc,standard,,failure,5.3364,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsamimc.circom:28:27: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,baseline,,failure,8.1523,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,full,,failure,12.3724,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-01,1,failure,1.3053,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/escalarmulany.circom:157:13: error: unsupported control flow in specialization discovery
+eddsa-poseidon,omit-02,2,failure,1.3307,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: llzk-expose-child-members requires monomorphized struct types
+eddsa-poseidon,omit-03,3,failure,6.5291,,,,,<unknown>:0: error: llzk-flatten-constraints: run llzk-expose-child-members before reading child storage
+eddsa-poseidon,omit-04,4,failure,12.4875,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-05,5,failure,7.3466,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:47:5: error: poly lowering expects a straight-line constrain body; run `llzk-flatten` or another control-flow lowering pass first
+eddsa-poseidon,omit-06,6,failure,11.698,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-07,7,failure,12.1982,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-08,8,failure,10.2637,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-09,9,failure,9.0664,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-10,10,failure,8.7481,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-11,11,failure,8.5055,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-12,12,failure,8.883,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-13,13,failure,8.8479,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-14,14,failure,8.9161,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-15,15,failure,8.6549,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-16,16,failure,8.9136,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-17,17,failure,7.9205,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-18,18,failure,5.0217,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-19,19,failure,5.3612,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-20,20,failure,5.2357,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,omit-21,21,no_r1cs,5.6835,,,,,
+eddsa-poseidon,omit-22,22,failure,5.0759,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+eddsa-poseidon,standard,,failure,12.5661,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/circuits/eddsaposeidon.circom:27:31: error: 'r1cs.circuit' op at least one signal must be marked public
+mimc7-circomlib,baseline,,success,0.1311,364,367,1636,4,
+mimc7-circomlib,full,,success,0.6997,364,367,1276,4,
+mimc7-circomlib,omit-01,1,success,0.755,364,367,1276,4,
+mimc7-circomlib,omit-02,2,success,0.6357,364,367,1276,4,
+mimc7-circomlib,omit-03,3,success,0.6715,364,367,1276,4,
+mimc7-circomlib,omit-04,4,success,0.7139,364,367,1276,4,
+mimc7-circomlib,omit-05,5,success,0.6962,364,367,1276,4,
+mimc7-circomlib,omit-06,6,success,0.7241,364,367,1276,4,
+mimc7-circomlib,omit-07,7,success,0.6369,364,367,1276,4,
+mimc7-circomlib,omit-08,8,success,0.8637,364,367,1276,4,
+mimc7-circomlib,omit-09,9,success,0.619,364,367,1276,4,
+mimc7-circomlib,omit-10,10,success,0.5655,364,367,1276,4,
+mimc7-circomlib,omit-11,11,success,0.5094,364,367,1276,4,
+mimc7-circomlib,omit-12,12,success,0.4483,364,367,1276,4,
+mimc7-circomlib,omit-13,13,success,0.4547,364,367,1276,4,
+mimc7-circomlib,omit-14,14,success,0.5087,364,367,1276,4,
+mimc7-circomlib,omit-15,15,success,0.4988,364,367,1276,4,
+mimc7-circomlib,omit-16,16,success,0.5067,364,367,1276,4,
+mimc7-circomlib,omit-17,17,success,0.5053,364,367,1276,4,
+mimc7-circomlib,omit-18,18,success,0.4507,364,367,1276,4,
+mimc7-circomlib,omit-19,19,success,0.3421,364,367,1276,4,
+mimc7-circomlib,omit-20,20,success,0.1291,364,367,1636,4,
+mimc7-circomlib,omit-21,21,no_r1cs,0.3496,,,,,
+mimc7-circomlib,omit-22,22,success,0.339,364,367,1276,4,
+mimc7-circomlib,standard,,success,0.6325,364,367,1276,4,
+mimc7-repeated-product,baseline,,success,0.1605,547,550,2908,4,
+mimc7-repeated-product,full,,success,27.4215,365,368,1278,4,
+mimc7-repeated-product,omit-01,1,success,28.0239,365,368,1278,4,
+mimc7-repeated-product,omit-02,2,success,27.8167,365,368,1278,4,
+mimc7-repeated-product,omit-03,3,success,27.2383,365,368,1278,4,
+mimc7-repeated-product,omit-04,4,success,28.5152,365,368,1278,4,
+mimc7-repeated-product,omit-05,5,failure,0.0787,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/examples/cor_mimc7.llzk:236:17: error: poly lowering expects a straight-line constrain body; run `llzk-flatten` or another control-flow lowering pass first
+mimc7-repeated-product,omit-06,6,success,26.7973,365,368,1278,4,
+mimc7-repeated-product,omit-07,7,success,25.5297,365,368,1278,4,
+mimc7-repeated-product,omit-08,8,failure,30.0992,,,,,"/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/examples/cor_mimc7.llzk:5:1: error: egglog worker failed (status -2); check requirements.txt, worker path, or timeout"
+mimc7-repeated-product,omit-09,9,success,20.8038,365,368,1278,4,
+mimc7-repeated-product,omit-10,10,success,19.5999,365,368,1278,4,
+mimc7-repeated-product,omit-11,11,success,0.498,547,550,1828,4,
+mimc7-repeated-product,omit-12,12,success,19.37,365,368,1278,4,
+mimc7-repeated-product,omit-13,13,success,19.7215,365,368,1278,4,
+mimc7-repeated-product,omit-14,14,success,19.2185,365,368,1278,4,
+mimc7-repeated-product,omit-15,15,success,19.692,365,368,1278,4,
+mimc7-repeated-product,omit-16,16,success,17.3166,365,368,1278,4,
+mimc7-repeated-product,omit-17,17,failure,14.9872,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/examples/cor_mimc7.llzk:243:9: error: R1CS lowering requires polynomial degree at most two; found degree 3; run degree lowering first
+mimc7-repeated-product,omit-18,18,success,12.5847,365,368,1278,4,
+mimc7-repeated-product,omit-19,19,success,11.2625,365,368,1278,4,
+mimc7-repeated-product,omit-20,20,success,11.3155,365,368,1638,4,
+mimc7-repeated-product,omit-21,21,no_r1cs,11.045,,,,,
+mimc7-repeated-product,omit-22,22,success,10.3587,365,368,1278,4,
+mimc7-repeated-product,standard,,success,27.6191,365,368,1278,4,
+mux2_1,baseline,,success,0.0868,28,29,71,,
+mux2_1,full,,success,0.1368,28,29,71,,
+mux2_1,omit-01,1,success,0.0845,28,29,71,,
+mux2_1,omit-02,2,failure,0.0867,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom:17:14: error: llzk-expose-child-members requires monomorphized struct types
+mux2_1,omit-03,3,failure,0.0784,,,,,<unknown>:0: error: llzk-flatten-constraints: run llzk-expose-child-members before reading child storage
+mux2_1,omit-04,4,success,0.1502,28,29,71,,
+mux2_1,omit-05,5,failure,0.1385,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom:27:5: error: poly lowering expects a straight-line constrain body; run `llzk-flatten` or another control-flow lowering pass first
+mux2_1,omit-06,6,success,0.0985,28,29,71,,
+mux2_1,omit-07,7,success,0.0962,28,29,71,,
+mux2_1,omit-08,8,success,0.0773,28,29,71,,
+mux2_1,omit-09,9,success,0.0738,28,29,71,,
+mux2_1,omit-10,10,success,0.0788,28,29,71,,
+mux2_1,omit-11,11,success,0.0743,28,29,71,,
+mux2_1,omit-12,12,success,0.078,28,29,71,,
+mux2_1,omit-13,13,success,0.0735,28,29,71,,
+mux2_1,omit-14,14,success,0.0768,28,29,71,,
+mux2_1,omit-15,15,success,0.0725,28,29,71,,
+mux2_1,omit-16,16,success,0.078,28,29,71,,
+mux2_1,omit-17,17,success,0.075,28,29,71,,
+mux2_1,omit-18,18,success,0.0387,28,29,71,,
+mux2_1,omit-19,19,success,0.0377,28,29,71,,
+mux2_1,omit-20,20,success,0.0403,28,29,71,,
+mux2_1,omit-21,21,no_r1cs,0.0371,,,,,
+mux2_1,omit-22,22,success,0.0408,28,29,71,,
+mux2_1,standard,,success,0.1419,28,29,71,,
+point-compress,baseline,,failure,0.2033,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,full,,failure,0.2006,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-01,1,failure,0.1955,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-02,2,failure,0.1312,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/applications/PointCompress/src/pointcompress.circom:8:23: error: llzk-expose-child-members requires monomorphized struct types
+point-compress,omit-03,3,failure,0.2011,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-04,4,failure,0.207,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-05,5,failure,0.1911,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-06,6,failure,0.3079,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-07,7,failure,0.1902,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-08,8,failure,0.1909,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-09,9,failure,0.2011,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-10,10,failure,0.1867,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-11,11,failure,0.1732,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-12,12,failure,0.1298,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-13,13,failure,0.1884,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-14,14,failure,0.1854,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-15,15,failure,0.1848,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-16,16,failure,0.1748,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-17,17,failure,0.1776,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-18,18,failure,0.1266,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-19,19,failure,0.1307,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-20,20,failure,0.1318,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-21,21,failure,0.1297,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,omit-22,22,failure,0.1266,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+point-compress,standard,,failure,0.1813,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/libs/ed25519/utils.circom:235:5: error: specialization discovery cannot execute an always-true while loop
+triangular-recurrence,baseline,,success,0.0413,1,5,4,,
+triangular-recurrence,full,,success,0.0825,1,5,4,,
+triangular-recurrence,omit-01,1,success,0.1457,1,5,4,,
+triangular-recurrence,omit-02,2,success,0.0446,1,5,4,,
+triangular-recurrence,omit-03,3,success,0.0836,1,5,4,,
+triangular-recurrence,omit-04,4,success,0.0766,1,5,4,,
+triangular-recurrence,omit-05,5,failure,0.0693,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/examples/cor_triangular.llzk:25:19: error: poly lowering expects a straight-line constrain body; run `llzk-flatten` or another control-flow lowering pass first
+triangular-recurrence,omit-06,6,success,0.0902,1,5,4,,
+triangular-recurrence,omit-07,7,success,0.1486,1,5,4,,
+triangular-recurrence,omit-08,8,success,0.1039,1,5,4,,
+triangular-recurrence,omit-09,9,success,0.0758,1,5,4,,
+triangular-recurrence,omit-10,10,success,0.0438,1,5,4,,
+triangular-recurrence,omit-11,11,success,0.0387,1,5,4,,
+triangular-recurrence,omit-12,12,success,0.0402,1,5,4,,
+triangular-recurrence,omit-13,13,success,0.0403,1,5,4,,
+triangular-recurrence,omit-14,14,success,0.041,1,5,4,,
+triangular-recurrence,omit-15,15,success,0.0386,1,5,4,,
+triangular-recurrence,omit-16,16,success,0.0405,1,5,4,,
+triangular-recurrence,omit-17,17,success,0.0418,1,5,4,,
+triangular-recurrence,omit-18,18,success,0.0407,1,5,4,,
+triangular-recurrence,omit-19,19,success,0.0385,1,5,4,,
+triangular-recurrence,omit-20,20,success,0.0206,1,5,4,,
+triangular-recurrence,omit-21,21,no_r1cs,0.0201,,,,,
+triangular-recurrence,omit-22,22,success,0.0398,1,5,4,,
+triangular-recurrence,standard,,success,0.041,1,5,4,,
+window-mul-fix,baseline,,success,0.0771,90,96,317,,
+window-mul-fix,full,,success,0.1999,90,96,317,,
+window-mul-fix,omit-01,1,success,0.2268,90,96,317,,
+window-mul-fix,omit-02,2,failure,0.119,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/applications/WindowMulFix/src/escalarmulfix_dummy.circom:48:27: error: llzk-expose-child-members requires monomorphized struct types
+window-mul-fix,omit-03,3,failure,0.0766,,,,,<unknown>:0: error: llzk-flatten-constraints: run llzk-expose-child-members before reading child storage
+window-mul-fix,omit-04,4,success,0.2774,90,96,317,,
+window-mul-fix,omit-05,5,failure,0.1869,,,,,<unknown>:0: error: unsupported operation in flattened R1CS constraints
+window-mul-fix,omit-06,6,success,0.181,90,96,317,,
+window-mul-fix,omit-07,7,success,0.2244,90,96,317,,
+window-mul-fix,omit-08,8,success,0.1294,90,96,317,,
+window-mul-fix,omit-09,9,success,0.1775,90,96,317,,
+window-mul-fix,omit-10,10,success,0.1292,90,96,317,,
+window-mul-fix,omit-11,11,success,0.1318,90,96,317,,
+window-mul-fix,omit-12,12,success,0.1275,90,96,317,,
+window-mul-fix,omit-13,13,success,0.1799,90,96,317,,
+window-mul-fix,omit-14,14,success,0.1233,90,96,317,,
+window-mul-fix,omit-15,15,success,0.1306,90,96,317,,
+window-mul-fix,omit-16,16,success,0.1283,90,96,317,,
+window-mul-fix,omit-17,17,success,0.1289,90,96,317,,
+window-mul-fix,omit-18,18,success,0.0767,90,96,317,,
+window-mul-fix,omit-19,19,success,0.0761,90,96,317,,
+window-mul-fix,omit-20,20,success,0.1276,90,96,317,,
+window-mul-fix,omit-21,21,no_r1cs,0.0772,,,,,
+window-mul-fix,omit-22,22,success,0.0744,90,96,317,,
+window-mul-fix,standard,,success,0.1847,90,96,317,,
+window4,baseline,,success,0.1139,90,97,319,,
+window4,full,,success,0.2007,90,97,319,,
+window4,omit-01,1,success,0.213,90,97,319,,
+window4,omit-02,2,failure,0.0749,,,,,/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/benchmarks/circom-benchmarks/applications/Window4/src/pedersen.circom:25:17: error: llzk-expose-child-members requires monomorphized struct types
+window4,omit-03,3,failure,0.0839,,,,,<unknown>:0: error: llzk-flatten-constraints: run llzk-expose-child-members before reading child storage
+window4,omit-04,4,success,0.3502,90,97,319,,
+window4,omit-05,5,failure,0.1914,,,,,<unknown>:0: error: unsupported operation in flattened R1CS constraints
+window4,omit-06,6,success,0.2005,90,97,319,,
+window4,omit-07,7,success,0.1824,90,97,319,,
+window4,omit-08,8,success,0.1893,90,97,319,,
+window4,omit-09,9,success,0.1755,90,97,319,,
+window4,omit-10,10,success,0.1829,90,97,319,,
+window4,omit-11,11,success,0.134,90,97,319,,
+window4,omit-12,12,success,0.1272,90,97,319,,
+window4,omit-13,13,success,0.19,90,97,319,,
+window4,omit-14,14,success,0.1312,90,97,319,,
+window4,omit-15,15,success,0.1313,90,97,319,,
+window4,omit-16,16,success,0.1315,90,97,319,,
+window4,omit-17,17,success,0.1851,90,97,319,,
+window4,omit-18,18,success,0.0779,90,97,319,,
+window4,omit-19,19,success,0.0785,90,97,319,,
+window4,omit-20,20,success,0.076,90,97,319,,
+window4,omit-21,21,no_r1cs,0.1298,,,,,
+window4,omit-22,22,success,0.1283,90,97,319,,
+window4,standard,,success,0.188,90,97,319,,

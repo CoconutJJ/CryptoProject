@@ -1,0 +1,44 @@
+Integrated R1CS row search
+=========================
+
+Run from the repository root with the configured CMake build, Python
+environment, and saved concrete LLZK frontend artifacts.
+
+    cmake --build build --target check-optimizer -j 4
+    .venv/bin/python -B -m unittest discover -s tests -p test_r1cs_search.py
+    .venv/bin/python -B reports/integrated-row-search/run.py
+    .venv/bin/python -B reports/integrated-row-search/summarize.py
+
+The benchmark driver reads the 258 successful frontend entries in the
+earlier 319-case Circom inventory. The other 61 entries have no saved LLZK
+artifact and are outside this paired study. The driver checks the SHA-256
+of each input and compiles it twice with a 45-second outer limit:
+
+    build/llzk_mlir_app INPUT.llzk --zk-optimize-r1cs=row-search=false -o BEFORE.mlir
+    build/llzk_mlir_app INPUT.llzk --zk-optimize-r1cs -o AFTER.mlir
+
+The enabled configuration uses the five-second row-search limit. A search
+timeout retains the converted circuit. The driver records fallback status
+separately from compiler timeout. Per-case arguments and logs appear in
+results.json. Metrics and coverage appear in results.csv and summary.json.
+native-comparison.csv joins the fresh integrated results with the archived
+Circom O2 output for the same sources. It is a matrix-size comparison.
+
+Controlled MiMC7 reruns:
+
+    .venv/bin/python -B scripts/benchmark_mimc7.py build/llzk_mlir_app > reports/integrated-row-search/mimc7.json
+    .venv/bin/python -B scripts/benchmark_mimc7_shifted_state.py build/frontend-target/debug/circom --llzk build/llzk_mlir_app > reports/integrated-row-search/mimc7-shifted-state.json
+
+The exact enabled and disabled commands on both MiMC7 inputs, with four
+witness checks for each configuration, are in mimc7-ablation.json.
+
+Native Circom confirmation of the seven previously improved circuits:
+
+    .venv/bin/python -B scripts/benchmark_r1cs_search.py build/frontend-target/debug/circom \
+      benchmarks/circom-benchmarks/applications/{PointCompress,Window4,WindowMulFix}/src/main.circom \
+      benchmarks/circom-benchmarks/libs/zksolid-libs/circomlib/test/circuits/{eddsa_test,eddsamimc_test,eddsaposeidon_test,mux2_1}.circom \
+      --jobs 2 --output reports/integrated-row-search/native-search.json
+
+That run starts from native Circom 2.2.3 O2 output. The complete 65-circuit
+study, search-budget sweep, and application pilot remain separate
+experiments in reports/r1cs-search/.

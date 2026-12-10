@@ -524,9 +524,13 @@ def main():
     parser.add_argument("r1cs", type=Path)
     parser.add_argument("--output", type=Path, help="optimized matrices and rewrite trace")
     parser.add_argument("--summary-only", action="store_true", help="print metrics without writing matrices")
+    parser.add_argument("--compiler-response", action="store_true",
+                        help=argparse.SUPPRESS)
     parser.add_argument("--window-rows", type=int, default=MAX_WINDOW_ROWS)
     parser.add_argument("--combination-size", type=int, choices=(2, 3, 4), default=2)
     args = parser.parse_args()
+    if args.compiler_response and not args.output:
+        parser.error("compiler response requires --output")
     if not args.output and not args.summary_only:
         parser.error("pass --output or --summary-only")
     rows, prime, wires, first_internal = read_circom(args.r1cs)
@@ -534,6 +538,18 @@ def main():
     result = optimize(rows, prime, wires, first_internal, window_rows=args.window_rows,
                       combination_size=args.combination_size)
     verify_trace(rows, result, prime, wires, first_internal)
+    if args.compiler_response:
+        changed = bool(result["steps"])
+        payload = {"changed": changed}
+        if changed:
+            payload["surviving_variables"] = result["original_wire_ids"]
+            payload["rows"] = [
+                [[[variable, str(coefficient)] for variable, coefficient in sorted(form.items())]
+                 for form in row]
+                for row in result["constraints"]
+            ]
+        args.output.write_text(json.dumps(payload) + "\n")
+        return
     result.update(prime=str(prime), first_internal=first_internal,
                   before=metrics(rows, wires), after=metrics(result["constraints"], len(result["original_wire_ids"])))
     if args.output:

@@ -1,0 +1,86 @@
+{
+  "repeated_product": {
+    "before": {
+      "command": [
+        "build/llzk_mlir_app",
+        "build/integrated-row-search/repeated_product/input.llzk",
+        "--zk-optimize-r1cs=row-search=false output-llzk=build/integrated-row-search/repeated_product/before.llzk output-layout=build/integrated-row-search/repeated_product/before.csv",
+        "-o",
+        "build/integrated-row-search/repeated_product/before.mlir"
+      ],
+      "metrics": {
+        "rows": 365,
+        "columns_including_one": 368,
+        "nnz_A": 366,
+        "nnz_B": 365,
+        "nnz_C": 547,
+        "nnz_total": 1278,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "validated_inputs": 4,
+      "diagnostics": ""
+    },
+    "after": {
+      "command": [
+        "build/llzk_mlir_app",
+        "build/integrated-row-search/repeated_product/input.llzk",
+        "--zk-optimize-r1cs=output-llzk=build/integrated-row-search/repeated_product/after.llzk output-layout=build/integrated-row-search/repeated_product/after.csv",
+        "-o",
+        "build/integrated-row-search/repeated_product/after.mlir"
+      ],
+      "metrics": {
+        "rows": 365,
+        "columns_including_one": 368,
+        "nnz_A": 366,
+        "nnz_B": 365,
+        "nnz_C": 547,
+        "nnz_total": 1278,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "validated_inputs": 4,
+      "diagnostics": ""
+    }
+  },
+  "circomlib_transcription": {
+    "before": {
+      "command": [
+        "build/llzk_mlir_app",
+        "build/integrated-row-search/circomlib_transcription/input.llzk",
+        "--zk-optimize-r1cs=row-search=false output-llzk=build/integrated-row-search/circomlib_transcription/before.llzk output-layout=build/integrated-row-search/circomlib_transcription/before.csv",
+        "-o",
+        "build/integrated-row-search/circomlib_transcription/before.mlir"
+      ],
+      "metrics": {
+        "rows": 364,
+        "columns_including_one": 367,
+        "nnz_A": 365,
+        "nnz_B": 366,
+        "nnz_C": 545,
+        "nnz_total": 1276,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "validated_inputs": 4,
+      "diagnostics": ""
+    },
+    "after": {
+      "command": [
+        "build/llzk_mlir_app",
+        "build/integrated-row-search/circomlib_transcription/input.llzk",
+        "--zk-optimize-r1cs=output-llzk=build/integrated-row-search/circomlib_transcription/after.llzk output-layout=build/integrated-row-search/circomlib_transcription/after.csv",
+        "-o",
+        "build/integrated-row-search/circomlib_transcription/after.mlir"
+      ],
+      "metrics": {
+        "rows": 364,
+        "columns_including_one": 367,
+        "nnz_A": 365,
+        "nnz_B": 366,
+        "nnz_C": 545,
+        "nnz_total": 1276,
+        "coefficient_modulus": 21888242871839275222246405745257275088548364400416034343698204186575808495617
+      },
+      "validated_inputs": 4,
+      "diagnostics": ""
+    }
+  }
+}

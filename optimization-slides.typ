@@ -279,10 +279,9 @@ David Yue, Leo Sciortino
   *LLZK* is an MLIR-based intermediate representation for zero-knowledge circuits. It represents witness computation and constraints and provides passes that flatten constraints and lower them to R1CS.
   #v(14pt)
   #mathline([$ (A w) circle.small (B w) = C w $])
+
   #v(8pt)
-  Each row enforces one product of two linear forms equal to a third. For $x y = o$, the three forms select $x$, $y$, and $o$ respectively.
-  #v(8pt)
-  #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
+  *Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.
 ])
 
 #slide([Prior work], [Traditional Compilers], [

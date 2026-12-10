@@ -1,0 +1,185 @@
+[
+  {
+    "position": 1,
+    "pass_name": "Canonicalization before specialization",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 2,
+    "pass_name": "Template specialization",
+    "outcomes": {
+      "equal": 4,
+      "unavailable_both": 4,
+      "lost_matrix": 3
+    }
+  },
+  {
+    "position": 3,
+    "pass_name": "Expose child members",
+    "outcomes": {
+      "equal": 4,
+      "unavailable_both": 4,
+      "lost_matrix": 3
+    }
+  },
+  {
+    "position": 4,
+    "pass_name": "Canonicalization before flattening",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 5,
+    "pass_name": "Constraint flattening",
+    "outcomes": {
+      "equal": 2,
+      "lost_matrix": 5,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 6,
+    "pass_name": "Redundant read/write elimination before Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 7,
+    "pass_name": "Redundant operation elimination before Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 8,
+    "pass_name": "Field peepholes before Egglog",
+    "outcomes": {
+      "equal": 6,
+      "lost_matrix": 1,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 9,
+    "pass_name": "Canonicalization before Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 10,
+    "pass_name": "Common subexpression elimination before Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 11,
+    "pass_name": "Egglog arithmetic extraction",
+    "outcomes": {
+      "changed": 2,
+      "equal": 5,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 12,
+    "pass_name": "Field peepholes after Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 13,
+    "pass_name": "Canonicalization after Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 14,
+    "pass_name": "Common subexpression elimination after Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 15,
+    "pass_name": "Redundant read/write elimination after Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 16,
+    "pass_name": "Redundant operation elimination after Egglog",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 17,
+    "pass_name": "Polynomial degree lowering",
+    "outcomes": {
+      "equal": 6,
+      "lost_matrix": 1,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 18,
+    "pass_name": "Canonicalization after degree lowering",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 19,
+    "pass_name": "Common subexpression elimination after degree lowering",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 20,
+    "pass_name": "Private variable shifting",
+    "outcomes": {
+      "equal": 5,
+      "changed": 2,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 21,
+    "pass_name": "R1CS conversion",
+    "outcomes": {
+      "lost_matrix": 7,
+      "unavailable_both": 4
+    }
+  },
+  {
+    "position": 22,
+    "pass_name": "Final common subexpression elimination",
+    "outcomes": {
+      "equal": 7,
+      "unavailable_both": 4
+    }
+  }
+]

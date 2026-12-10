@@ -28,14 +28,15 @@ add_subdirectory(lib/llzk-lib)
 target_compile_options(llzk-tblgen PRIVATE -fexceptions)
 target_compile_options(LLZKTransforms PRIVATE -fexceptions)
 
-add_executable(llzk_mlir_app tools/zk-opt.cpp src/ArithmeticOptimization.cpp)
+add_executable(llzk_mlir_app tools/zk-opt.cpp src/ArithmeticOptimization.cpp
+  src/R1CSRowSearch.cpp)
 target_include_directories(llzk_mlir_app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # LLZK::DialectRegistration transitively links the aggregate dialect library
 # plus every optimization, analysis, validation, conversion, and lowering pass
 # implementation. It is also the single entry point for registering them.
 target_link_libraries(llzk_mlir_app PRIVATE LLZK::DialectRegistration
-  R1CS::DialectRegistration MLIROptLib MLIRSCFDialect MLIRArithDialect)
+  R1CS::DialectRegistration R1CS::Target MLIROptLib MLIRSCFDialect MLIRArithDialect)
 
 # Application tests remain available even though dependency tests are disabled.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -43,7 +44,8 @@ set(ZK_EGGLOG_PYTHON "${CMAKE_CURRENT_SOURCE_DIR}/.venv/bin/python" CACHE FILEPA
     "Python interpreter with requirements.txt installed")
 target_compile_definitions(llzk_mlir_app PRIVATE
   ZK_EGGLOG_PYTHON="${ZK_EGGLOG_PYTHON}"
-  ZK_EGGLOG_WORKER="${CMAKE_CURRENT_SOURCE_DIR}/scripts/egglog_optimizer.py")
+  ZK_EGGLOG_WORKER="${CMAKE_CURRENT_SOURCE_DIR}/scripts/egglog_optimizer.py"
+  ZK_R1CS_SEARCH_WORKER="${CMAKE_CURRENT_SOURCE_DIR}/scripts/egglog_r1cs_search.py")
 add_custom_target(check-optimizer
   COMMAND ${ZK_EGGLOG_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_optimizer.py
           $<TARGET_FILE:llzk_mlir_app>

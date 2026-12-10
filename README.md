@@ -9,6 +9,7 @@ LLZK constraint flattening / bounded-loop unrolling / call expansion
   → field peepholes + canonicalization + CSE
   → degree lowering (introduce auxiliary witnesses)
   → R1CS conversion
+  → bounded R1CS row search
 ```
 
 The C++ driver registers LLZK's and R1CS's dialects and passes, plus the
@@ -213,6 +214,18 @@ python3 scripts/benchmark_mimc7_shifted_state.py /path/to/circom --llzk build/ll
 The benchmark uses Node.js to run Circom's generated WebAssembly witness code.
 
 ## Experimental R1CS row search
+
+The standard R1CS pipeline runs the row search after conversion for a
+known odd prime field. It uses four-row groups and pairwise combinations.
+The default time limit is five seconds. When that limit is reached the
+compiler emits a remark and retains the converted circuit. Use
+`--zk-optimize-r1cs='row-search=false'` to measure the earlier pipeline
+or adjust the limit with `row-search-timeout=<seconds>`.
+
+With `output-llzk` and `output-layout`, the LLZK snapshot computes the same
+values as before the search. The layout CSV drops eliminated variables and
+updates the column numbers of surviving variables so an existing witness
+computation can supply the compacted assignment.
 
 `scripts/egglog_r1cs_search.py` reads the binary R1CS emitted by stock Circom.
 By default it groups up to four rows connected by a private wire. Egglog finds

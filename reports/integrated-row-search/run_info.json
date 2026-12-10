@@ -1,0 +1,14 @@
+{
+  "cases": 258,
+  "source_cases": 319,
+  "jobs": 8,
+  "compiler_timeout_seconds": 45,
+  "row_search_timeout_seconds": 5,
+  "source_and_binary_sha256": {
+    "build/llzk_mlir_app": "68fa3af01df087924eb09ef6f63d57a805261e256df5c6c4f0236dae4b23d291",
+    "src/R1CSRowSearch.cpp": "3e67160d2b95408389e2be09402428763ac83412d048401135eb4c29c95cf728",
+    "src/ArithmeticOptimization.cpp": "30a6613cfb0eecace64494c701108f3d14d9df596d83733145c3cb18a4021922",
+    "scripts/egglog_r1cs_search.py": "f88b9a232b9fa638c62d8b7a83617ef277eb6ad3f414d7994701dae084899b04"
+  },
+  "git_head": "13ca3840e108854f20006fc48421617b34d37c46"
+}

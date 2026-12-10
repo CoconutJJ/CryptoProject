@@ -1,0 +1,23 @@
+{
+  "circomlib": {
+    "rows": 364,
+    "columns_including_one": 367,
+    "nnz_total": 1636
+  },
+  "shifted_state": {
+    "rows": 364,
+    "columns_including_one": 367,
+    "nnz_total": 1276
+  },
+  "validation_vectors_per_case": 13,
+  "llzk": {
+    "rows": 364,
+    "columns_including_one": 367,
+    "nnz_total": 1636
+  },
+  "llzk_egglog": {
+    "rows": 364,
+    "columns_including_one": 367,
+    "nnz_total": 1276
+  }
+}
