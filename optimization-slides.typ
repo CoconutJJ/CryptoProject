@@ -282,7 +282,7 @@ David Yue, Leo Sciortino
   #v(8pt)
   Each row enforces one product of two linear forms equal to a third. For $x y = o$, the three forms select $x$, $y$, and $o$ respectively.
   #v(8pt)
-  #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
+  // #small[*Rows* count equations. *Columns* index wires in $w$, including constant one. *NNZ* counts the nonzero coefficients across $A$, $B$, and $C$.]
 ])
 
 #slide([Prior work], [Traditional Compilers], [
