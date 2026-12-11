@@ -1,0 +1,82 @@
+{
+  "row_search_timeout_seconds": 5,
+  "revision": "501700f0b568bc1402a6329d1db710b1039b5634",
+  "timeout_seconds": 60,
+  "jobs": 6,
+  "passes": [
+    "canonicalize{cse-between-iterations=false    max-iterations=10 max-num-rewrites=-1 region-simplify=normal test-convergence=false top-down=true}",
+    "llzk-monomorphize-templates{max-specializations=1000}",
+    "llzk-expose-child-members{root-struct=}",
+    "canonicalize{cse-between-iterations=false    max-iterations=10 max-num-rewrites=-1 region-simplify=normal test-convergence=false top-down=true}",
+    "llzk-flatten-constraints",
+    "llzk-duplicate-read-write-elim",
+    "llzk-duplicate-op-elim",
+    "zk-field-peephole",
+    "canonicalize{cse-between-iterations=false    max-iterations=10 max-num-rewrites=-1 region-simplify=normal test-convergence=false top-down=true}",
+    "cse",
+    "zk-egglog-opt{iterations=4 linear-cost=1 max-nodes=30000 nonlinear-cost=1000 python={/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/.venv/bin/python} timeout=30 worker={/Users/david/Documents/School/UUtah/CS6469 Modern Crypto and Apps/project/scripts/egglog_optimizer.py}}",
+    "zk-field-peephole",
+    "canonicalize{cse-between-iterations=false    max-iterations=10 max-num-rewrites=-1 region-simplify=normal test-convergence=false top-down=true}",
+    "cse",
+    "llzk-duplicate-read-write-elim",
+    "llzk-duplicate-op-elim",
+    "llzk-poly-lowering-pass{main-only=true mark-auxiliary-signals=false max-degree=2}",
+    "canonicalize{cse-between-iterations=false    max-iterations=10 max-num-rewrites=-1 region-simplify=normal test-convergence=false top-down=true}",
+    "cse",
+    "unknown<(anonymous namespace)::EgglogWireShiftPass>",
+    "unknown<(anonymous namespace)::RowSearchPass>",
+    "cse"
+  ],
+  "inputs": {
+    "common-factor": {
+      "path": "examples/arithmetic_factor.llzk",
+      "sha256": "71c1f160b3cae835bc63a388b9881b9237bcb56d006c7ec067b963bff1c65dfc"
+    },
+    "mimc7-repeated-product": {
+      "path": "examples/cor_mimc7.llzk",
+      "sha256": "c3acff8a3a0b73bd873ee8791685b4a4709bfc4d601b41ed1b7a7148bfbf9759"
+    },
+    "triangular-recurrence": {
+      "path": "examples/cor_triangular.llzk",
+      "sha256": "ec442c853cebbcb2ea969803d963153b4e50b252d148d5b6f4499b72a11e47ee"
+    },
+    "mimc7-circomlib": {
+      "path": "build/pass-ablation-integrated/mimc7-circomlib.llzk",
+      "sha256": "39a76d9dbecd8bade3f28b1208c9f7ef58cff196afc7716ebf377778da058e66"
+    },
+    "point-compress": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/applications/PointCompress/src/main.circom/main_llzk/main.llzk",
+      "sha256": "3907c9c813001ccb8882d9af3396d154fe721d2a137d38fe1097b62937927acf"
+    },
+    "eddsa": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/libs/zksolid-libs/circomlib/test/circuits/eddsa_test.circom/eddsa_test_llzk/eddsa_test.llzk",
+      "sha256": "30720f4bcc306a4bc4c78b2daaf4df09b79400419e29a34e8c3a49ad09525bd3"
+    },
+    "eddsa-mimc": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/libs/zksolid-libs/circomlib/test/circuits/eddsamimc_test.circom/eddsamimc_test_llzk/eddsamimc_test.llzk",
+      "sha256": "5eeb05380114c13407dddac63c656a65da72b8d98fa11c180d986567bab8e2b0"
+    },
+    "eddsa-poseidon": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/libs/zksolid-libs/circomlib/test/circuits/eddsaposeidon_test.circom/eddsaposeidon_test_llzk/eddsaposeidon_test.llzk",
+      "sha256": "0fe9844f38ee934fac279e722c09db27f85e9a1a262416e9049f7b90ee2f37e8"
+    },
+    "window4": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/applications/Window4/src/main.circom/main_llzk/main.llzk",
+      "sha256": "f845de5523c76c4dd097ee8700f2ddf6b4da23d9321af0efd9509a079703ce51"
+    },
+    "window-mul-fix": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/applications/WindowMulFix/src/main.circom/main_llzk/main.llzk",
+      "sha256": "1a27573abaaa5dfb839fc875168e441e1c254ead76d593166a6f9d78c4523bfd"
+    },
+    "mux2_1": {
+      "path": "build/benchmark-frontends/circom/concrete/circuits/libs/zksolid-libs/circomlib/test/circuits/mux2_1.circom/mux2_1_llzk/mux2_1.llzk",
+      "sha256": "7e42939e468baa15907fa9abbee1c8da1ca53c9d0ee93591b54885c2b8673b1c"
+    }
+  },
+  "binaries": {
+    "build/llzk_mlir_app": "68fa3af01df087924eb09ef6f63d57a805261e256df5c6c4f0236dae4b23d291",
+    "build/pass-ablation-integrated/llzk_mlir_app": "2367e519624ff2ea8de7e8ecde6d7b182e193627c93d6783e2f603ddb54a68be"
+  },
+  "llzk_revision": "0133b6e03921f994aa6959160d4020543ab5f71c",
+  "llzk_diff_sha256": "555a44715aa9afd26f59f3db0965d3a798812571ae4d816469d9468fad7dcbd6"
+}
